@@ -1,0 +1,914 @@
+<!-- 拼团页 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼团列表</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+        body {
+            background: #f5f8fe;
+            font-family: "微软雅黑", Arial, sans-serif;
+            margin: 0;
+        }
+
+        .main-box {
+            max-width: 1400px;
+            margin: 40px auto 0 auto;
+        }
+
+        .card-box {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 32px 32px 24px 32px;
+            margin-bottom: 32px;
+        }
+
+        #groupSearchForm {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: flex-end;
+        }
+
+        #groupSearchForm>div {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input,
+        select {
+            padding: 8px 12px;
+            font-size: 15px;
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            background: #f7faff;
+            transition: border 0.2s;
+        }
+
+        .input:focus,
+        select:focus {
+            border-color: #1976d2;
+            outline: none;
+        }
+
+        .group-btn {
+            padding: 9px 28px;
+            background: linear-gradient(90deg, #1976d2 60%, #4f8cff 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+
+        .group-btn:hover {
+            background: linear-gradient(90deg, #1456a0 60%, #1976d2 100%);
+            box-shadow: 0 4px 16px rgba(25, 118, 210, 0.15);
+        }
+
+        .group-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .group-table th,
+        .group-table td {
+            padding: 14px 12px;
+            font-size: 15px;
+            border-bottom: 1px solid #e5e9f2;
+            text-align: center;
+        }
+
+        .group-table th {
+            background: linear-gradient(90deg, #e3f0ff 60%, #f7faff 100%);
+            color: #1976d2;
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .group-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .group-table tbody tr:hover {
+            background: #f0f6ff;
+            transition: background 0.2s;
+        }
+
+        h2 {
+            margin-bottom: 24px;
+            color: #1976d2;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* 隐藏数字输入框的上下箭头 */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* 针对Firefox浏览器 */
+        /* input[type="number"] {
+            -moz-appearance: textfield;
+        } */
+
+        @media (max-width: 1100px) {
+
+            .main-box,
+            .card-box {
+                padding: 12px 6px;
+            }
+
+            #groupSearchForm {
+                gap: 12px;
+            }
+
+            .group-table th,
+            .group-table td {
+                font-size: 13px;
+                padding: 8px 4px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .main-box {
+                padding: 2px;
+            }
+
+            .card-box {
+                padding: 8px 4px;
+            }
+
+            #groupSearchForm {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-inner">
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">代购页</a></li>
+                <li><a href="#">拼团页</a></li>
+                <li><a href="#">验厂页</a></li>
+                <li class="tool-dropdown-wrapper">
+                    <a href="#" class="tool-link">物流工具</a>
+                    <div class="tool-dropdown">
+                        <div class="tool-dropdown-col">
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔢</span>运费计算</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>轨迹查询</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔍</span>包裹跟踪</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🛃</span>清关助手</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>箱型推荐</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⏱️</span>时效查询</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">💰</span>费用明细</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⛔</span>禁运品查询</a>
+                                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">✨</span>增值服务</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#">诚邀代理商</a></li>
+            </ul>
+            <div class="profile-dropdown-wrapper">
+                <div class="profile">&#x1F464;</div>
+                <ul class="dropdown">
+                    <li><a href="#">个人信息</a></li>
+                    <li><a href="#">订单</a></li>
+                    <li><a href="#">会员</a></li>
+                    <li><a href="#">我的返利</a></li>
+                    <li><a href="#">设置</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="main-box">
+        <!-- 搜索栏区：运输方式切换 + 动态表单 -->
+        <div class="card-box"
+            style="background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,0.08);padding:40px 32px 32px 32px;margin-bottom:32px;">
+            <!-- 运输方式切换 -->
+            <div id="transportTabs" style="display:flex;gap:32px;margin-bottom:32px;">
+                <button type="button" class="group-btn transport-tab active" data-type="air">国际空运</button>
+                <button type="button" class="group-btn transport-tab" data-type="sea">海运散货</button>
+
+                <button type="button" class="group-btn transport-tab" data-type="fullsea">海运整柜</button>
+                <button type="button" class="group-btn transport-tab" data-type="road">国际路运</button>
+            </div>
+
+            <!-- 动态表单区 -->
+            <form id="groupSearchForm"
+                style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;min-height:80px;width:100%;"
+                autocomplete="off" onsubmit="return false;">
+                <!-- JS渲染表单内容 -->
+            </form>
+        </div>
+        <!-- ...拼团列表... -->
+        <h2 style="margin-bottom:24px;color:#1976d2;">拼团列表 Group Buying List</h2>
+        <table class="group-table">
+            <thead>
+                <!-- <tr>
+                    <th>时间</th>
+                    <th>运输条款</th>
+                    <th>起运地</th>
+                    <th>目的地</th>
+                    <th>运输方式</th>
+                    <th>包含货物</th>
+                    <th>运费</th>
+                    <th>包装方式</th>
+                    <th>价格</th>
+                    <th>操作</th>
+                </tr> -->
+            </thead>
+            <tbody id="groupTableBody">
+                <!-- JS渲染数据 -->
+            </tbody>
+        </table>
+    </div>
+
+
+    <script>
+        // 拼团数据
+        const groupList = [
+            // 国际空运
+            {
+
+                type: 'air',
+                clause: 'FOB',
+                origin: '上海浦东机场',
+                destination: '洛杉矶机场',
+                transport: '国际空运',
+                flightDate: '2025-09-10',
+                flightNo: 'CA987',
+                mawb: '123-45678901',
+                fee: 18.5,
+                feeType: '公斤',
+                airType: '直达',
+                price: 1850,
+                packageType: '托盘',
+                timeliness: '3-5天'
+            },
+            {
+
+                type: 'air',
+                clause: 'CIF',
+                origin: '深圳宝安机场',
+                destination: '汉堡HAM机场',
+                transport: '国际空运',
+                flightDate: '2025-09-12',
+                flightNo: 'LH789',
+                mawb: '020-98765432',
+                fee: 22.0,
+                feeType: '公斤',
+                airType: '中转',
+                price: 2200,
+                packageType: '纸箱',
+                timeliness: '5-7天'
+            },
+            {
+
+                type: 'air',
+                clause: 'EXW',
+                origin: '广州白云机场',
+                destination: '纽约JFK机场',
+                transport: '国际空运',
+                flightDate: '2025-09-15',
+                flightNo: 'CZ123',
+                mawb: '999-12345678',
+                fee: 20.0,
+                feeType: '公斤',
+                airType: '直达',
+                price: 2000,
+                packageType: '托盘',
+                timeliness: '4-6天'
+            },
+            {
+
+                type: 'air',
+                clause: 'DDP',
+                origin: '北京首都机场',
+                destination: '伦敦希思罗机场',
+                transport: '国际空运',
+                flightDate: '2025-09-18',
+                flightNo: 'BA456',
+                mawb: '888-87654321',
+                fee: 25.0,
+                feeType: '公斤',
+                airType: '中转',
+                price: 2500,
+                packageType: '纸箱',
+                timeliness: '6-8天'
+            },
+            {
+
+                type: 'air',
+                clause: 'FCA',
+                origin: '成都双流机场',
+                destination: '迪拜DXB机场',
+                transport: '国际空运',
+                flightDate: '2025-09-20',
+                flightNo: 'EK789',
+                mawb: '777-23456789',
+                fee: 19.0,
+                feeType: '公斤',
+                airType: '直达',
+                price: 1900,
+                packageType: '托盘',
+                timeliness: '3-5天'
+            },
+            // 海运散货
+            {
+                type: 'sea',
+                cutoff: '2025-09-15',
+                clause: 'EXW',
+                warehouse: '上海外高桥',
+                destination: '新加坡港',
+                fee: 8.0,
+                cbm: 2.5,
+                goodsType: '普货',
+                timeliness: '10-15天'
+            },
+            {
+                type: 'sea',
+                cutoff: '2025-09-18',
+                clause: 'DDP',
+                warehouse: '宁波北仑',
+                destination: '悉尼港',
+                fee: 15.0,
+                cbm: 3.2,
+                goodsType: '敏感货',
+                timeliness: '12-18天'
+            },
+            {
+                type: 'sea',
+                cutoff: '2025-09-20',
+                clause: 'FOB',
+                warehouse: '天津港',
+                destination: '鹿特丹港',
+                fee: 10.0,
+                cbm: 4.0,
+                goodsType: '内电',
+                timeliness: '15-20天'
+            },
+            {
+                type: 'sea',
+                cutoff: '2025-09-22',
+                clause: 'CIF',
+                warehouse: '青岛港',
+                destination: '温哥华港',
+                fee: 12.0,
+                cbm: 3.5,
+                goodsType: '液体化工货',
+                timeliness: '18-25天'
+            },
+            {
+                type: 'sea',
+                cutoff: '2025-09-25',
+                clause: 'FCA',
+                warehouse: '厦门港',
+                destination: '曼谷港',
+                fee: 9.0,
+                cbm: 2.8,
+                goodsType: '普货',
+                timeliness: '10-14天'
+            },
+            // 海运整柜
+            {
+                type: 'fullsea',
+                clause: 'FCA',
+                origin: '深圳盐田港仓库',
+                destination: '东京港',
+                fee20gp: 12000,
+                fee40hq: 18000,
+                carrier: 'COSCO',
+                sailDate: '2025-09-25',
+                packageType: '托盘',
+                timeliness: '7-12天'
+            },
+            {
+                type: 'fullsea',
+                clause: 'FOB',
+                origin: '上海洋山港仓库',
+                destination: '洛杉矶港',
+                fee20gp: 11500,
+                fee40hq: 17500,
+                carrier: 'MSC',
+                sailDate: '2025-09-28',
+                packageType: '纸箱',
+                timeliness: '15-22天'
+            },
+            {
+                type: 'fullsea',
+                clause: 'EXW',
+                origin: '宁波舟山港仓库',
+                destination: '墨尔本港',
+                fee20gp: 11000,
+                fee40hq: 17000,
+                carrier: 'ONE',
+                sailDate: '2025-09-30',
+                packageType: '托盘',
+                timeliness: '12-18天'
+            },
+            {
+                type: 'fullsea',
+                clause: 'CIF',
+                origin: '青岛港仓库',
+                destination: '釜山港',
+                fee20gp: 10500,
+                fee40hq: 16500,
+                carrier: 'HMM',
+                sailDate: '2025-10-02',
+                packageType: '纸箱',
+                timeliness: '5-8天'
+            },
+            {
+                type: 'fullsea',
+                clause: 'DDP',
+                origin: '广州南沙港仓库',
+                destination: '胡志明港',
+                fee20gp: 9500,
+                fee40hq: 14500,
+                carrier: 'CMA CGM',
+                sailDate: '2025-10-05',
+                packageType: '托盘',
+                timeliness: '8-12天'
+            },
+            // 国际路运
+            {
+                type: 'road',
+                cutoff: '2025-09-15',
+                clause: 'EXW',
+                warehouse: '上海外高桥仓库',
+                destination: '新加坡港',
+                fee: 8.0,
+                cbm: 2.5,
+                goodsType: '普货',
+                timeliness: '10-15天'
+            },
+            {
+                type: 'road',
+                cutoff: '2025-09-18',
+                clause: 'DDP',
+                warehouse: '宁波北仑仓库',
+                destination: '悉尼港',
+                fee: 15.0,
+                cbm: 3.2,
+                goodsType: '敏感货',
+                timeliness: '12-18天'
+            },
+            {
+                type: 'road',
+                cutoff: '2025-09-20',
+                clause: 'FOB',
+                warehouse: '天津港仓库',
+                destination: '鹿特丹港',
+                fee: 10.0,
+                cbm: 4.0,
+                goodsType: '内电',
+                timeliness: '15-20天'
+            },
+            {
+                type: 'road',
+                cutoff: '2025-09-22',
+                clause: 'CIF',
+                warehouse: '青岛港仓库',
+                destination: '温哥华港',
+                fee: 12.0,
+                cbm: 3.5,
+                goodsType: '液体化工货',
+                timeliness: '18-25天'
+            },
+            {
+                type: 'road',
+                cutoff: '2025-09-25',
+                clause: 'FCA',
+                warehouse: '厦门港仓库',
+                destination: '曼谷港',
+                fee: 9.0,
+                cbm: 2.8,
+                goodsType: '普货',
+                timeliness: '10-14天'
+            },
+        ];
+
+        // 搜索表单模板
+        const formTemplates = {
+            air: `
+                <label style="font-weight:bold;">选择身份</label>
+                <select class="input" style="width:120px;">
+                    <option value="1">发货人</option>
+                    <option value="2">收货人</option>
+                </select>
+                <label style="font-weight:bold;">目的港</label>
+                <input type="text" class="input" placeholder="目的机场" style="width:140px;">
+                <label style="font-weight:bold;">货物类型</label>
+                <select class="input" style="width:160px;">
+                    <option>普货</option>
+                    <option>敏感货</option>
+                    <option>内电</option>
+                    <option>液体化工货</option>
+                </select>
+                <label style="font-weight:bold;">运输条款</label>
+                <select class="input" style="width:200px;">
+                    <option value="">请选择运输条款</option>
+                    <option value="FOB">FOB</option>
+                    <option value="CIF">CIF</option>
+                    <option value="EXW">EXW</option>
+                    <option value="FCA">FCA</option>
+                    <option value="DDU">DDU</option>
+                </select>
+                <label style="font-weight:bold;">件数</label>
+                <input type="text" class="input" placeholder="件数" style="width:80px;">
+                <label style="font-weight:bold;">包装方式</label>
+                <select class="input" style="width:120px;">
+                    <option>托盘</option>
+                    <option>纸箱</option>
+                </select>
+                <label style="font-weight:bold;">重量KG</label>
+                <input type="text" class="input" placeholder="重量KG" style="width:100px;">
+                <label style="font-weight:bold;">体积(m³)</label>
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <input type="text" class="input" id="volumeInput" placeholder="请输入体积" style="width:100px;">
+                </div>
+                <button type="button" class="group-btn" id="calcVolumeBtn">精准材积</button>
+                <div style="flex:1"></div>
+                <button class="group-btn" type="submit" style="margin-left:auto;">查价</button>
+                `,
+            sea: `
+                <label style="font-weight:bold;">起运港</label>
+                <input type="text" class="input" placeholder="起运港" style="width:140px;">
+                <label style="font-weight:bold;">目的港</label>
+                <input type="text" class="input" placeholder="目的港" style="width:140px;">
+                <label style="font-weight:bold;">货物类型</label>
+                <select class="input" style="width:160px;">
+                    <option>普货</option>
+                    <option>敏感货</option>
+                    <option>内电</option>
+                    <option>液体化工货</option>
+                </select>
+                <label style="font-weight:bold;">运输条款</label>
+                <select class="input" style="width:200px;">
+                    <option value="">请选择运输条款</option>
+                    <option value="FOB">FOB</option>
+                    <option value="CIF">CIF</option>
+                    <option value="EXW">EXW</option>
+                    <option value="FCA">FCA</option>
+                    <option value="DDU">DDU</option>
+                </select>
+                <label style="font-weight:bold;">件数</label>
+                <input type="text" class="input" placeholder="件数" style="width:80px;">
+                <label style="font-weight:bold;">包装方式</label>
+                <select class="input" style="width:120px;">
+                    <option>托盘</option>
+                    <option>纸箱</option>
+                </select>
+                <label style="font-weight:bold;">重量KG</label>
+                <input type="text" class="input" placeholder="重量KG" style="width:100px;">
+                <label style="font-weight:bold;">体积(m³)</label>
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <input type="text" class="input" id="volumeInput" placeholder="请输入体积" style="width:100px;">
+                </div>
+                <button type="button" class="group-btn" id="calcVolumeBtn">精准材积</button>
+                <div style="flex:1"></div>
+                <button class="group-btn" type="submit" style="margin-left:auto;">查价</button>
+            `,
+            fullsea: `
+                <label style="font-weight:bold;">起运港</label>
+                <input type="text" class="input" placeholder="起运港" style="width:140px;">
+                <label style="font-weight:bold;">目的港</label>
+                <input type="text" class="input" placeholder="目的港" style="width:140px;">
+                <label style="font-weight:bold;">货物类型</label>
+                <select class="input" style="width:160px;">
+                    <option>普货</option>
+                    <option>敏感货</option>
+                    <option>内电</option>
+                    <option>液体化工货</option>
+                </select>
+                <label style="font-weight:bold;">运输条款</label>
+                <select class="input" style="width:200px;">
+                    <option value="">请选择运输条款</option>
+                    <option value="FOB">FOB</option>
+                    <option value="CIF">CIF</option>
+                    <option value="EXW">EXW</option>
+                    <option value="FCA">FCA</option>
+                    <option value="DDU">DDU</option>
+                </select>
+                <div style="flex:1"></div>
+                <button class="group-btn" type="submit" style="margin-left:auto;">查价</button>
+            `,
+            road: `
+                <label style="font-weight:bold;">起运港</label>
+                <input type="text" class="input" placeholder="起运港" style="width:140px;">
+                <label style="font-weight:bold;">目的港</label>
+                <input type="text" class="input" placeholder="目的港" style="width:140px;">
+                <label style="font-weight:bold;">货物类型</label>
+                <select class="input" style="width:160px;">
+                    <option>普货</option>
+                    <option>敏感货</option>
+                    <option>内电</option>
+                    <option>液体化工货</option>
+                </select>
+                <label style="font-weight:bold;">运输条款</label>
+                <select class="input" style="width:200px;">
+                    <option value="">请选择运输条款</option>
+                    <option value="FOB">FOB</option>
+                    <option value="CIF">CIF</option>
+                    <option value="EXW">EXW</option>
+                    <option value="FCA">FCA</option>
+                    <option value="DDU">DDU</option>
+                </select>
+                <label style="font-weight:bold;">件数</label>
+                <input type="text" class="input" placeholder="件数" style="width:80px;">
+                <label style="font-weight:bold;">包装方式</label>
+                <select class="input" style="width:120px;">
+                    <option>托盘</option>
+                    <option>纸箱</option>
+                </select>
+                <label style="font-weight:bold;">重量KG</label>
+                <input type="text" class="input" placeholder="重量KG" style="width:100px;">
+                <label style="font-weight:bold;">体积(m³)</label>
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <input type="text" class="input" id="volumeInput" placeholder="请输入体积" style="width:100px;">
+                </div>
+                <button type="button" class="group-btn" id="calcVolumeBtn">精准材积</button>
+                <div style="flex:1"></div>
+                <button class="group-btn" type="submit" style="margin-left:auto;">查价</button>
+            `,
+        };
+
+        // 渲染表单
+        function renderSearchForm(type) {
+            document.getElementById('groupSearchForm').innerHTML = formTemplates[type];
+        }
+
+        // 渲染表头
+        function renderGroupTableHeader(type) {
+            const thead = document.querySelector('.group-table thead');
+            if (type === 'air') {
+                thead.innerHTML = `
+                    <tr>
+                        <th>运输条款</th>
+                        <th>启运港</th>
+                        <th>目的港</th>
+                        <th>运输方式</th>
+                        <th>航班日期</th>
+                        <th>航班号</th>
+                        <th>MAWB NO</th>
+                        <th>包装方式</th>
+                        <th>时效</th>
+                        <th>价格</th>
+                        <th>操作</th>
+                    </tr>
+                `;
+            } else if (type === 'sea') {
+                thead.innerHTML = `
+            <tr>
+                <th>截仓时间</th>
+                <th>运输条款</th>
+                <th>起运港</th>
+                <th>目的港</th>
+                <th>货物类型</th>
+                <th>运费/CBM</th>
+                <th>时效</th>
+                <th>操作</th>
+            </tr>
+        `;
+            } else if (type === 'fullsea') {
+                thead.innerHTML = `
+            <tr>
+                <th>运输条款</th>
+                <th>发货仓库</th>
+                <th>目的港</th>
+                <th>包装方式</th>
+                <th>20GP</th>
+                <th>40HQ</th>
+                <th>船公司</th>
+                <th>开船日期</th>
+                <th>时效</th>
+                <th>操作</th>
+            </tr>
+        `;
+            } else if (type === 'road') {
+                thead.innerHTML = `
+            <tr>
+                <th>截仓时间</th>
+                <th>运输条款</th>
+                <th>发货仓库</th>
+                <th>目的港</th>
+                <th>货物类型</th>
+                <th>运费/CBM</th>
+                <th>时效</th>
+                <th>操作</th>
+            </tr>
+        `;
+            }
+        }
+
+        // 拼团列表渲染
+        function renderGroupTable(type) {
+            const tbody = document.getElementById('groupTableBody');
+            tbody.innerHTML = groupList.filter(item => item.type === type).map(item => {
+                if (type === 'air') {
+                    return `
+                        <tr>
+                            <td>${item.clause}</td>
+                            <td>${item.origin}</td>
+                            <td>${item.destination}</td>
+                            <td>${item.transport}</td>
+                            <td>${item.flightDate}</td>
+                            <td>${item.flightNo}</td>
+                            <td>${item.mawb}</td>
+                            <td>${item.packageType || ''}</td>
+                            <td>${item.timeliness || ''}</td>
+                            <td>￥${item.price}</td>
+                            <td>
+                                <button class="group-btn" onclick="goToGroupApplication(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+                                    去拼团
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                } else if (type === 'sea') {
+                    return `
+                        <tr>
+                            <td>${item.cutoff}</td>
+                            <td>${item.clause}</td>
+                            <td>${item.warehouse}</td>
+                            <td>${item.destination}</td>
+                            <td>${item.goodsType || ''}</td>
+                            <td>${item.timeliness || ''}</td>
+                            <td>￥${item.fee}/${item.cbm} m³</td>
+                            <td>
+                                <button class="group-btn" onclick="goToGroupApplication(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+                                    去拼团
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                } else if (type === 'fullsea') {
+                    return `
+                        <tr>
+                            <td>${item.clause}</td>
+                            <td>${item.origin}</td>
+                            <td>${item.destination}</td>
+                            <td>${item.packageType || ''}</td>
+                            <td>￥${item.fee20gp}</td>
+                            <td>￥${item.fee40hq}</td>
+                            <td>${item.carrier}</td>
+                            <td>${item.sailDate}</td>
+                            <td>${item.timeliness}</td>
+                            <td>
+                                <button class="group-btn" onclick="goToGroupApplication(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+                                    去拼团
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                } else if (type === 'road') {
+                    return `
+                        <tr>
+                            <td>${item.cutoff}</td>
+                            <td>${item.clause}</td>
+                            <td>${item.warehouse}</td>
+                            <td>${item.destination}</td>
+                            <td>${item.goodsType || ''}</td>
+                            <td>${item.timeliness || ''}</td>
+                            <td>￥${item.fee}/${item.cbm} m³</td>
+                            <td>
+                                <button class="group-btn" onclick="goToGroupApplication(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+                                    去拼团
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }
+                return '';
+            }).join('');
+        }
+
+        // 跳转到拼团申请页面
+        function goToGroupApplication(data) {
+            // 将运输方式也加入到数据中
+            const queryString = new URLSearchParams({ ...data, type: data.type }).toString();
+            window.open(`group_buying_application_first.html?${queryString}`, '_blank');
+        }
+
+        renderGroupTable();
+
+        // 在body末尾插入精准材积模态框
+        var volumeModalHtml = `
+            <div id="volumeModal" style="display:none;position:fixed;left:0;top:0;width:100vw;height:100vh;background:rgba(0,0,0,0.35);z-index:9999;align-items:center;justify-content:center;">
+                <div style="background:#fff;padding:32px 24px;border-radius:10px;max-width:350px;width:90%;margin:auto;box-shadow:0 4px 24px rgba(0,0,0,0.12);">
+                    <div style="font-size:18px;font-weight:bold;margin-bottom:18px;">精准材积计算</div>
+                    <div style="margin-bottom:12px;"><label>长(cm)</label> <input type="number" id="modalLengthInput" style="width:80px;"></div>
+                    <div style="margin-bottom:12px;"><label>宽(cm)</label> <input type="number" id="modalWidthInput" style="width:80px;"></div>
+                    <div style="margin-bottom:12px;"><label>高(cm)</label> <input type="number" id="modalHeightInput" style="width:80px;"></div>
+                    <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:12px;">
+                        <button class="group-btn" id="btn-modal-volume-confirm" type="button">确定</button>
+                        <button class="group-btn" id="btn-modal-volume-cancel" type="button" style="background:#999;">关闭</button>
+                    </div>
+                </div>
+            </div>`;
+        document.body.insertAdjacentHTML('beforeend', volumeModalHtml);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // 绑定精准材积按钮
+            function bindVolumeBtn() {
+                var calcBtn = document.getElementById('calcVolumeBtn');
+                var volumeModal = document.getElementById('volumeModal');
+                var confirmBtn = document.getElementById('btn-modal-volume-confirm');
+                var cancelBtn = document.getElementById('btn-modal-volume-cancel');
+                var volumeInput = document.getElementById('volumeInput');
+                if (calcBtn && volumeModal) {
+                    calcBtn.addEventListener('click', function () {
+                        document.getElementById('modalLengthInput').value = '';
+                        document.getElementById('modalWidthInput').value = '';
+                        document.getElementById('modalHeightInput').value = '';
+                        volumeModal.style.display = 'flex';
+                    });
+                }
+                if (confirmBtn) {
+                    confirmBtn.addEventListener('click', function () {
+                        var l = parseFloat(document.getElementById('modalLengthInput').value) || 0;
+                        var w = parseFloat(document.getElementById('modalWidthInput').value) || 0;
+                        var h = parseFloat(document.getElementById('modalHeightInput').value) || 0;
+                        if (l > 0 && w > 0 && h > 0) {
+                            var cbm = (l * w * h / 1000000).toFixed(4);
+                            if (volumeInput) volumeInput.value = cbm;
+                            volumeModal.style.display = 'none';
+                        } else {
+                            alert('请填写完整长宽高');
+                        }
+                    });
+                }
+                if (cancelBtn) {
+                    cancelBtn.addEventListener('click', function () {
+                        volumeModal.style.display = 'none';
+                    });
+                }
+            }
+            // 每次渲染表单后绑定按钮
+            function renderSearchForm(type) {
+                document.getElementById('groupSearchForm').innerHTML = formTemplates[type];
+                bindVolumeBtn();
+            }
+            // 初始化时渲染空运表单
+            renderSearchForm('air');
+        });
+
+        // 运输方式tab切换
+        document.querySelectorAll('.transport-tab').forEach(btn => {
+            btn.onclick = function () {
+                document.querySelectorAll('.transport-tab').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const type = this.dataset.type;
+                renderSearchForm(type);
+                renderGroupTableHeader(type);
+                renderGroupTable(type);
+            };
+        });
+
+        // 页面加载时默认显示国际空运
+        renderSearchForm('air');
+        renderGroupTableHeader('air');
+        renderGroupTable('air');
+    </script>
+</body>
+
+</html>
