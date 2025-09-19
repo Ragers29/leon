@@ -1,0 +1,593 @@
+<!-- 代购订单详情页 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>代购订单详情</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: #f7f8fa;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 32px 40px;
+        }
+
+        .title {
+            font-size: 22px;
+            color: #1677ff;
+            font-weight: bold;
+            margin-bottom: 28px;
+        }
+
+        .info-row {
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .info-label {
+            color: #888;
+            margin-right: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0 16px 0;
+            background: #fff;
+        }
+
+        th,
+        td {
+            border: 1px solid #e5e5e5;
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        th {
+            background: #f7f8fa;
+            color: #1677ff;
+            font-weight: 500;
+        }
+
+        .total-row td {
+            background: #f7f8fa;
+            font-weight: bold;
+            color: #d4380d;
+        }
+
+        .btn-row {
+            text-align: right;
+            margin-top: 32px;
+        }
+
+        .btn {
+            background: #1677ff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 32px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: 16px;
+        }
+
+        .btn.gray {
+            background: #888;
+        }
+
+        .btn-row .btn:first-child {
+            margin-left: 0;
+        }
+
+        .modal-mask {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.25);
+            z-index: 9999;
+        }
+
+        .modal {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            padding: 32px 40px;
+            z-index: 10000;
+            min-width: 340px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1677ff;
+            margin-bottom: 18px;
+        }
+
+        .modal-row {
+            margin-bottom: 16px;
+        }
+
+        .modal label {
+            display: inline-block;
+            min-width: 90px;
+            color: #888;
+        }
+
+        .modal input[type="text"],
+        .modal input[type="password"] {
+            padding: 7px 12px;
+            border-radius: 5px;
+            border: 1px solid #e5e5e5;
+            font-size: 15px;
+            width: 180px;
+        }
+
+        .modal select {
+            padding: 7px 12px;
+            border-radius: 5px;
+            border: 1px solid #e5e5e5;
+            font-size: 15px;
+        }
+
+        .modal .pay-btn {
+            background: #1677ff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 28px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-right: 16px;
+        }
+
+        .modal .close-btn {
+            background: #888;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 28px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .modal .modal-row img {
+            max-width: 120px;
+            margin-top: 8px;
+        }
+
+        .flow-box {
+            position: absolute;
+            right: 40px;
+            top: 40px;
+            width: 180px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 24px 18px;
+            font-size: 15px;
+            z-index: 10;
+        }
+
+        .flow-title {
+            color: #1677ff;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .flow-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #e5e5e5;
+            color: #888;
+            text-align: center;
+            line-height: 22px;
+            font-weight: bold;
+            margin-right: 10px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .flow-step.active .flow-circle {
+            background: #1677ff;
+            color: #fff;
+        }
+
+        .flow-step.active .flow-label {
+            color: #1677ff;
+            font-weight: bold;
+        }
+
+        .flow-label {
+            flex: 1;
+            color: #888;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="detailContainer">
+        <!-- 详情内容由 JS 渲染 -->
+    </div>
+    <div class="flow-box" id="orderFlowBox">
+        <!-- 订单流程由 JS 渲染 -->
+    </div>
+    <script>
+        // 5种订单状态的模拟数据
+        const orders = [
+            {
+                id: 'P20230901',
+                status: '待提交',
+                time: '2025-09-01 10:23',
+                goods: [
+                    { name: '手机', price: 2000, qty: 2, spec: '128G 黑色', weight: 0.4 },
+                    { name: '耳机', price: 300, qty: 3, spec: '蓝牙', weight: 0.05 }
+                ]
+            },
+            {
+                id: 'P20230903',
+                status: '待付款',
+                time: '2025-09-03 09:45',
+                submitTime: '2025-09-03 10:00',
+                goods: [
+                    { name: '服装', price: 180, qty: 5, spec: 'XL', weight: 0.3, freight: 20 },
+                    { name: '鞋', price: 350, qty: 2, spec: '42码', weight: 0.8, freight: 35 }
+                ]
+            },
+            {
+                id: 'P20230904',
+                status: '待采购',
+                method: '微信支付',
+                playPrice: 1500,                
+                time: '2025-09-04 14:20',
+                submitTime: '2025-09-04 15:00',
+                payTime: '2025-09-04 15:30',
+                goods: [
+                    { name: '食品', price: 50, qty: 10, spec: '巧克力', status: '已采购' },
+                    { name: '巧克力', price: 25, qty: 20, spec: '黑巧', status: '待采购' }
+                ]
+            },
+            {
+                id: 'P20230905',
+                status: '待入仓',
+                time: '2025-09-05 16:05',
+                submitTime: '2025-09-05 16:30',
+                payTime: '2025-09-05 17:00',
+                goods: [
+                    { name: '玩具', price: 120, qty: 4, spec: '积木', express: 'SF123456' },
+                    { name: '积木', price: 80, qty: 6, spec: '大号', express: 'SF123457' }
+                ]
+            },
+            {
+                id: 'P20230906',
+                status: '待转运',
+                time: '2025-09-06 13:30',
+                submitTime: '2025-09-06 14:00',
+                payTime: '2025-09-06 14:30',
+                warehouseTime: '2025-09-06 15:00',
+                goods: [
+                    { name: '家电', price: 600, qty: 1, spec: '电饭煲', },
+                    { name: '电饭煲', price: 650, qty: 2, spec: '智能', }
+                ]
+            }
+        ];
+
+        // 获取订单编号
+        function getOrderId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('orderId');
+        }
+
+        // 格式化金额
+        function formatMoney(val) {
+            return '¥' + Number(val).toFixed(2);
+        }
+
+        // 渲染详情
+        function renderDetail(order) {
+            let html = `<div class="title">订单详情`;
+            if (order.status) {
+                html += ` <span style="font-size:16px;color:#1677ff;font-weight:normal;margin-left:18px;">- ${order.status}</span>`;
+            }
+            html += `</div>`;
+            html += `<div class="info-row"><span class="info-label">订单编号：</span>${order.id}</div>`;
+            html += `<div class="info-row"><span class="info-label">订单发起时间：</span>${order.time}</div>`;
+            html += `<div class="info-row"><span class="info-label">支付方式：</span>${order.method || '未选择'}</div>`;
+            html += `<div class="info-row"><span class="info-label">支付金额：</span>${order.playPrice ? formatMoney(order.playPrice) : '未支付'}</div>`;
+            if (order.submitTime) html += `<div class="info-row"><span class="info-label">订单提交时间：</span>${order.submitTime}</div>`;
+            if (order.payTime) html += `<div class="info-row"><span class="info-label">订单付款时间：</span>${order.payTime}</div>`;
+            if (order.warehouseTime) html += `<div class="info-row"><span class="info-label">订单入仓时间：</span>${order.warehouseTime}</div>`;
+
+            // 商品表格
+            if (order.status === '待提交') {
+                html += `<table>
+                    <thead>
+                        <tr>
+                            <th>商品名称</th>
+                            <th>单价</th>
+                            <th>数量</th>
+                            <th>规格</th>
+                            <th>总重量(kg)</th>
+                            <th>小计</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                let total = 0, totalWeight = 0;
+                order.goods.forEach(g => {
+                    let subtotal = g.price * g.qty;
+                    total += subtotal;
+                    totalWeight += g.weight * g.qty;
+                    html += `<tr>
+                        <td><a href="#" onclick="alert('点击跳转商品链接')">${g.name}</a></td>
+                        <td>${formatMoney(g.price)}</td>
+                        <td>${g.qty}</td>
+                        
+                        <td>${g.spec}</td>
+                        <td>${(g.weight * g.qty).toFixed(2)}</td>
+                        <td>${formatMoney(subtotal)}</td>
+                    </tr>`;
+                });
+                html += `<tr class="total-row">
+                    <td colspan="3">商品价格总计</td>
+                    <td colspan="3">${formatMoney(total)}</td>
+                </tr>`;
+                html += `</tbody></table>`;
+                html += `<div class="btn-row">
+                    <button class="btn gray" onclick="window.location.href='member_center.html'">返回</button>
+                    <button class="btn" onclick="alert('确认订单成功！')">确认订单</button>
+                </div>`;
+            } else if (order.status === '待付款') {
+                html += `<table>
+                    <thead>
+                        <tr>
+                            <th>商品名称</th>
+                            <th>单价</th>
+                            <th>数量</th>
+                            
+                            <th>规格</th>
+                            <th>总重量(kg)</th>
+                            <th>小计</th>
+                            <th>运费</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                let total = 0, totalWeight = 0, totalFreight = 0;
+                order.goods.forEach(g => {
+                    let subtotal = g.price * g.qty;
+                    total += subtotal;
+                    totalWeight += g.weight * g.qty;
+                    totalFreight += (g.freight || 0);
+                    html += `<tr>
+                        <td><a href="#" onclick="alert('点击跳转商品链接')">${g.name}</a></td>
+                        <td>${formatMoney(g.price)}</td>
+                        <td>${g.qty}</td>
+                        
+                        <td>${g.spec}</td>
+                        <td>${(g.weight * g.qty).toFixed(2)}</td>
+                        <td>${formatMoney(subtotal)}</td>
+                        <td>${formatMoney(g.freight || 0)}</td>
+                    </tr>`;
+                });
+                html += `<tr class="total-row">
+                    <td colspan="3">商品价格总计</td>
+                    <td colspan="4">${formatMoney(total)}</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3">订单运费总计</td>
+                    <td colspan="4">${formatMoney(totalFreight)}</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3">应付总计</td>
+                    <td colspan="4">${formatMoney(total + totalFreight)}</td>
+                </tr>`;
+                html += `</tbody></table>`;
+                html += `<div class="btn-row">
+                    <button class="btn gray" onclick="window.location.href='member_center.html'">返回</button>
+                    <button class="btn" onclick="showPayModal()">去付款</button>
+                </div>`;
+            } else if (order.status === '待采购') {
+                html += `<table>
+                    <thead>
+                        <tr>
+                            <th>商品名称</th>
+                            <th>单价</th>
+                            <th>规格</th>
+                            <th>数量</th>
+                            <th>小计</th>
+                            <th>采购状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                let total = 0;
+                order.goods.forEach(g => {
+                    let subtotal = g.price * g.qty;
+                    total += subtotal;
+                    html += `<tr>
+                        <td><a href="#">${g.name}</a></td>
+                        <td>${formatMoney(g.price)}</td>
+                        <td>${g.spec}</td>
+                        <td>${g.qty}</td>
+                        <td>${formatMoney(subtotal)}</td>
+                        <td>${g.status}</td>
+                    </tr>`;
+                });
+                html += `<tr class="total-row">
+                    <td colspan="4">商品价格总计</td>
+                    <td colspan="2">${formatMoney(total)}</td>
+                </tr>`;
+                html += `</tbody></table>`;
+                html += `<div class="btn-row">
+                    <button class="btn gray" onclick="window.location.href='member_center.html'">返回</button>
+                </div>`;
+            } else if (order.status === '待入仓') {
+                html += `<table>
+                    <thead>
+                        <tr>
+                            <th>商品名称</th>
+                            <th>规格</th>
+                            <th>单价</th>
+                            <th>数量</th>
+                            <th>小计</th>
+                            <th>快递面单</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                order.goods.forEach(g => {
+                    let subtotal = g.price * g.qty;
+                    html += `<tr>
+                        <td><a href="#" onclick="alert('点击跳转商品链接')">${g.name}</a></td>
+                        <td>${g.spec}</td>
+                        <td>${formatMoney(g.price)}</td>
+                        <td>${g.qty}</td>
+                        <td>${formatMoney(subtotal)}</td>
+                        <td>${g.express}</td>
+                    </tr>`;
+                });
+                html += `</tbody></table>`;
+                html += `<div class="btn-row">
+                    <button class="btn gray" onclick="window.location.href='member_center.html'">返回</button>
+                </div>`;
+            } else if (order.status === '待转运') {
+                html += `<table>
+                    <thead>
+                        <tr>
+                            <th>商品名称</th>
+                            <th>单价</th>
+                            <th>规格</th>
+                            <th>数量</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+                order.goods.forEach(g => {
+                    html += `<tr>
+                        <td><a href="#" onclick="alert('点击跳转商品链接')">${g.name}</a></td>
+                        <td>${formatMoney(g.price)}</td>
+                        <td>${g.spec}</td>
+                        <td>${g.qty}</td>
+                    </tr>`;
+                });
+                html += `</tbody></table>`;
+                html += `<div class="btn-row">
+                    <button class="btn gray" onclick="window.location.href='member_center.html'">返回</button>
+                    <button class="btn" onclick="alert('去发货')">去发货</button>
+                    <button class="btn" onclick="alert('去退运')">去退运</button>
+                </div>`;
+            } else {
+                html += `<div style="color:#888;">未找到该订单或状态不支持。</div>
+                <div class="btn-row">
+                    <button class="btn gray" onclick="window.location.href='member_center.html'">返回</button>
+                </div>`;
+            }
+            document.getElementById('detailContainer').innerHTML = html;
+        }
+
+        // 支付弹窗
+        function showPayModal() {
+            let modal = document.createElement('div');
+            modal.innerHTML = `
+                <div class="modal-mask" onclick="closePayModal()"></div>
+                <div class="modal">
+                    <div class="modal-title">选择支付方式</div>
+                    <div class="modal-row">
+                        <label>支付方式：</label>
+                        <select id="payType" onchange="toggleOfflineFields()">
+                            <option value="alipay">支付宝支付</option>
+                            <option value="wechat">微信支付</option>
+                            <option value="wallet">钱包余额支付</option>
+                            <option value="offline">线下支付</option>
+                        </select>
+                    </div>
+                    <div class="modal-row">
+                        <label>支付密码：</label>
+                        <input type="password" id="payPwd" placeholder="请输入支付密码">
+                    </div>
+                    <div class="modal-row" id="offlineFields" style="display:none;">
+                        <label>汇款银行全称：</label>
+                        <input type="text" id="bankName" placeholder="请输入银行全称">
+                    </div>
+                    <div class="modal-row" id="offlineImgRow" style="display:none;">
+                        <label>银行流水单图片：</label>
+                        <input type="file" id="bankImg" accept="image/*">
+                    </div>
+                    <div style="text-align:right;margin-top:18px;">
+                        <button class="pay-btn" onclick="confirmPay()">支付</button>
+                        <button class="close-btn" onclick="closePayModal()">返回</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        function closePayModal() {
+            document.querySelectorAll('.modal-mask,.modal').forEach(el => el && el.remove());
+        }
+        function toggleOfflineFields() {
+            let payType = document.getElementById('payType').value;
+            document.getElementById('offlineFields').style.display = payType === 'offline' ? 'block' : 'none';
+            document.getElementById('offlineImgRow').style.display = payType === 'offline' ? 'block' : 'none';
+        }
+        function confirmPay() {
+            alert('支付成功！');
+            closePayModal();
+        }
+
+        // 订单流程步骤
+        const flowSteps = [
+            { label: '待提交', key: '待提交' },
+            { label: '待付款', key: '待付款' },
+            { label: '待采购', key: '待采购' },
+            { label: '待入仓', key: '待入仓' },
+            { label: '待转运', key: '待转运' }
+        ];
+
+        // 渲染订单流程
+        function renderOrderFlow(currentStatus) {
+            let activeIndex = flowSteps.findIndex(step => step.key === currentStatus);
+            let html = `<div class="flow-title">订单流程</div>`;
+            flowSteps.forEach((step, idx) => {
+                let active = idx <= activeIndex ? 'active' : '';
+                html += `<div class="flow-step ${active}">
+                    <div class="flow-circle">${idx + 1}</div>
+                    <div class="flow-label">${step.label}</div>
+                </div>`;
+            });
+            document.getElementById('orderFlowBox').innerHTML = html;
+        }
+
+        // 页面初始化
+        window.onload = function () {
+            const orderId = getOrderId();
+            const order = orders.find(o => o.id === orderId);
+            renderDetail(order || {});
+            renderOrderFlow(order ? order.status : '');
+        };
+    </script>
+</body>
+
+</html>

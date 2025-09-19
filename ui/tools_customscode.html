@@ -1,0 +1,496 @@
+<!-- 物流工具-报关代码页 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>报关代码查询</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+        body {
+            background: #f5f8fe;
+            font-family: "微软雅黑", Arial, sans-serif;
+            margin: 0;
+        }
+
+        .customs-main {
+            max-width: 1100px;
+            margin: 40px auto 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 32px 32px 24px 32px;
+            display: flex;
+            gap: 32px;
+        }
+
+        .customs-menu {
+            width: 180px;
+            min-width: 140px;
+        }
+
+        .customs-menu-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .customs-menu-title:before {
+            content: "◆";
+            color: #1976d2;
+            font-size: 18px;
+            margin-right: 8px;
+        }
+
+        .customs-menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .customs-menu-list li {
+            padding: 10px 0 10px 18px;
+            font-size: 16px;
+            color: #333;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .customs-menu-list li.active {
+            background: #f7faff;
+            color: #1976d2;
+            border-left: 3px solid #1976d2;
+            font-weight: bold;
+        }
+
+        .customs-content {
+            flex: 1;
+        }
+
+        .customs-table-title {
+            background: #fafbfc;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .customs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 8px;
+        }
+
+        .customs-table th,
+        .customs-table td {
+            padding: 12px 8px;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .customs-table th {
+            background: #fafbfc;
+            color: #333;
+            font-weight: bold;
+            border-bottom: 1px solid #eee;
+        }
+
+        .customs-table tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .customs-table td {
+            vertical-align: middle;
+        }
+
+        @media (max-width: 900px) {
+            .customs-main {
+                flex-direction: column;
+                padding: 18px 6px;
+                gap: 0;
+            }
+
+            .customs-menu {
+                width: 100%;
+                min-width: 0;
+                margin-bottom: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="navbar">
+        <div class="navbar-inner">
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">代购页</a></li>
+                <li><a href="#">拼团页</a></li>
+                <li><a href="#">验厂页</a></li>
+                <li class="tool-dropdown-wrapper">
+                    <a href="#" class="tool-link">物流工具</a>
+                    <div class="tool-dropdown">
+                        <div class="tool-dropdown-col">
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔢</span>运费计算</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>轨迹查询</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔍</span>包裹跟踪</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🛃</span>清关助手</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>箱型推荐</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⏱️</span>时效查询</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">💰</span>费用明细</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⛔</span>禁运品查询</a>
+                                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">✨</span>增值服务</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#">诚邀代理商</a></li>
+            </ul>
+            <div class="profile-dropdown-wrapper">
+                <div class="profile">&#x1F464;</div>
+                <ul class="dropdown">
+                    <li><a href="#">个人信息</a></li>
+                    <li><a href="#">订单</a></li>
+                    <li><a href="#">会员</a></li>
+                    <li><a href="#">我的返利</a></li>
+                    <li><a href="#">设置</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="customs-main">
+        <div class="customs-menu">
+            <div class="customs-menu-title">报关代码查询</div>
+            <ul class="customs-menu-list" id="menuList">
+                <li class="active" data-type="trade">海关贸易性质码</li>
+                <li data-type="unit">海关商品单位码</li>
+                <li data-type="currency">币别码</li>
+                <li data-type="country">国别编码</li>
+                <li data-type="customscode">海关关别码</li>
+            </ul>
+        </div>
+        <div class="customs-content" id="customsContent">
+            <!-- 默认内容：海关贸易性质码 -->
+            <div class="customs-table-title">海关贸易性质码</div>
+            <table class="customs-table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>名称</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>10</td>
+                        <td>一般贸易</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>国家间、国际组织无偿援助和赠送的物资</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>华侨、港澳台同胞、外籍华人捐赠物资</td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>补偿贸易</td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td>来料加工贸易</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>进料加工贸易</td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td>寄售代理贸易</td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td>边境小额贸易(边民互市除外)</td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td>来料加工工艺进口的设备</td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td>对外承包工程出口物物</td>
+                    </tr>
+                    <tr>
+                        <td>23</td>
+                        <td>租赁贸易</td>
+                    </tr>
+                    <tr>
+                        <td>25</td>
+                        <td>外商投资企业作为投资进口的设备、物品</td>
+                    </tr>
+                    <tr>
+                        <td>27</td>
+                        <td>进料加工贸易</td>
+                    </tr>
+                    <tr>
+                        <td>30</td>
+                        <td>易货贸易</td>
+                    </tr>
+                    <tr>
+                        <td>31</td>
+                        <td>免税外汇商品</td>
+                    </tr>
+                    <tr>
+                        <td>33</td>
+                        <td>保税仓库进出境货物</td>
+                    </tr>
+                    <tr>
+                        <td>39</td>
+                        <td>其他</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer-main">
+        <div class="footer-blocks">
+            <div class="footer-block company">
+                <div class="footer-title">公司介绍</div>
+                <div class="footer-desc">
+                    本平台专注于国际物流、拼团、代购、验厂等一站式服务，致力于为跨境电商和外贸企业提供高效、透明、便捷的物流解决方案。我们拥有丰富的行业经验和专业团队，服务覆盖全球主要国家和地区。</div>
+                <div class="footer-ads">广告位招商：欢迎品牌合作、物流推广、平台互推等多种广告合作方式，详情请联系商务经理。</div>
+            </div>
+            <div class="footer-block contact">
+                <div class="footer-title">联系方式</div>
+                <div class="footer-desc">
+                    客服电话：400-888-8888<br>邮箱：service@logistics.com<br>地址：深圳市南山区科技园创新大厦A座18F<br>微信客服：扫码关注公众号
+                </div>
+            </div>
+            <div class="footer-block links">
+                <div class="footer-title">友情链接</div>
+                <div class="footer-desc">
+                    <a href="#" class="footer-link">中国物流网</a><br>
+                    <a href="#" class="footer-link">跨境电商之家</a><br>
+                    <a href="#" class="footer-link">国际快递查询</a><br>
+                    <a href="#" class="footer-link">行业资讯</a>
+                </div>
+            </div>
+            <div class="footer-block ads">
+                <div class="footer-title">广告推荐</div>
+                <div class="footer-ads">[广告位1] 物流保险特惠<br>[广告位2] 海外仓储服务<br>[广告位3] 供应链金融</div>
+            </div>
+        </div>
+        <div class="footer-icp">
+            <div class="footer-qrcodes"
+                style="width:100%;padding:32px 0 24px 0;display:flex;justify-content:center;align-items:center;gap:48px;background:#222;">
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="客服二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">客服微信</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="公众号二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">官方公众号</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="小程序二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">小程序</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="APP二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">APP下载</div>
+                </div>
+            </div>
+            ©2025 xx物流平台 版权所有 | 粤ICP备12345678号 | 本站内容仅供参考，最终解释权归平台所有
+        </div>
+
+
+    </footer>
+
+
+    <script>
+        // 菜单与内容数据
+        const dataMap = {
+            trade: {
+                title: "海关贸易性质码",
+                head: ["序号", "名称"],
+                body: [
+                    ["10", "一般贸易"],
+                    ["11", "国家间、国际组织无偿援助和赠送的物资"],
+                    ["12", "华侨、港澳台同胞、外籍华人捐赠物资"],
+                    ["13", "补偿贸易"],
+                    ["14", "来料加工贸易"],
+                    ["15", "进料加工贸易"],
+                    ["16", "寄售代理贸易"],
+                    ["19", "边境小额贸易(边民互市除外)"],
+                    ["20", "来料加工工艺进口的设备"],
+                    ["22", "对外承包工程出口物物"],
+                    ["23", "租赁贸易"],
+                    ["25", "外商投资企业作为投资进口的设备、物品"],
+                    ["27", "进料加工贸易"],
+                    ["30", "易货贸易"],
+                    ["31", "免税外汇商品"],
+                    ["33", "保税仓库进出境货物"],
+                    ["39", "其他"]
+                ]
+            },
+            unit: {
+                title: "海关商品单位码",
+                head: ["序号", "名称"],
+                body: [
+                    ["1", "台座/艘/架/套/头/张/件/支/板/根/片/条/把/条/根"],
+                    ["2", "双/对"],
+                    ["4", "米"],
+                    ["5", "平方米"],
+                    ["6", "立方米"],
+                    ["7", "升"],
+                    ["9", "千克"],
+                    ["21", "百个,百枝,百把,百副,百片,百支"],
+                    ["31", "千个,千只,千块,千合,千枝,升升"],
+                    ["38", "千伏安"],
+                    ["39", "吨"],
+                    ["48", "千瓦"],
+                    ["49", "克拉"],
+                    ["58", "千瓦时"],
+                    ["59", "克"]
+                ]
+            },
+            currency: {
+                title: "币别码",
+                head: ["序号", "名称"],
+                body: [
+                    ["ATS", "奥地利先令"],
+                    ["AUD", "澳大利亚元"],
+                    ["BEF", "比利时法郎"],
+                    ["CAD", "加拿大元"],
+                    ["CHF", "瑞士法郎"],
+                    ["CNY", "人民币元"],
+                    ["DEM", "德国马克"],
+                    ["DKK", "丹麦克朗"],
+                    ["DZD", "阿尔及利亚第纳尔"],
+                    ["FIM", "芬兰马克"],
+                    ["FRF", "法兰西法郎"],
+                    ["GBP", "英镑"],
+                    ["GHC", "加纳塞地"],
+                    ["GNS", "几内亚法郎"],
+                    ["HKD", "港币"],
+                    ["IQD", "伊拉克第纳尔"],
+                    ["ITL", "意大利里拉"],
+                    ["JOD", "约旦第纳尔"],
+                    ["JPY", "日元"],
+                    ["KWD", "科威特第纳尔"]
+                ]
+            },
+            country: {
+                title: "国别编码",
+                head: ["序号", "国家名", "国家英文名"],
+                body: [
+                    ["101", "阿富汗", "Afghanistan"],
+                    ["102", "巴林", "Bahrain"],
+                    ["103", "孟加拉国", "Bangladesh"],
+                    ["104", "不丹", "Bhutan"],
+                    ["105", "文莱", "Brunei"],
+                    ["106", "缅甸", "Myanmar"],
+                    ["107", "柬埔寨", "Democratic Kampuchea"],
+                    ["108", "塞浦路斯", "Cyprus"],
+                    ["110", "香港", "Hong Kong"],
+                    ["111", "印度", "India"],
+                    ["112", "印度尼西亚", "Indonesia"],
+                    ["114", "伊拉克", "Iraq"],
+                    ["115", "以色列", "Israel"],
+                    ["116", "日本", "Japan"],
+                    ["117", "约旦", "Jordan"],
+                    ["118", "科威特", "Kuwait"],
+                    ["119", "老挝", "Laos,PDR"],
+                    ["120", "黎巴嫩", "Lebanon"],
+                    ["121", "澳门", "Macau"],
+                    ["122", "马来西亚", "Malaysia"]
+                ]
+            },
+            customscode: {
+                title: "海关关别码",
+                head: ["序号", "名称"],
+                body: [
+                    ["1", "北京海关"],
+                    ["2", "天津海关"],
+                    ["4", "石家庄海关"],
+                    ["5", "太原海关"],
+                    ["6", "满洲里海关"],
+                    ["7", "呼和浩特海关"],
+                    ["8", "沈阳海关"],
+                    ["9", "大连海关"],
+                    ["15", "长春海关"],
+                    ["19", "哈尔滨海关"],
+                    ["22", "上海海关"],
+                    ["23", "南京海关"],
+                    ["29", "杭州海关"],
+                    ["31", "宁波海关"],
+                    ["33", "合肥海关"],
+                    ["35", "福州海关"],
+                    ["37", "厦门海关"],
+                    ["40", "南昌海关"],
+                    ["42", "青岛海关"],
+                    ["46", "济南海关"]
+                ]
+            }
+        };
+
+        // 菜单切换逻辑
+        document.querySelectorAll('#menuList li').forEach(function (li) {
+            li.onclick = function () {
+                document.querySelectorAll('#menuList li').forEach(function (el) {
+                    el.classList.remove('active');
+                });
+                li.classList.add('active');
+                var type = li.getAttribute('data-type');
+                var info = dataMap[type];
+                var html = '<div class="customs-table-title">' + info.title + '</div>';
+                html += '<table class="customs-table"><thead><tr>';
+                info.head.forEach(function (h) {
+                    html += '<th>' + h + '</th>';
+                });
+                html += '</tr></thead><tbody>';
+                info.body.forEach(function (row) {
+                    html += '<tr>';
+                    row.forEach(function (cell) {
+                        html += '<td>' + cell + '</td>';
+                    });
+                    html += '</tr>';
+                });
+                html += '</tbody></table>';
+                document.getElementById('customsContent').innerHTML = html;
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>申报要素查询</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="base.css">
+    <style>
+        body {
+            background: #f5f8fe;
+            font-family: "微软雅黑", Arial, sans-serif;
+            margin: 0;
+        }
+
+        .main-box {
+            max-width: 1100px;
+            margin: 40px auto 0 auto;
+        }
+
+        .card-box {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 32px 32px 24px 32px;
+            margin-bottom: 24px;
+        }
+
+        .box-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d17fc7;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .box-title:before {
+            content: "◆";
+            color: #d17fc7;
+            font-size: 18px;
+            margin-right: 8px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 18px;
+        }
+
+        .form-row label {
+            font-size: 15px;
+            color: #333;
+            margin-right: 8px;
+        }
+
+        .input {
+            padding: 8px 12px;
+            font-size: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fff;
+            width: 260px;
+        }
+
+        .btn-query {
+            padding: 8px 32px;
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-query:active {
+            background: #1456a0;
+        }
+
+        .result-box {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 32px 32px 24px 32px;
+        }
+
+        .result-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .result-tip {
+            color: #f0ad4e;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .result-empty {
+            color: #888;
+            font-size: 15px;
+            text-align: center;
+            padding: 32px 0;
+        }
+
+        .declaration-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .declaration-table th,
+        .declaration-table td {
+            padding: 8px 10px;
+            font-size: 15px;
+            border: 1px solid #eee;
+            text-align: left;
+        }
+
+        .declaration-table th {
+            background: #f7faff;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .declaration-table .desc {
+            color: #888;
+        }
+
+        @media (max-width: 900px) {
+
+            .main-box,
+            .card-box,
+            .result-box {
+                padding: 12px 6px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <div class="navbar">
+        <div class="navbar-inner">
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">代购页</a></li>
+                <li><a href="#">拼团页</a></li>
+                <li><a href="#">验厂页</a></li>
+                <li class="tool-dropdown-wrapper">
+                    <a href="#" class="tool-link">物流工具</a>
+                    <div class="tool-dropdown">
+                        <div class="tool-dropdown-col">
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔢</span>运费计算</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>轨迹查询</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔍</span>包裹跟踪</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🛃</span>清关助手</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>箱型推荐</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⏱️</span>时效查询</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">💰</span>费用明细</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⛔</span>禁运品查询</a>
+                                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">✨</span>增值服务</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#">诚邀代理商</a></li>
+            </ul>
+            <div class="profile-dropdown-wrapper">
+                <div class="profile">&#x1F464;</div>
+                <ul class="dropdown">
+                    <li><a href="#">个人信息</a></li>
+                    <li><a href="#">订单</a></li>
+                    <li><a href="#">会员</a></li>
+                    <li><a href="#">我的返利</a></li>
+                    <li><a href="#">设置</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="main-box">
+        <div class="card-box">
+            <div class="box-title">申报要素查询</div>
+            <form id="declarationForm" autocomplete="off" onsubmit="return false;">
+                <div class="form-row">
+                    <label for="code">商品编码</label>
+                    <input type="text" id="code" class="input" placeholder="请输入商品编码">
+                    <label for="name">商品名称</label>
+                    <input type="text" id="name" class="input" placeholder="请输入商品名称">
+                    <button class="btn-query" id="queryBtn" type="submit">查询</button>
+                </div>
+            </form>
+        </div>
+        <div class="result-box" id="resultBox">
+            <div class="result-title">查询结果</div>
+            <div class="result-tip"><span style="color:#f0ad4e;">&#9888;</span> 查询结果仅供参考</div>
+            <div class="result-empty" id="resultEmpty">暂无查询结果哦 ~</div>
+            <div id="resultTableArea" style="display:none;"></div>
+        </div>
+    </div>
+    <footer class="footer-main">
+        <div class="footer-blocks">
+            <div class="footer-block company">
+                <div class="footer-title">公司介绍</div>
+                <div class="footer-desc">
+                    本平台专注于国际物流、拼团、代购、验厂等一站式服务，致力于为跨境电商和外贸企业提供高效、透明、便捷的物流解决方案。我们拥有丰富的行业经验和专业团队，服务覆盖全球主要国家和地区。</div>
+                <div class="footer-ads">广告位招商：欢迎品牌合作、物流推广、平台互推等多种广告合作方式，详情请联系商务经理。</div>
+            </div>
+            <div class="footer-block contact">
+                <div class="footer-title">联系方式</div>
+                <div class="footer-desc">
+                    客服电话：400-888-8888<br>邮箱：service@logistics.com<br>地址：深圳市南山区科技园创新大厦A座18F<br>微信客服：扫码关注公众号
+                </div>
+            </div>
+            <div class="footer-block links">
+                <div class="footer-title">友情链接</div>
+                <div class="footer-desc">
+                    <a href="#" class="footer-link">中国物流网</a><br>
+                    <a href="#" class="footer-link">跨境电商之家</a><br>
+                    <a href="#" class="footer-link">国际快递查询</a><br>
+                    <a href="#" class="footer-link">行业资讯</a>
+                </div>
+            </div>
+            <div class="footer-block ads">
+                <div class="footer-title">广告推荐</div>
+                <div class="footer-ads">[广告位1] 物流保险特惠<br>[广告位2] 海外仓储服务<br>[广告位3] 供应链金融</div>
+            </div>
+        </div>
+        <div class="footer-icp">
+            <div class="footer-qrcodes"
+                style="width:100%;padding:32px 0 24px 0;display:flex;justify-content:center;align-items:center;gap:48px;background:#222;">
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="客服二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">客服微信</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="公众号二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">官方公众号</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="小程序二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">小程序</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="APP二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">APP下载</div>
+                </div>
+            </div>
+            ©2025 xx物流平台 版权所有 | 粤ICP备12345678号 | 本站内容仅供参考，最终解释权归平台所有
+        </div>
+
+
+    </footer>
+
+
+    <script>
+        // 示例数据
+        const declarationData = [
+            {
+                code: "0808100000",
+                name: "鲜苹果",
+                elements: "1:品名;2:品牌类型;3:出口享惠情况;4:制作或保存方法（鲜）;5:种类（蛇果、加纳果、青苹果、富士等）;6:等级;7:品牌（中文或外文名称）;8:GTIN;9:CAS;10:其他;",
+                unit: "千克",
+                unitLegal: "无",
+                importRate: "100%",
+                importTax: "普通进口税率",
+                exportRate: "0",
+                exportTax: "出口退税率",
+                vat: "9%",
+                customs: "AB",
+                inspect: "P.R/Q.S",
+                desc: "鲜苹果"
+            },
+            {
+                code: "0813300000",
+                name: "苹果干",
+                elements: "1:品名;2:品牌类型;3:出口享惠情况;4:制作或保存方法（干）;5:GTIN;6:CAS;7:其他;",
+                unit: "千克",
+                unitLegal: "无",
+                importRate: "70%",
+                importTax: "普通进口税率",
+                exportRate: "25%",
+                exportTax: "出口退税率 13.0%",
+                vat: "9%",
+                customs: "AB",
+                inspect: "P.R/Q.S",
+                desc: "苹果干品目自0801至0806的干果除外"
+            }
+        ];
+
+        // 查询逻辑
+        document.getElementById('queryBtn').onclick = function () {
+            const code = document.getElementById('code').value.trim();
+            const name = document.getElementById('name').value.trim();
+            let results = [];
+            if (!code && !name) {
+                results = [];
+            } else {
+                results = declarationData.filter(item => {
+                    return (code && item.code.indexOf(code) === 0) || (name && item.name.indexOf(name) !== -1);
+                });
+            }
+            showResult(results);
+        };
+
+        function showResult(results) {
+            const empty = document.getElementById('resultEmpty');
+            const tableArea = document.getElementById('resultTableArea');
+            if (!results || results.length === 0) {
+                empty.style.display = '';
+                tableArea.style.display = 'none';
+                tableArea.innerHTML = '';
+            } else {
+                empty.style.display = 'none';
+                tableArea.style.display = '';
+                tableArea.innerHTML = results.map(item => `
+                    <table class="declaration-table">
+                        <tr>
+                            <th style="width:120px;">商品编码</th>
+                            <td>${item.code}</td>
+                        </tr>
+                        <tr>
+                            <th>商品名称</th>
+                            <td>${item.name}</td>
+                        </tr>
+                        <tr>
+                            <th>申报要素</th>
+                            <td>${item.elements}</td>
+                        </tr>
+                        <tr>
+                            <th>法定第一单位</th>
+                            <td>${item.unit}</td>
+                        </tr>
+                        <tr>
+                            <th>法定第二单位</th>
+                            <td>${item.unitLegal}</td>
+                        </tr>
+                        <tr>
+                            <th>最惠进口税率</th>
+                            <td>${item.importRate}</td>
+                        </tr>
+                        <tr>
+                            <th>普通进口税率</th>
+                            <td>${item.importTax}</td>
+                        </tr>
+                        <tr>
+                            <th>出口税率</th>
+                            <td>${item.exportRate}</td>
+                        </tr>
+                        <tr>
+                            <th>出口退税率</th>
+                            <td>${item.exportTax}</td>
+                        </tr>
+                        <tr>
+                            <th>增值税率</th>
+                            <td>${item.vat}</td>
+                        </tr>
+                        <tr>
+                            <th>海关监管条件</th>
+                            <td>${item.customs}</td>
+                        </tr>
+                        <tr>
+                            <th>检验检疫类别</th>
+                            <td>${item.inspect}</td>
+                        </tr>
+                        <tr>
+                            <th>商品描述</th>
+                            <td class="desc">${item.desc}</td>
+                        </tr>
+                    </table>
+                `).join('');
+            }
+        }
+    </script>
+</body>
+
+</html>

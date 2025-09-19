@@ -1,0 +1,50 @@
+.register-bg {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: url('register-bg.jpg') no-repeat center center/cover;
+  z-index: 0;
+}
+
+/* 登录方式切换按钮样式 */
+.login-switch {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.login-switch-btn {
+  padding: 8px 32px;
+  border: none;
+  border-radius: 20px;
+  background: #f4f8fe;
+  color: #3b4378;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.login-switch-btn.active {
+  background: #3b4378;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 区号下拉样式（如未在base.css已合并，可保留） */
+.country-code-select {
+  min-width: 60px;
+  max-width: 90px;
+  width: 80px;
+  height: 40px;
+  font-size: 16px;
+  border: 1px solid #e6eaf3;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #f5f8ff;
+  color: #222;
+  outline: none;
+  box-sizing: border-box;
+  transition: border 0.2s;
+  margin-right: 8px;
+}
+.country-code-select:focus {
+  border-color: #3b4378;
+}

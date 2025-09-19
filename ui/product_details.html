@@ -1,0 +1,651 @@
+<!-- 商品详情页 -->
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <title>商品详情页-项目名称</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+        body {
+            font-family: "微软雅黑", Arial, sans-serif;
+            background: #fafbfc;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 60px auto 60px auto;
+            /* 上下间距加大 */
+            background: #fff;
+            border-radius: 12px;
+            /* 圆角更大 */
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            /* 阴影更柔和 */
+            padding: 48px 36px;
+            /* 内边距加大 */
+        }
+
+        .left {
+            width: 420px;
+            margin-right: 40px;
+            /* 间距加大 */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .img-label {
+            position: relative;
+            margin-bottom: 18px;
+            /* 间距加大 */
+            height: 540px;
+            /* 主图更高 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .img-label img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .main-img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .thumbs {
+            display: flex;
+            gap: 16px;
+            /* 缩略图间距加大 */
+            margin-top: 18px;
+        }
+
+        .thumbs img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 2px solid #eee;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #fff;
+            transition: border 0.2s;
+        }
+
+        .thumbs img.active {
+            border: 2px solid #ff6a00;
+        }
+
+        .right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .product-link {
+            color: #409eff;
+            text-decoration: underline;
+            font-size: 14px;
+            margin-left: 12px;
+        }
+
+        .shop-tag {
+            display: inline-block;
+            background: #ff5000;
+            color: #fff;
+            font-size: 14px;
+            border-radius: 3px;
+            padding: 2px 8px;
+            margin-right: 10px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            margin: 24px 0 16px 0;
+            /* 间距加大 */
+        }
+
+        .price-label {
+            color: #888;
+            font-size: 15px;
+            margin-right: 10px;
+        }
+
+        .price {
+            color: #ff2d2d;
+            font-size: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .edit-link {
+            color: #409eff;
+            font-size: 14px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 22px;
+            /* 行间距加大 */
+        }
+
+        .form-label {
+            width: 70px;
+            color: #666;
+            font-size: 15px;
+            margin-right: 8px;
+        }
+
+        .specs-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .spec-btn {
+            padding: 8px 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #fafbfc;
+            cursor: pointer;
+            font-size: 15px;
+            margin-bottom: 6px;
+            transition: border 0.2s, background 0.2s, color 0.2s;
+        }
+
+        .spec-btn.selected {
+            border: 1.5px solid #ff6a00;
+            background: #fff7f0;
+            color: #ff6a00;
+        }
+
+        .qty-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #ddd;
+            background: #fafbfc;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .qty-input {
+            width: 44px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 8px;
+            border-radius: 3px;
+            height: 32px;
+            font-size: 16px;
+        }
+
+        .input {
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            padding: 6px 10px;
+            font-size: 15px;
+            width: 120px;
+            background: #fafbfc;
+        }
+
+        .remark-input {
+            width: 100%;
+            min-height: 56px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px 12px;
+            font-size: 15px;
+            margin-top: 6px;
+            resize: vertical;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 24px;
+            margin-top: 32px;
+            /* 按钮区下移 */
+        }
+
+        .btn-main {
+            background: #ff6a00;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            padding: 12px 48px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-main:hover {
+            background: #ff2d2d;
+        }
+
+        .btn-cart {
+            background: #fff0ea;
+            color: #ff6a00;
+            border: 1.5px solid #ff6a00;
+            border-radius: 4px;
+            font-size: 18px;
+            padding: 12px 48px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-cart:hover {
+            background: #ffe5d1;
+        }
+
+        .btn-fav {
+            background: #fff;
+            color: #888;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            padding: 12px 36px;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        .side-nav {
+            position: fixed;
+            top: 260px;
+            right: 60px;
+            width: 90px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: transparent;
+            gap: 0;
+        }
+
+        .bj-time-box {
+            background: #fff;
+            border: 1.5px solid #ffecd9;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 2px 8px rgba(255, 106, 0, 0.06);
+            padding: 10px 0 8px 0;
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            font-weight: bold;
+            user-select: none;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+
+        .side-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 16px 0 10px 0;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: #444;
+            border-bottom: 1px solid #eee;
+            width: 100%;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .side-nav-btn:last-child {
+            border-radius: 0 0 12px 12px;
+            border-bottom: none;
+        }
+
+        .side-nav-btn .icon {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        .side-nav-btn:hover {
+            background: #fff7f0;
+            color: #ff6a00;
+        }
+
+        .side-nav-divider {
+            width: 60%;
+            height: 1px;
+            background: #eee;
+            margin: 0 auto;
+        }
+
+        .side-nav-label {
+            font-size: 12px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 1200px) {
+            .side-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                padding: 16px 4px;
+                margin: 24px 0;
+            }
+
+            .left,
+            .right {
+                width: 100%;
+                margin: 0;
+            }
+
+            .img-label {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="navbar-inner">
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">代购页</a></li>
+                <li><a href="#">拼团页</a></li>
+                <li><a href="#">验厂页</a></li>
+                <li class="tool-dropdown-wrapper">
+                    <a href="#" class="tool-link">物流工具</a>
+                    <div class="tool-dropdown">
+                        <div class="tool-dropdown-col">
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔢</span>运费计算</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>轨迹查询</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔍</span>包裹跟踪</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🛃</span>清关助手</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>箱型推荐</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⏱️</span>时效查询</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">💰</span>费用明细</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⛔</span>禁运品查询</a>
+                                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">✨</span>增值服务</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#">诚邀代理商</a></li>
+            </ul>
+            <div class="profile-dropdown-wrapper">
+                <div class="profile">&#x1F464;</div>
+                <ul class="dropdown">
+                    <li><a href="#">个人信息</a></li>
+                    <li><a href="#">订单</a></li>
+                    <li><a href="#">会员</a></li>
+                    <li><a href="#">我的返利</a></li>
+                    <li><a href="#">设置</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 左侧图片区 -->
+        <div class="left">
+            <div class="img-label">
+                <img src="group1.jpg" alt="商品图片" class="main-img" id="mainImg">
+            </div>
+            <div class="thumbs">
+                <img src="group1.jpg" alt="图1" class="active" onclick="changeImg(this)">
+                <img src="group2.jpg" alt="图2" onclick="changeImg(this)">
+                <img src="group3.jpg" alt="图3" onclick="changeImg(this)">
+                <img src="group4.jpg" alt="图4" onclick="changeImg(this)">
+            </div>
+        </div>
+        <!-- 右侧信息区 -->
+        <div class="right">
+            <div class="title-row">
+                <div class="product-title">
+                    商品信息商品信息商品信息商品信息商品信息商品信息
+                </div>
+                <!-- <a class="product-link" href="#">商品链接</a> -->
+            </div>
+            <div>
+                <span class="shop-tag">某平台</span>
+                <span style="color:#888;font-size:13px;">实物拍摄现货</span>
+            </div>
+            <div class="price-row">
+                <span class="price-label">价格</span>
+                <span class="price">￥150.00</span>
+                <span class="edit-link">修改</span>
+            </div>
+            <form>
+                <div class="form-row">
+                    <span class="form-label">重量</span>
+                    <span style="font-size:16px;color:#222;">8.8斤</span>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">规格</span>
+                    <div class="specs-group">
+                        <button type="button" class="spec-btn selected">规格1规格1规格1</button>
+                        <button type="button" class="spec-btn">规格2规格2规格2</button>
+                        <button type="button" class="spec-btn">规格3规格3规格3</button>
+                        <button type="button" class="spec-btn">规格4规格4规格4</button>
+                        <button type="button" class="spec-btn">规格5规格5规格5</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">数量</span>
+                    <div class="qty-group">
+                        <button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
+                        <input type="text" class="qty-input" id="qtyInput" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <span class="form-label">国内运费</span>
+                    <input type="text" class="input" value="0" readonly> RMB
+                </div>
+                <div class="form-row" style="align-items:flex-start;">
+                    <span class="form-label">备注</span>
+                    <textarea class="remark-input" maxlength="300" placeholder="请填写您对商品或运输的特殊要求（最多300个字）"></textarea>
+                </div>
+                <div class="btn-row">
+                    <button type="button" class="btn-main">立即购买</button>
+                    <button type="button" class="btn-cart"><span style="font-size:20px;vertical-align:middle;">🛒</span>
+                        加入购物车</button>
+                    <button type="button" class="btn-fav" id="favBtn"><span class="fav-icon"
+                            style="margin-right:6px;">♡</span>收藏</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer-main">
+        <div class="footer-blocks">
+            <div class="footer-block company">
+                <div class="footer-title">公司介绍</div>
+                <div class="footer-desc">
+                    本平台专注于国际物流、拼团、代购、验厂等一站式服务，致力于为跨境电商和外贸企业提供高效、透明、便捷的物流解决方案。我们拥有丰富的行业经验和专业团队，服务覆盖全球主要国家和地区。</div>
+                <div class="footer-ads">广告位招商：欢迎品牌合作、物流推广、平台互推等多种广告合作方式，详情请联系商务经理。</div>
+            </div>
+            <div class="footer-block contact">
+                <div class="footer-title">联系方式</div>
+                <div class="footer-desc">
+                    客服电话：400-888-8888<br>邮箱：service@logistics.com<br>地址：深圳市南山区科技园创新大厦A座18F<br>微信客服：扫码关注公众号
+                </div>
+            </div>
+            <div class="footer-block links">
+                <div class="footer-title">友情链接</div>
+                <div class="footer-desc">
+                    <a href="#" class="footer-link">中国物流网</a><br>
+                    <a href="#" class="footer-link">跨境电商之家</a><br>
+                    <a href="#" class="footer-link">国际快递查询</a><br>
+                    <a href="#" class="footer-link">行业资讯</a>
+                </div>
+            </div>
+            <div class="footer-block ads">
+                <div class="footer-title">广告推荐</div>
+                <div class="footer-ads">[广告位1] 物流保险特惠<br>[广告位2] 海外仓储服务<br>[广告位3] 供应链金融</div>
+            </div>
+        </div>
+        <div class="footer-icp">
+            <div class="footer-qrcodes"
+                style="width:100%;padding:32px 0 24px 0;display:flex;justify-content:center;align-items:center;gap:48px;background:#222;">
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="客服二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">客服微信</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="公众号二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">官方公众号</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="小程序二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">小程序</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="APP二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">APP下载</div>
+                </div>
+            </div>
+            ©2025 xx物流平台 版权所有 | 粤ICP备12345678号 | 本站内容仅供参考，最终解释权归平台所有
+        </div>
+
+
+    </footer>
+
+
+    <!-- 固定侧边栏 -->
+    <div class="side-nav">
+        <div class="bj-time-box" id="bj-time"></div>
+        <div class="side-nav-divider"></div>
+        <button class="side-nav-btn" title="购物车">
+            <span class="icon">🛒</span>
+            <span class="side-nav-label">购物车</span>
+        </button>
+        <div class="side-nav-divider"></div>
+        <button class="side-nav-btn" title="购物助手">
+            <span class="icon">🤖</span>
+            <span class="side-nav-label">购物助手</span>
+        </button>
+        <div class="side-nav-divider"></div>
+        <button class="side-nav-btn" title="订单记录">
+            <span class="icon">📦</span>
+            <span class="side-nav-label">订单记录</span>
+        </button>
+        <div class="side-nav-divider"></div>
+        <button class="side-nav-btn" title="联系客服">
+            <span class="icon">💬</span>
+            <span class="side-nav-label">联系客服</span>
+        </button>
+    </div>
+    <script>
+        // 切换主图
+        function changeImg(el) {
+            document.getElementById('mainImg').src = el.src;
+            document.querySelectorAll('.thumbs img').forEach(img => img.classList.remove('active'));
+            el.classList.add('active');
+        }
+        // 规格选择
+        document.querySelectorAll('.spec-btn').forEach(btn => {
+            btn.onclick = function () {
+                document.querySelectorAll('.spec-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+            }
+        });
+        // 数量加减
+        function changeQty(delta) {
+            var input = document.getElementById('qtyInput');
+            var val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+        // 收藏按钮交互
+        const favBtn = document.getElementById('favBtn');
+        const favIcon = favBtn.querySelector('.fav-icon');
+        let favActive = false;
+        favBtn.onclick = function () {
+            favActive = !favActive;
+            if (favActive) {
+                favBtn.style.background = '#fff0ea';
+                favBtn.style.color = '#ff6a00';
+                favBtn.style.borderColor = '#ff6a00';
+                favIcon.textContent = '❤';
+            } else {
+                favBtn.style.background = '#fff';
+                favBtn.style.color = '#888';
+                favBtn.style.borderColor = '#ddd';
+                favIcon.textContent = '♡';
+            }
+        };
+        // 北京时间显示
+        function updateBJTime() {
+            const now = new Date();
+            // 转为北京时间
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const bj = new Date(utc + 8 * 3600000);
+            const y = bj.getFullYear();
+            const m = String(bj.getMonth() + 1).padStart(2, '0');
+            const d = String(bj.getDate()).padStart(2, '0');
+            const h = String(bj.getHours()).padStart(2, '0');
+            const min = String(bj.getMinutes()).padStart(2, '0');
+            const s = String(bj.getSeconds()).padStart(2, '0');
+            document.getElementById('bj-time').innerHTML = `北京时间<br>${y}/${m}/${d}<br>${h}:${min}:${s}`;
+        }
+        updateBJTime();
+        setInterval(updateBJTime, 1000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,557 @@
+<!-- 填写收发信息+提单 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>拼团申请-3</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .form-group input {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .info-section {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .info-block {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #1677ff;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .address-management {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            width: 600px;
+            text-align: left;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-content .tab-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-content .tab-buttons button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: #f5f5f5;
+        }
+
+        .modal-content .tab-buttons button.active {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .modal-content .address-list {
+            margin-bottom: 20px;
+        }
+
+        .modal-content .address-item {
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .modal-content .address-item button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .modal-content .address-item button:hover {
+            background-color: #0056b3;
+        }
+
+        .modal-content .close-btn {
+            text-align: right;
+        }
+
+        .modal-content .close-btn button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .modal-content .close-btn button:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-bar {
+            text-align: center;
+            margin: 40px 0 0 0;
+        }
+
+        .btn-bar .btn {
+            padding: 10px 32px;
+            background: #1677ff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: background 0.2s;
+            box-shadow: 0 2px 8px rgba(22, 119, 255, 0.08);
+        }
+
+        .btn-bar .btn:hover {
+            background: #409eff;
+        }
+
+        .btn-bar .btn.draft {
+            background: #aaa;
+            color: #fff;
+        }
+
+        .btn-bar .btn.draft:hover {
+            background: #888;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>填写收发货人及提单信息</h1>
+
+        <!-- 地址管理 -->
+        <div class="address-management">
+            <button class="btn" onclick="openModal()">地址管理</button>
+        </div>
+
+        <div class="info-section">
+            <!-- 发货人信息 -->
+            <div class="info-block">
+                <div class="section-title">发货人信息</div>
+                <div class="form-group">
+                    <label for="sender-company">公司名字：</label>
+                    <input type="text" id="sender-company" placeholder="请输入公司名字">
+                </div>
+                <div class="form-group">
+                    <label for="sender-phone">电话：</label>
+                    <input type="text" id="sender-phone" placeholder="请输入电话">
+                </div>
+                <div class="form-group">
+                    <label for="sender-address">地址：</label>
+                    <input type="text" id="sender-address" placeholder="请输入详细地址（包含国家/省份/城市/区县）">
+                </div>
+                <div style="text-align: right; margin-bottom: 10px; margin-top: 15px;">
+                    <button class="btn" onclick="openSaveAddressModal('sender')">保存地址</button>
+                </div>
+            </div>
+            <!-- 收货人信息 -->
+            <div class="info-block">
+                <div class="section-title">收货人信息</div>
+                <div class="form-group">
+                    <label for="receiver-company">公司名字：</label>
+                    <input type="text" id="receiver-company" placeholder="请输入公司名字">
+                </div>
+                <div class="form-group">
+                    <label for="receiver-phone">电话：</label>
+                    <input type="text" id="receiver-phone" placeholder="请输入电话">
+                </div>
+                <div class="form-group">
+                    <label for="receiver-address">地址：</label>
+                    <input type="text" id="receiver-address" placeholder="请输入详细地址（包含国家/省份/城市/区县）">
+                </div>
+                <div style="text-align: right; margin-bottom: 10px; margin-top: 15px;">
+                    <button class="btn" onclick="openSaveAddressModal('receiver')">保存地址</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notify提单 -->
+        <div class="section-title">Notify提单</div>
+        <div style="max-width:1200px;margin-bottom:20px;">
+            <div class="form-group">
+                <label for="notify-company">公司名字：</label>
+                <input type="text" id="notify-company" placeholder="请输入公司名字">
+            </div>
+            <div class="form-group">
+                <label for="notify-phone">电话：</label>
+                <input type="text" id="notify-phone" placeholder="请输入电话">
+            </div>
+            <div class="form-group">
+                <label for="notify-address">地址：</label>
+                <input type="text" id="notify-address" placeholder="请输入详细地址（包含国家/省份/城市/区县）">
+            </div>
+        </div>
+        <div style="margin-bottom: 10px; text-align: right;">
+            <button class="btn" style="margin-bottom: 10px;" onclick="fillNotifyFromReceiver()">与收货人信息一致</button>
+        </div>
+
+        <!-- 地址模态框 -->
+        <div id="addressModal" class="modal">
+            <div class="modal-content">
+                <div class="tab-buttons">
+                    <button class="active" onclick="switchTab('sender')">发货人地址</button>
+                    <button onclick="switchTab('receiver')">收货人地址</button>
+                </div>
+                <h2>发货人地址管理</h2>
+                <div class="form-group" style="display: inline-block;">
+                    
+                    <input type="text" id="notify-address" placeholder="请输入公司名称筛选地址" style="margin-left: 200px;">
+                    <button class="btn" style="margin-left: 10px;" onclick="alert('搜索')">搜索</button>
+                </div>
+                <div class="address-list">
+                    <!-- 地址列表内容将通过 JavaScript 动态插入 -->
+                </div>
+                <div style="text-align:right;margin-bottom:10px;">
+                    <button class="btn" onclick="openAddAddressModal()">新增地址</button>
+                </div>
+                <div class="close-btn">
+                    <button onclick="closeModal()">关闭</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 新增/修改地址模态框 -->
+        <div id="editAddressModal" class="modal">
+            <div class="modal-content" style="max-width:400px;">
+                <h2 id="editAddressTitle">新增地址</h2>
+                <div class="form-group">
+                    <label>公司名称</label>
+                    <input type="text" id="editName">
+                </div>
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="text" id="editPhone">
+                </div>
+                <div class="form-group">
+                    <label>国家</label>
+                    <input type="text" id="editCountry">
+                </div>
+                <div class="form-group">
+                    <label>省份</label>
+                    <input type="text" id="editProvince">
+                </div>
+                <div class="form-group">
+                    <label>城市</label>
+                    <input type="text" id="editCity">
+                </div>
+                <div class="form-group">
+                    <label>区县</label>
+                    <input type="text" id="editDistrict">
+                </div>
+                <div class="form-group">
+                    <label>详细地址</label>
+                    <input type="text" id="editDetail">
+                </div>
+                <div style="text-align:right;margin-top:10px;">
+                    <button class="btn" onclick="saveAddressEdit()">保存</button>
+                    <button class="btn" style="background:#aaa;" onclick="closeEditAddressModal()">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-bar">
+            <a href="group_buying_application_second.html" class="btn">返回</a>
+            <button class="btn draft" onclick="saveDraft()">存草稿</button>
+            <a href="group_buying_application_fourth.html" class="btn">下一步</a>
+        </div>
+
+        <script>
+            const addressData = {
+                sender: [
+                    {
+                        name: "张三公司",
+                        phone: "13888888888",
+                        country: "中国",
+                        province: "广东省",
+                        city: "深圳市",
+                        district: "南山区",
+                        detail: "科技园"
+                    },
+                    {
+                        name: "李四公司",
+                        phone: "13999999999",
+                        country: "中国",
+                        province: "北京市",
+                        city: "北京市",
+                        district: "朝阳区",
+                        detail: "望京"
+                    }
+                ],
+                receiver: [
+                    {
+                        name: "王五公司",
+                        phone: "13777777777",
+                        country: "中国",
+                        province: "上海市",
+                        city: "上海市",
+                        district: "浦东新区",
+                        detail: "张江高科"
+                    },
+                    {
+                        name: "赵六公司",
+                        phone: "13666666666",
+                        country: "中国",
+                        province: "浙江省",
+                        city: "杭州市",
+                        district: "西湖区",
+                        detail: "阿里巴巴园区"
+                    }
+                ]
+            };
+
+            let currentEditType = 'sender';
+            let currentEditIndex = null;
+            let currentSetDefaultType = 'sender';
+
+            function openModal() {
+                document.getElementById('addressModal').style.display = 'flex';
+                // 默认显示发货人地址并高亮发货人按钮
+                const senderButton = document.querySelector('.tab-buttons button:nth-child(1)');
+                const receiverButton = document.querySelector('.tab-buttons button:nth-child(2)');
+                senderButton.classList.add('active');
+                receiverButton.classList.remove('active');
+                renderAddressList('sender');
+            }
+
+            function closeModal() {
+                document.getElementById('addressModal').style.display = 'none';
+            }
+
+            function switchTab(type) {
+                const modalTitle = document.querySelector('#addressModal h2');
+                const senderButton = document.querySelector('.tab-buttons button:nth-child(1)');
+                const receiverButton = document.querySelector('.tab-buttons button:nth-child(2)');
+                if (type === 'sender') {
+                    modalTitle.textContent = '发货人地址管理';
+                    senderButton.classList.add('active');
+                    receiverButton.classList.remove('active');
+                } else {
+                    modalTitle.textContent = '收货人地址管理';
+                    senderButton.classList.remove('active');
+                    receiverButton.classList.add('active');
+                }
+                renderAddressList(type);
+            }
+
+            function renderAddressList(type) {
+                const addressList = document.querySelector('.address-list');
+                addressList.innerHTML = '';
+                addressData[type].forEach((address, index) => {
+                    const addressItem = document.createElement('div');
+                    addressItem.className = 'address-item';
+                    const fullAddress = `${address.country} ${address.province} ${address.city} ${address.district} ${address.detail}`;
+                    addressItem.innerHTML = `
+            <div style="display: flex; justify-content: space-between;">
+                <span style="width: 48%;"><strong>公司名称：</strong>${address.name}</span>
+                <span style="width: 48%;"><strong>联系电话：</strong>${address.phone}</span>
+            </div>
+            <div style="margin-top: 10px;">
+                <span><strong>详细地址：</strong>${fullAddress}</span>
+            </div>
+            <div style="text-align:right;margin-top:10px;">
+                <button class="btn" onclick="selectAddress('${type}', ${index})">选择</button>
+                <button class="btn" style="margin-left:8px;background:#52c41a;" onclick="openEditAddressModal('${type}', ${index})">修改</button>
+                ${address.isDefault ? `<span style="color:#1677ff;font-weight:bold;margin-left:8px;">默认地址</span>` : `<button class="btn" style="margin-left:8px;background:#faad14;" onclick="setDefaultAddress('${type}',${index})">设为默认</button>`}
+            </div>
+        `;
+                    addressList.appendChild(addressItem);
+                });
+            }
+
+            function selectAddress(type, index) {
+                const address = addressData[type][index];
+                const fullAddress = `${address.country} ${address.province} ${address.city} ${address.district} ${address.detail}`;
+                if (type === 'sender') {
+                    document.getElementById('sender-company').value = address.name;
+                    document.getElementById('sender-phone').value = address.phone;
+                    document.getElementById('sender-address').value = fullAddress;
+                } else if (type === 'receiver') {
+                    document.getElementById('receiver-company').value = address.name;
+                    document.getElementById('receiver-phone').value = address.phone;
+                    document.getElementById('receiver-address').value = fullAddress;
+                }
+                closeModal();
+            }
+
+            function fillNotifyFromReceiver() {
+                document.getElementById('notify-company').value = document.getElementById('receiver-company').value;
+                document.getElementById('notify-phone').value = document.getElementById('receiver-phone').value;
+                document.getElementById('notify-address').value = document.getElementById('receiver-address').value;
+                alert('已复制收货人信息到Notify提单');
+            }
+
+            function openSaveAddressModal() {
+                alert('地址已保存');
+            }
+
+            function saveDraft() {
+                alert('草稿已保存');
+            }
+
+            // 新增地址
+            function openAddAddressModal() {
+                currentEditType = document.querySelector('.tab-buttons .active').textContent.includes('发货人') ? 'sender' : 'receiver';
+                currentEditIndex = null;
+                document.getElementById('editAddressTitle').textContent = '新增地址';
+                document.getElementById('editName').value = '';
+                document.getElementById('editPhone').value = '';
+                document.getElementById('editCountry').value = '';
+                document.getElementById('editProvince').value = '';
+                document.getElementById('editCity').value = '';
+                document.getElementById('editDistrict').value = '';
+                document.getElementById('editDetail').value = '';
+                document.getElementById('editAddressModal').style.display = 'flex';
+            }
+
+            // 修改地址
+            function openEditAddressModal(type, index) {
+                currentEditType = type;
+                currentEditIndex = index;
+                document.getElementById('editAddressTitle').textContent = '修改地址';
+                const addr = addressData[type][index];
+                document.getElementById('editName').value = addr.name;
+                document.getElementById('editPhone').value = addr.phone;
+                document.getElementById('editCountry').value = addr.country;
+                document.getElementById('editProvince').value = addr.province;
+                document.getElementById('editCity').value = addr.city;
+                document.getElementById('editDistrict').value = addr.district;
+                document.getElementById('editDetail').value = addr.detail;
+                document.getElementById('editAddressModal').style.display = 'flex';
+            }
+
+            function closeEditAddressModal() {
+                document.getElementById('editAddressModal').style.display = 'none';
+            }
+
+            // 保存新增/修改
+            function saveAddressEdit() {
+                const name = document.getElementById('editName').value.trim();
+                const phone = document.getElementById('editPhone').value.trim();
+                const country = document.getElementById('editCountry').value.trim();
+                const province = document.getElementById('editProvince').value.trim();
+                const city = document.getElementById('editCity').value.trim();
+                const district = document.getElementById('editDistrict').value.trim();
+                const detail = document.getElementById('editDetail').value.trim();
+                if (!name || !phone || !country || !province || !city || !district || !detail) {
+                    alert('请填写完整信息');
+                    return;
+                }
+                if (currentEditIndex === null) {
+                    addressData[currentEditType].push({
+                        name, phone, country, province, city, district, detail, isDefault: addressData[currentEditType].length === 0
+                    });
+                } else {
+                    addressData[currentEditType][currentEditIndex] = { name, phone, country, province, city, district, detail, isDefault: addressData[currentEditType][currentEditIndex].isDefault };
+                }
+                closeEditAddressModal();
+                renderAddressList(currentEditType);
+            }
+
+            // 设为默认地址
+            function setDefaultAddress(type, idx) {
+                addressData[type].forEach((item, i) => item.isDefault = i === idx);
+                renderAddressList(type);
+            }
+        </script>
+</body>
+
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼团申请-4</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f7f8fa;
+        }
+
+        .center-box {
+            background: #fff;
+            padding: 40px 32px;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 320px;
+        }
+
+        .center-box select,
+        .center-box button {
+            font-size: 16px;
+            padding: 8px 16px;
+            margin-top: 24px;
+            border-radius: 6px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .center-box button {
+            background: #1677ff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            margin-top: 32px;
+            width: 120px;
+        }
+
+        .center-box button:hover {
+            background: #409eff;
+        }
+
+        .center-box label {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .steps-bar {
+            position: absolute;
+            top: 32px;
+            right: 48px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 15px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px 24px;
+            border-radius: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #888;
+        }
+
+        .step.active {
+            color: #1677ff;
+            font-weight: bold;
+        }
+
+        .step-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .step.active .step-dot {
+            background: #1677ff;
+            color: #fff;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            display: inline-block;
+            width: 32px;
+            height: 2px;
+            background: #e5e5e5;
+            margin-left: 8px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .step.active:not(:last-child)::after {
+            background: #1677ff;
+        }
+
+        .step-page {
+            display: none;
+            margin-top: 40px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 40px 48px 32px 48px;
+            min-width: 380px;
+            max-width: 480px;
+            position: relative;
+        }
+
+        .step-page.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-row {
+            margin-bottom: 22px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-label {
+            color: #888;
+            margin-right: 8px;
+            font-weight: 500;
+            min-width: 100px;
+            display: inline-block;
+        }
+
+        .download-link {
+            color: #1677ff;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-left: 12px;
+            font-size: 15px;
+        }
+
+        .upload-area {
+            border: 2px dashed #a0cfff;
+            background: #f5faff;
+            border-radius: 10px;
+            padding: 32px 0;
+            text-align: center;
+            margin: 32px 0 24px 0;
+            transition: border-color 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: #1677ff;
+        }
+
+        .upload-area input[type="file"] {
+            display: none;
+        }
+
+        .upload-label {
+            display: inline-block;
+            padding: 10px 28px;
+            background: #1677ff;
+            color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 12px;
+        }
+
+        .upload-preview {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .upload-preview img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .btn-next {
+            float: right;
+            background: #1677ff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 36px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 36px;
+            box-shadow: 0 2px 8px rgba(22, 119, 255, 0.08);
+            transition: background 0.2s;
+        }
+
+        .btn-next:hover {
+            background: #409eff;
+        }
+
+        .step-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 28px;
+            color: #1677ff;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="steps-bar" id="stepsBar" style="display:none;">
+        <!-- 步骤条内容由JS动态渲染 -->
+    </div>
+    <!-- 选择提货方式页面 -->
+    <div class="center-box" id="mainBox">
+        <label for="deliveryType">请选择提货方式</label>
+        <select id="deliveryType">
+            <option value="self">自行送货</option>
+            <option value="pickup">上门提货</option>
+        </select>
+        <button onclick="confirmUploadPhoto()">提交</button>
+    </div>
+    <!-- 上传出厂照片步骤页面 -->
+    <div class="step-page" id="uploadPhotoStep">
+        <div class="step-title">上传出厂照片</div>
+        <div class="info-row"><span class="info-label">入仓仓库：</span>仓库名称</div>
+        <div class="info-row"><span class="info-label">入仓地址：</span>仓库地址</div>
+        <div class="info-row">
+            <span class="info-label">运单号：</span>
+            gws00000xx
+            <span class="download-link" onclick="downloadWaybill()">下载运单编号</span>
+        </div>
+        <div class="upload-area" id="uploadArea">
+            <label class="upload-label" for="uploadInput">点击上传照片</label>
+            <input type="file" id="uploadInput" multiple accept="image/*" onchange="previewPhotos(event)">
+            <div class="upload-preview" id="uploadPreview"></div>
+        </div>
+        <button class="btn-next" onclick="confirmUploadPhoto()">提交</button>
+    </div>
+    <!-- 选择送货公司步骤页面 -->
+    <div class="step-page" id="chooseCompanyStep">
+        <div class="step-title">选择送货公司</div>
+        <div class="info-row">
+            <span class="info-label">物流公司：</span>
+            <select id="logisticsCompany"
+                style="font-size:16px; padding:8px 16px; border-radius:6px; border:1px solid #e5e5e5;">
+                <option value="">请选择物流公司</option>
+                <option value="顺丰">顺丰</option>
+                <option value="德邦">德邦</option>
+                <option value="京东物流">京东物流</option>
+                <option value="中通">中通</option>
+                <option value="圆通">圆通</option>
+                <option value="申通">申通</option>
+                <option value="其他">其他</option>
+            </select>
+        </div>
+        <div class="info-row">
+            <span class="info-label">快递单号：</span>
+            <input type="text" id="expressNumber" placeholder="请输入快递单号"
+                style="font-size:16px; padding:8px 16px; border-radius:6px; border:1px solid #e5e5e5; width:220px;">
+        </div>
+        <button class="btn-next" onclick="submitCompany()">提交</button>
+    </div>
+    <!-- 填写提货人信息步骤页面 -->
+    <div class="step-page" id="pickupInfoStep">
+        <div class="step-title">填写提货人信息</div>
+        <div class="info-row">
+            <span class="info-label">联系人姓名：</span>
+            <input type="text" id="pickupName" placeholder="请输入联系人姓名"
+                style="font-size:16px; padding:8px 16px; border-radius:6px; border:1px solid #e5e5e5; width:180px;">
+        </div>
+        <div class="info-row">
+            <span class="info-label">联系人手机号：</span>
+            <input type="text" id="pickupPhone" placeholder="请输入联系人手机号"
+                style="font-size:16px; padding:8px 16px; border-radius:6px; border:1px solid #e5e5e5; width:180px;">
+        </div>
+        <div class="info-row">
+            <span class="info-label">提货地址：</span>
+            <input type="text" id="pickupAddress" placeholder="请输入提货地址"
+                style="font-size:16px; padding:8px 16px; border-radius:6px; border:1px solid #e5e5e5; width:260px;">
+        </div>
+        <div class="info-row">
+            <span class="info-label">可提货日期：</span>
+            <input type="date" id="pickupDate"
+                style="font-size:16px; padding:8px 16px; border-radius:6px; border:1px solid #e5e5e5; width:180px;">
+        </div>
+
+        <button class="btn-next" onclick="submitPickupInfo()">提交</button>
+    </div>
+    <!-- 等待后台确认页面 -->
+    <div class="step-page" id="waitingStep" style="text-align:center;">
+        <div class="step-title">等待后台确认</div>
+        <div style="font-size:18px; color:#888; margin-top:32px;">
+            您的资料已提交，正在等待后台确认，请稍候...
+        </div>
+        <div class="loader" style="margin:40px auto 0 auto;">
+            <svg width="48" height="48" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="20" stroke="#1677ff" stroke-width="4" fill="none" stroke-dasharray="100"
+                    stroke-dashoffset="60">
+                    <animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="1s"
+                        repeatCount="indefinite" />
+                </circle>
+            </svg>
+        </div>
+    </div>
+    <!-- 完成步骤页面 -->
+    <div class="step-page" id="finishStep">
+        <div class="step-title">已完成</div>
+        <div style="font-size:20px; color:#1677ff; margin-top:32px; text-align:center;">
+            您的送货流程已全部完成！感谢您的提交<br>
+        </div>
+        <div style="margin-top:40px; text-align:center;">
+            <a href="index.html" style="color:#1677ff; font-size:16px; text-decoration:underline;">返回首页</a>
+        </div>
+    </div>
+    <script>
+        // 步骤配置
+        const stepsConfig = {
+            self: [
+                "选择送货方式",
+                "上传出厂照片",
+                "填写送货信息",
+                "完成"
+            ],
+            pickup: [
+                "选择送货方式",
+                "上传出厂照片",
+                "填写提货人信息",
+                "填写送货信息",
+                "完成"
+            ]
+        };
+
+        // 当前流程类型和步骤
+        let currentType = '';
+        let currentStep = 0;
+
+        // 渲染步骤条
+        function renderSteps(type, stepIdx = 0) {
+            const steps = stepsConfig[type];
+            const stepsBar = document.getElementById('stepsBar');
+            stepsBar.innerHTML = steps.map((step, idx) => {
+                return `<span class="step${idx === stepIdx ? ' active' : ''}">
+                    <span class="step-dot">${idx + 1}</span>${step}
+                </span>`;
+            }).join('');
+            stepsBar.style.display = 'flex';
+        }
+
+        function confirmUploadPhoto() {
+            document.getElementById('mainBox').style.display = 'none';
+            document.getElementById('uploadPhotoStep').classList.remove('active');
+            document.getElementById('waitingStep').classList.remove('active'); // 直接跳过等待
+            if (currentStep === 0) {
+                currentType = document.getElementById('deliveryType').value;
+                currentStep = 1;
+                renderSteps(currentType, 1);
+                document.getElementById('uploadPhotoStep').classList.add('active');
+                return;
+            }
+            currentStep++;
+            renderSteps(currentType, currentStep);
+            const steps = stepsConfig[currentType];
+            // 自行送货第二步直接跳到填写送货信息
+            if (currentType === 'self' && currentStep === 2) {
+                showChooseCompanyStep();
+            } else if (currentType === 'pickup' && currentStep === 2) {
+                showPickupInfoStep();
+            } else if (steps[currentStep] === "选择送货公司" || steps[currentStep] === "填写送货信息") {
+                showChooseCompanyStep();
+            } else {
+                alert('已进入下一步');
+            }
+        }
+
+        function downloadWaybill() {
+            alert('运单编号已下载');
+        }
+
+        // 图片预览功能
+        function previewPhotos(event) {
+            const files = event.target.files;
+            const preview = document.getElementById('uploadPreview');
+            preview.innerHTML = '';
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // 点击上传区域也能触发文件选择
+        document.getElementById('uploadArea').addEventListener('click', function (e) {
+            if (e.target.id !== 'uploadInput' && e.target.className !== 'upload-label') {
+                document.getElementById('uploadInput').click();
+            }
+        });
+
+        // 展示选择送货公司步骤页面
+        function showChooseCompanyStep() {
+            document.getElementById('chooseCompanyStep').classList.add('active');
+        }
+
+        // 展示填写提货人信息步骤页面
+        function showPickupInfoStep() {
+            document.getElementById('pickupInfoStep').classList.add('active');
+        }
+
+        // 提交物流公司和快递单号
+        function submitCompany() {
+            const company = document.getElementById('logisticsCompany').value;
+            const express = document.getElementById('expressNumber').value.trim();
+            if (!company) {
+                alert('请选择物流公司');
+                return;
+            }
+            if (!express) {
+                alert('请填写快递单号');
+                return;
+            }
+            document.getElementById('chooseCompanyStep').classList.remove('active');
+            // 直接进入完成
+            currentStep++;
+            renderSteps(currentType, currentStep);
+            showFinishStep();
+        }
+
+        // 提交提货人信息
+        function submitPickupInfo() {
+            const address = document.getElementById('pickupAddress').value.trim();
+            const date = document.getElementById('pickupDate').value;
+            const name = document.getElementById('pickupName').value.trim();
+            const phone = document.getElementById('pickupPhone').value.trim();
+            if (!address) {
+                alert('请填写提货地址');
+                return;
+            }
+            if (!date) {
+                alert('请选择可提货日期');
+                return;
+            }
+            if (!name) {
+                alert('请填写联系人姓名');
+                return;
+            }
+            if (!phone) {
+                alert('请填写联系人手机号');
+                return;
+            }
+            document.getElementById('pickupInfoStep').classList.remove('active');
+            // 直接进入下一步
+            currentStep++;
+            renderSteps(currentType, currentStep);
+            // 判断是否到填写送货信息步骤
+            const steps = stepsConfig[currentType];
+            if (steps[currentStep] === "填写送货信息") {
+                showChooseCompanyStep();
+            } else {
+                alert('已进入下一步');
+            }
+        }
+
+        // 展示完成步骤页面
+        function showFinishStep() {
+            document.getElementById('finishStep').classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

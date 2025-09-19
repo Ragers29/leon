@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 项目名称</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="register-bg"></div>
+  <div class="register-main height-70vh">
+    <div class="register-logo">
+      <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#3b4378"/><circle cx="32" cy="22" r="10" fill="#fff"/><circle cx="22" cy="42" r="7" fill="#fff"/><circle cx="42" cy="42" r="7" fill="#fff"/></svg>
+    </div>
+    <!-- 登录方式切换按钮 -->
+    <div class="login-switch">
+      <button type="button" class="login-switch-btn active" id="phoneLoginBtn">手机登录</button>
+      <button type="button" class="login-switch-btn" id="emailLoginBtn">邮箱登录</button>
+    </div>
+    <form class="register-form table-form" id="loginForm">
+      <table>
+        <tbody id="loginFormBody">
+          <!-- 默认显示手机号登录 -->
+          <tr>
+            <td class="form-label"><label for="phone">手机号</label></td>
+            <td style="display:flex;align-items:center;">
+              <select id="country-code" name="country-code" class="country-code-select">
+                <option value="86" selected>+86</option>
+                <option value="53">+53</option>
+                <option value="357">+357</option>
+                <option value="420">+420</option>
+                <option value="45">+45</option>
+                <option value="253">+253</option>
+                <option value="1767">+1767</option>
+                <option value="1809">+1809</option>
+              </select>
+              <input type="tel" id="phone" name="phone" placeholder="请输入手机号" required style="flex:1;min-width:120px">
+            </td>
+          </tr>
+          <tr>
+            <td class="form-label"><label for="password">密码</label></td>
+            <td><input type="password" id="password" name="password" placeholder="请输入密码" required></td>
+          </tr>
+        </tbody>
+      </table>
+      <button type="submit" class="register-btn">登录</button>
+    </form>
+    <div class="register-links">
+      <a href="register.html">注册</a>
+      <a href="#">忘记密码?</a>
+    </div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

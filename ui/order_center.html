@@ -1,0 +1,396 @@
+<!-- 订单中心 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>order-list</title>
+    <link rel="stylesheet" href="./base.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+
+            margin: 20px auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* 表格样式 */
+        .order-list {
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .order-list th,
+        .order-list td {
+            border-bottom: 1px solid #eee;
+        }
+
+        /* 按钮样式 */
+        .btn-confirm,
+        .btn-cancel,
+        .btn-detail {
+            padding: 6px 12px;
+            margin: 0 4px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-confirm {
+            background-color: #00b578;
+            color: white;
+        }
+
+        .btn-cancel {
+            background-color: #ff4d4f;
+            color: white;
+        }
+
+        .btn-cancel[disabled] {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-detail {
+            color: white;
+            background-color: #c4671a;
+        }
+
+        /* 新增状态样式 */
+        .status-draft {
+            background: #ccc;
+        }
+
+        .status-pending {
+            background: #f0ad4e;
+        }
+
+        .status-unpaid {
+            background: #ff6a00;
+        }
+
+        .status-paid {
+            background: #00b578;
+        }
+
+        .status-shipped {
+            background: #0089ff;
+        }
+
+        .status-completed {
+            background: #52c41a;
+        }
+
+        .status-closed {
+            background: #999;
+        }
+
+        /* 新增状态：待入仓、待转运 */
+        .status-pending-warehouse {
+            background: #7050f0;
+        }
+
+        /* 紫色 */
+        .status-pending-transfer {
+            background: #fa8c16;
+        }
+
+        /* 橙色 */
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-inner">
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">代购页</a></li>
+                <li><a href="#">拼团页</a></li>
+                <li><a href="#">验厂页</a></li>
+                <li class="tool-dropdown-wrapper">
+                    <a href="#" class="tool-link">物流工具</a>
+                    <div class="tool-dropdown">
+                        <div class="tool-dropdown-col">
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔢</span>运费计算</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>轨迹查询</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔍</span>包裹跟踪</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🛃</span>清关助手</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>箱型推荐</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⏱️</span>时效查询</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">💰</span>费用明细</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⛔</span>禁运品查询</a>
+                                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">✨</span>增值服务</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#">诚邀代理商</a></li>
+            </ul>
+            <div class="profile-dropdown-wrapper">
+                <div class="profile">&#x1F464;</div>
+                <ul class="dropdown">
+                    <li><a href="#">个人信息</a></li>
+                    <li><a href="#">订单</a></li>
+                    <li><a href="#">会员</a></li>
+                    <li><a href="#">我的返利</a></li>
+                    <li><a href="#">设置</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- 订单列表 -->
+
+    <div class="container">
+        <h2>订单列表</h2>
+        <table class="order-list" width="100%" cellspacing="0" cellpadding="12">
+            <thead>
+                <tr style="background-color: #f0f4f8; border-bottom: 2px solid #ddd;">
+                    <th style="text-align: left; padding: 12px;">订单号</th>
+                    <th style="text-align: left; padding: 12px;">订单商品</th>
+                    <th style="text-align: right; padding: 12px;">订单金额</th>
+                    <th style="text-align: center; padding: 12px;">订单状态</th>
+                    <th style="text-align: center; padding: 12px;">订单操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 订单 1：待支付 -->
+                <tr class="order-row">
+                    <td style="padding: 10px 12px;">202310150001</td>
+                    <td style="padding: 10px 12px;">iPhone 14 Pro Max × 1</td>
+                    <td style="text-align: right; padding: 10px 12px;">¥9999.00</td>
+                    <td style="text-align: center;">
+                        <span class="status status-unpaid">待支付</span>
+                    </td>
+                    <td style="text-align: center;">
+                        <button class="btn-cancel">取消订单</button>
+                        <button class="btn-detail" data-order="202310150001">订单详情</button>
+                    </td>
+                </tr>
+                <!-- 订单 2：草稿（显示确认订单） -->
+                <tr class="order-row">
+                    <td style="padding: 10px 12px;">202310150002</td>
+                    <td style="padding: 10px 12px;">AirPods Pro × 1</td>
+                    <td style="text-align: right; padding: 10px 12px;">¥1999.00</td>
+                    <td style="text-align: center;">
+                        <span class="status status-draft">草稿</span>
+                    </td>
+                    <td style="text-align: center;">
+                        <button class="btn-confirm">确认订单</button>
+                        <button class="btn-cancel">取消订单</button>
+                        <button class="btn-detail" data-order="202310150002">订单详情</button>
+                    </td>
+                </tr>
+                <!-- 订单 3：待确认 -->
+                <tr class="order-row">
+                    <td style="padding: 10px 12px;">202310150003</td>
+                    <td style="padding: 10px 12px;">MacBook Air M2 × 1</td>
+                    <td style="text-align: right; padding: 10px 12px;">¥9499.00</td>
+                    <td style="text-align: center;">
+                        <span class="status status-pending">待确认</span>
+                    </td>
+                    <td style="text-align: center;">
+                        <button class="btn-cancel">取消订单</button>
+                        <button class="btn-detail" data-order="202310150003">订单详情</button>
+                    </td>
+                </tr>
+                <!-- 订单 4：待入仓 -->
+                <tr class="order-row">
+                    <td style="padding: 10px 12px;">202310150004</td>
+                    <td style="padding: 10px 12px;">iPad Pro × 1</td>
+                    <td style="text-align: right; padding: 10px 12px;">¥8999.00</td>
+                    <td style="text-align: center;">
+                        <span class="status status-pending">待入仓</span>
+                    </td>
+                    <td style="text-align: center;">
+                        <button class="btn-cancel">取消订单</button>
+                        <button class="btn-detail" data-order="202310150004">订单详情</button>
+                    </td>
+                </tr>
+                <!-- 订单 5：待转运 -->
+                <tr class="order-row">
+                    <td style="padding: 10px 12px;">202310150005</td>
+                    <td style="padding: 10px 12px;">Apple Watch × 2</td>
+                    <td style="text-align: right; padding: 10px 12px;">¥6998.00</td>
+                    <td style="text-align: center;">
+                        <span class="status status-pending">待转运</span>
+                    </td>
+                    <td style="text-align: center;">
+                        <button class="btn-cancel">取消订单</button>
+                        <button class="btn-detail" data-order="202310150005">订单详情</button>
+                    </td>
+                </tr>
+                <!-- 订单 6：已完成 -->
+                <tr class="order-row">
+                    <td style="padding: 10px 12px;">202310150006</td>
+                    <td style="padding: 10px 12px;">HomePod × 1</td>
+                    <td style="text-align: right; padding: 10px 12px;">¥2499.00</td>
+                    <td style="text-align: center;">
+                        <span class="status status-completed">已完成</span>
+                    </td>
+                    <td style="text-align: center;">
+                        <button class="btn-cancel" disabled>取消订单</button>
+                        <button class="btn-detail" data-order="202310150006">订单详情</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer-main">
+        <div class="footer-blocks">
+            <div class="footer-block company">
+                <div class="footer-title">公司介绍</div>
+                <div class="footer-desc">
+                    本平台专注于国际物流、拼团、代购、验厂等一站式服务，致力于为跨境电商和外贸企业提供高效、透明、便捷的物流解决方案。我们拥有丰富的行业经验和专业团队，服务覆盖全球主要国家和地区。</div>
+                <div class="footer-ads">广告位招商：欢迎品牌合作、物流推广、平台互推等多种广告合作方式，详情请联系商务经理。</div>
+            </div>
+            <div class="footer-block contact">
+                <div class="footer-title">联系方式</div>
+                <div class="footer-desc">
+                    客服电话：400-888-8888<br>邮箱：service@logistics.com<br>地址：深圳市南山区科技园创新大厦A座18F<br>微信客服：扫码关注公众号</div>
+            </div>
+            <div class="footer-block links">
+                <div class="footer-title">友情链接</div>
+                <div class="footer-desc">
+                    <a href="#" class="footer-link">中国物流网</a><br>
+                    <a href="#" class="footer-link">跨境电商之家</a><br>
+                    <a href="#" class="footer-link">国际快递查询</a><br>
+                    <a href="#" class="footer-link">行业资讯</a>
+                </div>
+            </div>
+            <div class="footer-block ads">
+                <div class="footer-title">广告推荐</div>
+                <div class="footer-ads">[广告位1] 物流保险特惠<br>[广告位2] 海外仓储服务<br>[广告位3] 供应链金融</div>
+            </div>
+        </div>
+        <div class="footer-icp">
+            <div class="footer-qrcodes"
+                style="width:100%;padding:32px 0 24px 0;display:flex;justify-content:center;align-items:center;gap:48px;background:#222;">
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="客服二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">客服微信</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="公众号二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">官方公众号</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="小程序二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">小程序</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="APP二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">APP下载</div>
+                </div>
+            </div>
+            ©2025 xx物流平台 版权所有 | 粤ICP备12345678号 | 本站内容仅供参考，最终解释权归平台所有
+        </div>
+
+
+    </footer>
+
+    <!-- 订单详情模态框 -->
+    <div id="orderDetailModal"
+        style="display:none;position:fixed;left:0;top:0;width:100vw;height:100vh;background:rgba(0,0,0,0.35);z-index:9999;align-items:center;justify-content:center;">
+        <div
+            style="background:#fff;padding:32px 24px;border-radius:10px;max-width:400px;width:90%;margin:auto;box-shadow:0 4px 24px rgba(0,0,0,0.12);">
+            <div style="font-size:18px;font-weight:bold;margin-bottom:18px;">订单商品详情</div>
+            <table style="width:100%;border-collapse:collapse;">
+                <thead>
+                    <tr style="background:#fafbfc;">
+                        <th style="text-align:left;padding:8px 6px;">商品名称</th>
+                        <th style="text-align:right;padding:8px 6px;">商品链接</th>
+                    </tr>
+                </thead>
+                <tbody id="orderDetailTableBody">
+                    <!-- JS填充内容 -->
+                </tbody>
+            </table>
+            <div style="margin-top:18px;text-align:right;">
+                <button id="orderDetailCloseBtn"
+                    style="padding:8px 28px;background:#1976d2;color:#fff;border:none;border-radius:5px;font-size:15px;cursor:pointer;">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 商品链接数据（示例）
+        const orderProductLinks = {
+            "202310150001": [
+                { name: "iPhone 14 Pro Max", url: "#" }
+            ],
+            "202310150002": [
+                { name: "AirPods Pro", url: "#" }
+            ],
+            "202310150003": [
+                { name: "MacBook Air M2", url: "#" }
+            ],
+            "202310150004": [
+                { name: "iPad Pro", url: "#" }
+            ],
+            "202310150005": [
+                { name: "Apple Watch", url: "#" }
+            ],
+            "202310150006": [
+                { name: "HomePod", url: "#" }
+            ]
+        };
+
+        // 订单详情按钮事件
+        document.querySelectorAll('.btn-detail').forEach(function (btn) {
+            btn.onclick = function () {
+                var orderNo = btn.getAttribute('data-order');
+                var products = orderProductLinks[orderNo] || [];
+                var html = "";
+                products.forEach(function (item) {
+                    html += `<tr>
+                    <td style="padding:8px 6px;">${item.name}</td>
+                    <td style="text-align:right;padding:8px 6px;">
+                        <a href="${item.url}" target="_blank" style="color:#1976d2;text-decoration:underline;">去查看</a>
+                    </td>
+                </tr>`;
+                });
+                document.getElementById('orderDetailTableBody').innerHTML = html;
+                document.getElementById('orderDetailModal').style.display = 'flex';
+            };
+        });
+        document.getElementById('orderDetailCloseBtn').onclick = function () {
+            document.getElementById('orderDetailModal').style.display = 'none';
+        };
+    </script>
+</body>
+
+</html>

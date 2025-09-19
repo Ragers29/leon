@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目名称</title>
+  <link rel="stylesheet" href="index.css">
+
+</head>
+
+<body>
+  <div class="navbar">
+    <div class="navbar-inner">
+      <ul class="nav-links">
+        <li><a href="#">首页</a></li>
+        <li><a href="#">代购页</a></li>
+        <li><a href="#">拼团页</a></li>
+        <li><a href="#">验厂页</a></li>
+        <li class="tool-dropdown-wrapper">
+          <a href="#" class="tool-link">物流工具</a>
+          <div class="tool-dropdown">
+            <div class="tool-dropdown-col">
+              <div class="tool-dropdown-row">
+                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">🔢</span>运费计算</a>
+                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">📦</span>轨迹查询</a>
+                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">🔍</span>包裹跟踪</a>
+              </div>
+              <div class="tool-dropdown-row">
+                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">🛃</span>清关助手</a>
+                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">📦</span>箱型推荐</a>
+                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">⏱️</span>时效查询</a>
+              </div>
+              <div class="tool-dropdown-row">
+                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">💰</span>费用明细</a>
+                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">⛔</span>禁运品查询</a>
+                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">✨</span>增值服务</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a href="#">关于我们</a></li>
+        <li><a href="#">诚邀代理商</a></li>
+      </ul>
+      <div class="profile-dropdown-wrapper">
+        <div class="profile">&#x1F464;</div>
+        <ul class="dropdown">
+          <li><a href="#">个人信息</a></li>
+          <li><a href="#">订单</a></li>
+          <li><a href="#">会员</a></li>
+          <li><a href="#">我的返利</a></li>
+          <li><a href="#">设置</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="header">
+    轮播图
+  </div>
+  <div class="container main-flex-row">
+    <div class="sidebar">
+    </div>
+    <div class="main-content">
+      <div class="nav">
+        <a href="#">运输方式1</a>
+        <a href="#">运输方式2</a>
+        <a href="#">运输方式3</a>
+        <a href="#">运输方式4</a>
+        <a href="#">运输方式5</a>
+        <a href="#">运输方式6</a>
+        <a href="#">运输方式7</a>
+      </div>
+      <div class="form-group form-gap">
+        <label for="from">发货地</label>
+        <input type="text" id="from" value="深圳市" class="input-mr20">
+        <label for="to">收货地</label>
+        <input type="text" id="to" value="IN 印度 India" class="input-mr20">
+        <label for="packing">打包方式</label>
+        <select id="packing" class="input-mr20">
+          <option value="">请选择打包方式</option>
+          <option value="pallet">托盘</option>
+          <option value="carton">纸箱</option>
+        </select>
+        <!-- 新增运输条款下拉框 -->
+        <label for="shippingTerms">运输条款</label>
+        <select id="shippingTerms" class="input-mr20">
+          <option value="">请选择运输条款</option>
+          <option value="FOB">FOB</option>
+          <option value="CIF">CIF</option>
+          <option value="EXW">EXW</option>
+          <option value="FCA">FCA</option>
+          <option value="DDU">DDU</option>
+        </select>
+      </div>
+      <div class="form-group form-gap form-align-center" style="flex-wrap:wrap;">
+        <label for="包裹选择">包含货物</label>
+        <select id="包裹选择" class="input-mr20">
+          <option value="">请选择包含的货物</option>
+        </select>
+        <label for="货物件数">货物信息</label>
+        <input type="number" id="货物件数" placeholder="件数" class="input-w60 input-mr8">
+        <input type="number" id="货物重量" placeholder="重量KG" class="input-w80 input-mr8">
+        <label>货物体积</label>
+        <input type="number" id="货物长" placeholder="长(cm)" class="input-w80 input-mr8">
+        <input type="number" id="货物宽" placeholder="宽(cm)" class="input-w80 input-mr8">
+        <input type="number" id="货物高" placeholder="高(cm)" class="input-w80 input-mr8">
+        <button class="button" id="price-btn" type="button" style="margin-left:16px;">查价</button>
+      </div>
+      <!-- 精准材积模态框 -->
+      <div id="volumeModal"
+        style="display:none;position:fixed;left:0;top:0;width:100vw;height:100vh;background:rgba(0,0,0,0.35);z-index:9999;align-items:center;justify-content:center;">
+        <div
+          style="background:#fff;padding:32px 24px;border-radius:10px;max-width:350px;width:90%;margin:auto;box-shadow:0 4px 24px rgba(0,0,0,0.12);">
+          <div style="font-size:18px;font-weight:bold;margin-bottom:18px;">精准材积计算</div>
+          <div style="margin-bottom:12px;">
+            <label style="margin-right:8px;">长(cm)</label>
+            <input type="number" id="modalLengthInput" style="width:70px;margin-right:12px;">
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="margin-right:8px;">宽(cm)</label>
+            <input type="number" id="modalWidthInput" style="width:70px;margin-right:12px;">
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="margin-right:8px;">高(cm)</label>
+            <input type="number" id="modalHeightInput" style="width:70px;margin-right:12px;">
+          </div>
+          <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:12px;">
+            <button class="button" id="btn-modal-volume-confirm" type="button">计算体积</button>
+            <button class="button" id="btn-modal-volume-cancel" type="button" style="background:#999;">取消</button>
+          </div>
+        </div>
+      </div>
+      <!-- 拼团模块 -->
+      <div class="pt-section-header">
+        <span class="flex align-center section-title"><span class="blue-bar"></span>拼团</span>
+        <a href="#" class="pt-more-link">更多拼团＞</a>
+      </div>
+      <div class="group-list">
+        <div class="group-item group-flex-col">
+          <div class="group-img-box">
+            <img src="group1.jpg" alt="拼团1图片" class="group-img">
+          </div>
+          <div class="group-info-box">
+            <div class="group-title">拼团类型A</div>
+            <div class="group-info-txt">运输方式：空运</div>
+            <div class="group-info-txt">计费方式：按重量</div>
+            <div class="group-info-txt">时间：2025-09-04</div>
+            <button class="button group-btn">去拼团</button>
+          </div>
+        </div>
+        <div class="group-item group-flex-col">
+          <div class="group-img-box">
+            <img src="group2.jpg" alt="拼团2图片" class="group-img">
+          </div>
+          <div class="group-info-box">
+            <div class="group-title">拼团类型B</div>
+            <div class="group-info-txt">运输方式：海运</div>
+            <div class="group-info-txt">计费方式：按体积</div>
+            <div class="group-info-txt">时间：2025-09-05</div>
+            <button class="button group-btn">去拼团</button>
+          </div>
+        </div>
+        <div class="group-item group-flex-col">
+          <div class="group-img-box">
+            <img src="group3.jpg" alt="拼团3图片" class="group-img">
+          </div>
+          <div class="group-info-box">
+            <div class="group-title">拼团类型C</div>
+            <div class="group-info-txt">运输方式：陆运</div>
+            <div class="group-info-txt">计费方式：按件数</div>
+            <div class="group-info-txt">时间：2025-09-06</div>
+            <button class="button group-btn">去拼团</button>
+          </div>
+        </div>
+      </div> <!-- 拼团 group-list 结束 -->
+      <div class="section-gap"></div>
+      <!-- 代购模块 -->
+      <div class="dg-section-header">
+        <span class="flex align-center section-title"><span class="blue-bar"></span>代购</span>
+      </div>
+      <div class="url-input-group">
+        <input type="text" class="url-input" placeholder="粘贴代购商品链接或输入商品名称">
+        <button class="button search-button">搜索</button>
+      </div>
+
+      <!-- 代购流程步骤条 -->
+      <div class="purchase-steps-bar">
+        <div class="purchase-step">
+          <span class="purchase-step-num">1</span>
+          <span class="purchase-step-title">用户注册下单</span>
+          <div class="purchase-step-desc">搜索商品或提交网址，支付商品价格和国内运费</div>
+        </div>
+        <div class="purchase-step">
+          <span class="purchase-step-num">2</span>
+          <span class="purchase-step-title">采购、验货</span>
+          <div class="purchase-step-desc">订购商品，核对验货，寄至入库</div>
+        </div>
+        <div class="purchase-step">
+          <span class="purchase-step-num">3</span>
+          <span class="purchase-step-title">用户提交发货</span>
+          <div class="purchase-step-desc">提交发货，支付国际运费和服务费</div>
+        </div>
+        <div class="purchase-step">
+          <span class="purchase-step-num">4</span>
+          <span class="purchase-step-title">打包</span>
+          <div class="purchase-step-desc">商品打包称重，发货</div>
+        </div>
+        <div class="purchase-step">
+          <span class="purchase-step-num">5</span>
+          <span class="purchase-step-title">用户收货</span>
+          <div class="purchase-step-desc">开心收货，如遇问题联系客服</div>
+        </div>
+      </div>
+      <div class="section-gap"></div>
+      <!-- 在index.html中，找到验厂模块结束后的位置，在代购流程模块之前插入以下内容 -->
+
+      <!-- 猜你喜欢模块 -->
+      <div class="dg-section-header">
+        <span class="flex align-center section-title"><span class="blue-bar"></span>猜你喜欢</span>
+      </div>
+      <div class="agent-product-list" style="display: flex; flex-wrap: wrap; gap: 24px;">
+        <!-- 第一行 -->
+        <div class="agent-product-card">
+          <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i1/2200701234567/O1CN01abcde1.jpg"
+            alt="商品1">
+          <div class="agent-product-title">商品名称1</div>
+          <div class="agent-product-price">¥99.00</div>
+        </div>
+        <div class="agent-product-card">
+          <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i2/2200701234567/O1CN01abcde2.jpg"
+            alt="商品2">
+          <div class="agent-product-title">商品名称2</div>
+          <div class="agent-product-price">¥129.00</div>
+        </div>
+        <div class="agent-product-card">
+          <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i3/2200701234567/O1CN01abcde3.jpg"
+            alt="商品3">
+          <div class="agent-product-title">商品名称3</div>
+          <div class="agent-product-price">¥59.00</div>
+        </div>
+        <div class="agent-product-card">
+          <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i4/2200701234567/O1CN01abcde4.jpg"
+            alt="商品4">
+          <div class="agent-product-title">商品名称4</div>
+          <div class="agent-product-price">¥199.00</div>
+        </div>
+        <div class="agent-product-card">
+          <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i5/2200701234567/O1CN01abcde5.jpg"
+            alt="商品5">
+          <div class="agent-product-title">商品名称5</div>
+          <div class="agent-product-price">¥79.00</div>
+        </div>
+        <!-- 第二行 -->
+        <div class="agent-product-card">
+          <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i6/2200701234567/O1CN01abcde6.jpg"
+            alt="商品6">
+          <div class="agent-product-title">商品名称6</div>
+          <div class="agent-product-price">¥88.00</div>
+        </div>
+        <div class="agent-product-card">
+          <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i7/2200701234567/O1CN01abcde7.jpg"
+            alt="商品7">
+          <div class="agent-product-title">商品名称7</div>
+          <div class="agent-product-price">¥159.00</div>
+        </div>
+        <div class="agent-product-card">
+          <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i8/2200701234567/O1CN01abcde8.jpg"
+            alt="商品8">
+          <div class="agent-product-title">商品名称8</div>
+          <div class="agent-product-price">¥49.00</div>
+        </div>
+        <div class="agent-product-card">
+          <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i9/2200701234567/O1CN01abcde9.jpg"
+            alt="商品9">
+          <div class="agent-product-title">商品名称9</div>
+          <div class="agent-product-price">¥299.00</div>
+        </div>
+        <div class="agent-product-card">
+          <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i10/2200701234567/O1CN01abcde10.jpg"
+            alt="商品10">
+          <div class="agent-product-title">商品名称10</div>
+          <div class="agent-product-price">¥109.00</div>
+        </div>
+
+      </div>
+      <!-- 验厂模块 -->
+      <div class="group-list">
+        <div class="yc-section-header">
+          <span class="flex align-center section-title"><span class="blue-bar"></span>验厂</span>
+        </div>
+        <div class="yc-card-list">
+          <div class="yc-card">
+            <div class="yc-card-title">线下验厂</div>
+            <div class="yc-card-desc">专业审核员到企业现场进行实地考察，确保工厂真实存在并符合要求。</div>
+            <div class="yc-card-price">¥2000.00</div>
+            <button class="button yc-card-btn" onclick="showFactoryModal()">去验厂</button>
+          </div>
+          <div class="yc-card">
+            <div class="yc-card-title">营业执照验厂</div>
+            <div class="yc-card-desc">仅需提供企业营业执照等资质材料，线上审核，快速出具报告。</div>
+            <div class="yc-card-price">¥800.00</div>
+            <button class="button yc-card-btn" onclick="showFactoryModal()">去验厂</button>
+          </div>
+          <div class="yc-card">
+            <div class="yc-card-title">其他验厂模式</div>
+            <div class="yc-card-desc">如视频验厂、第三方联合验厂等，满足多样化需求，详情请咨询客服。</div>
+            <div class="yc-card-price">¥1000.00</div>
+            <button class="button yc-card-btn" onclick="showFactoryModal()">去验厂</button>
+          </div>
+        </div>
+        ️<!-- 验厂模态框 -->
+        <!-- 验厂申请模态框 -->
+        <div id="factoryModal"
+          style="display:none;position:fixed;left:0;top:0;width:100vw;height:100vh;background:rgba(0,0,0,0.35);z-index:9999;align-items:center;justify-content:center;">
+          <div
+            style="background:#fff;padding:32px 24px;border-radius:10px;max-width:400px;width:90%;margin:auto;box-shadow:0 4px 24px rgba(0,0,0,0.12);">
+            <div style="font-size:18px;font-weight:bold;margin-bottom:18px;">验厂申请</div>
+            <div style="margin-bottom:12px;">
+              <label style="display:inline-block;width:100px;">申请人姓名</label>
+              <input type="text" id="applicantName" style="width:220px;" placeholder="请输入申请人姓名">
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:inline-block;width:100px;">联系电话</label>
+              <input type="text" id="applicantPhone" style="width:220px;" placeholder="请输入联系电话">
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:inline-block;width:100px;">住址</label>
+              <input type="text" id="applicantAddress" style="width:220px;" placeholder="请输入住址">
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:inline-block;width:100px;">工厂名称</label>
+              <input type="text" id="factoryName" style="width:220px;" placeholder="请输入工厂名称">
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:inline-block;width:100px;">工厂电话</label>
+              <input type="text" id="factoryPhone" style="width:220px;" placeholder="请输入工厂电话">
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:inline-block;width:100px;">工厂地址</label>
+              <input type="text" id="factoryAddress" style="width:220px;" placeholder="请输入工厂地址">
+            </div>
+            <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:12px;">
+              <button class="button" id="factoryConfirmBtn" type="button">提交申请</button>
+              <button class="button" id="factoryCancelBtn" type="button" style="background:#999;">取消</button>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+      <div class="section-gap"></div>
+
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <footer class="footer-main">
+    <div class="footer-blocks">
+      <div class="footer-block company">
+        <div class="footer-title">公司介绍</div>
+        <div class="footer-desc">
+          本平台专注于国际物流、拼团、代购、验厂等一站式服务，致力于为跨境电商和外贸企业提供高效、透明、便捷的物流解决方案。我们拥有丰富的行业经验和专业团队，服务覆盖全球主要国家和地区。</div>
+        <div class="footer-ads">广告位招商：欢迎品牌合作、物流推广、平台互推等多种广告合作方式，详情请联系商务经理。</div>
+      </div>
+      <div class="footer-block contact">
+        <div class="footer-title">联系方式</div>
+        <div class="footer-desc">客服电话：400-888-8888<br>邮箱：service@logistics.com<br>地址：深圳市南山区科技园创新大厦A座18F<br>微信客服：扫码关注公众号
+        </div>
+      </div>
+      <div class="footer-block links">
+        <div class="footer-title">友情链接</div>
+        <div class="footer-desc">
+          <a href="#" class="footer-link">中国物流网</a><br>
+          <a href="#" class="footer-link">跨境电商之家</a><br>
+          <a href="#" class="footer-link">国际快递查询</a><br>
+          <a href="#" class="footer-link">行业资讯</a>
+        </div>
+      </div>
+      <div class="footer-block ads">
+        <div class="footer-title">广告推荐</div>
+        <div class="footer-ads">[广告位1] 物流保险特惠<br>[广告位2] 海外仓储服务<br>[广告位3] 供应链金融</div>
+      </div>
+    </div>
+    <div class="footer-icp">
+      <div class="footer-qrcodes"
+        style="width:100%;padding:32px 0 24px 0;display:flex;justify-content:center;align-items:center;gap:48px;background:#222;">
+        <div class="footer-qrcode-item" style="text-align:center;">
+          <img
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+            alt="客服二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+          <div style="color:#eee;font-size:14px;">客服微信</div>
+        </div>
+        <div class="footer-qrcode-item" style="text-align:center;">
+          <img
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+            alt="公众号二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+          <div style="color:#eee;font-size:14px;">官方公众号</div>
+        </div>
+        <div class="footer-qrcode-item" style="text-align:center;">
+          <img
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+            alt="小程序二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+          <div style="color:#eee;font-size:14px;">小程序</div>
+        </div>
+        <div class="footer-qrcode-item" style="text-align:center;">
+          <img
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+            alt="APP二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+          <div style="color:#eee;font-size:14px;">APP下载</div>
+        </div>
+      </div>
+      ©2025 xx物流平台 版权所有 | 粤ICP备12345678号 | 本站内容仅供参考，最终解释权归平台所有
+    </div>
+
+
+  </footer>
+
+  <!-- 右下角悬浮按钮组 -->
+  <div id="fixed-action-bar" class="fixed-action-bar">
+    <button class="action-btn action-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+    <button class="action-btn">
+      <span class="action-icon">☎️</span>
+      <span class="action-label contact">联系我们</span>
+    </button>
+    <button class="action-btn">
+      <span class="action-icon">📱</span>
+      <span class="action-label">公众号</span>
+    </button>
+    <button class="action-btn">
+      <span class="action-icon">🟩</span>
+      <span class="action-label">小程序</span>
+    </button>
+    <button class="action-btn">
+      <span class="action-icon">📖</span>
+      <span class="action-label">用户指南</span>
+    </button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var calcBtn = document.getElementById('btn-calc-volume');
+      var volumeModal = document.getElementById('volumeModal');
+      var confirmBtn = document.getElementById('btn-modal-volume-confirm');
+      var cancelBtn = document.getElementById('btn-modal-volume-cancel');
+
+      if (calcBtn && volumeModal) {
+        calcBtn.addEventListener('click', function () {
+          volumeModal.style.display = 'flex';
+          document.getElementById('modalLengthInput').value = '';
+          document.getElementById('modalWidthInput').value = '';
+          document.getElementById('modalHeightInput').value = '';
+        });
+      }
+
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', function () {
+          var l = parseFloat(document.getElementById('modalLengthInput').value) || 0;
+          var w = parseFloat(document.getElementById('modalWidthInput').value) || 0;
+          var h = parseFloat(document.getElementById('modalHeightInput').value) || 0;
+          if (l > 0 && w > 0 && h > 0) {
+            var cbm = (l * w * h / 1000000).toFixed(4);
+            document.getElementById('货物体积').value = cbm;
+            volumeModal.style.display = 'none';
+          } else {
+            alert('请填写完整长宽高');
+          }
+        });
+      }
+
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', function () {
+          volumeModal.style.display = 'none';
+        });
+      }
+    });
+    // 验厂模态框逻辑
+    function showFactoryModal() {
+      var modal = document.getElementById('factoryModal');
+      modal.style.display = 'flex';
+      // 清空输入
+      document.getElementById('applicantName').value = '';
+      document.getElementById('applicantPhone').value = '';
+      document.getElementById('applicantAddress').value = '';
+      document.getElementById('factoryName').value = '';
+      document.getElementById('factoryPhone').value = '';
+      document.getElementById('factoryAddress').value = '';
+    }
+    document.getElementById('factoryCancelBtn').onclick = function () {
+      document.getElementById('factoryModal').style.display = 'none';
+    };
+    document.getElementById('factoryConfirmBtn').onclick = function () {
+      var name = document.getElementById('applicantName').value.trim();
+      var phone = document.getElementById('applicantPhone').value.trim();
+      var addr = document.getElementById('applicantAddress').value.trim();
+      var fname = document.getElementById('factoryName').value.trim();
+      var fphone = document.getElementById('factoryPhone').value.trim();
+      var faddr = document.getElementById('factoryAddress').value.trim();
+      if (!name || !phone || !addr || !fname || !fphone || !faddr) {
+        alert('请填写完整信息');
+        return;
+      }
+      alert('验厂申请已提交！');
+      document.getElementById('factoryModal').style.display = 'none';
+    };
+
+
+
+  </script>
+</body>
+
+</html>

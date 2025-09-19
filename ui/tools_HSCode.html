@@ -1,0 +1,447 @@
+<!-- 物流工具-海关编码查询 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海关编码查询</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+        body {
+            background: #f5f8fe;
+            font-family: "微软雅黑", Arial, sans-serif;
+            margin: 0;
+        }
+
+        .hscode-container {
+            max-width: 900px;
+            margin: 40px auto 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 32px 32px 24px 32px;
+        }
+
+        .hscode-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d17fc7;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hscode-title:before {
+            content: "◆";
+            color: #d17fc7;
+            font-size: 18px;
+            margin-right: 8px;
+        }
+
+        .hscode-form-row {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 18px;
+        }
+
+        .hscode-radio-group {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 15px;
+        }
+
+        .hscode-radio-group label {
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .hscode-input {
+            padding: 8px 12px;
+            font-size: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fff;
+            width: 220px;
+        }
+
+        .hscode-btn {
+            padding: 8px 32px;
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .hscode-btn:active {
+            background: #1456a0;
+        }
+
+        .hscode-table-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .hscode-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 8px;
+        }
+
+        .hscode-table th,
+        .hscode-table td {
+            padding: 12px 8px;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .hscode-table th {
+            background: #fafbfc;
+            color: #333;
+            font-weight: bold;
+            border-bottom: 1px solid #eee;
+        }
+
+        .hscode-table tr {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .hscode-table td {
+            vertical-align: middle;
+        }
+
+        .hscode-input {
+            outline: none;
+            box-sizing: border-box;
+            width: 500px;
+        }
+
+        @media (max-width: 900px) {
+            .hscode-container {
+                padding: 18px 6px;
+            }
+
+            .hscode-table th,
+            .hscode-table td {
+                font-size: 13px;
+                padding: 8px 4px;
+            }
+
+            .hscode-form-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .hscode-btn {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-inner">
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">代购页</a></li>
+                <li><a href="#">拼团页</a></li>
+                <li><a href="#">验厂页</a></li>
+                <li class="tool-dropdown-wrapper">
+                    <a href="#" class="tool-link">物流工具</a>
+                    <div class="tool-dropdown">
+                        <div class="tool-dropdown-col">
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔢</span>运费计算</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>轨迹查询</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔍</span>包裹跟踪</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🛃</span>清关助手</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>箱型推荐</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⏱️</span>时效查询</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">💰</span>费用明细</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⛔</span>禁运品查询</a>
+                                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">✨</span>增值服务</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#">诚邀代理商</a></li>
+            </ul>
+            <div class="profile-dropdown-wrapper">
+                <div class="profile">&#x1F464;</div>
+                <ul class="dropdown">
+                    <li><a href="#">个人信息</a></li>
+                    <li><a href="#">订单</a></li>
+                    <li><a href="#">会员</a></li>
+                    <li><a href="#">我的返利</a></li>
+                    <li><a href="#">设置</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="hscode-container">
+        <div class="hscode-title">海关编码查询</div>
+        <div class="hscode-form-row">
+            <div class="hscode-radio-group">
+                <label>
+                    <input type="radio" name="hscodeType" checked>
+                    关键字查询
+                </label>
+                <label>
+                    <input type="radio" name="hscodeType">
+                    近似类别查询
+                </label>
+                <label>
+                    <input class="hscode-input" type="text" name="productName" placeholder="请输入编码或商品名称">
+                </label>
+            </div>
+            <button class="hscode-btn">查询</button>
+        </div>
+        <div class="hscode-table-title">查询结果</div>
+        <table class="hscode-table">
+            <thead>
+                <tr>
+                    <th>商品编码</th>
+                    <th>商品名称</th>
+                    <th>计量单位</th>
+                    <th>出口税率(%)</th>
+                    <th>通关条件</th>
+                    <th>检验检疫</th>
+                    <th>备注</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0106320000</td>
+                    <td>其他濒危野生动物的鸵鸟</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B,F,E</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0106329000</td>
+                    <td>其他濒危野生动物的鸸鹋</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B,F,E</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0106209000</td>
+                    <td>其他野生动物</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0106209010</td>
+                    <td>其他濒危野生动物</td>
+                    <td>千克/只</td>
+                    <td>0%</td>
+                    <td>F,E,A,B</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0106209090</td>
+                    <td>其他野生动物</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B</td>
+                    <td>R,PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>010620291</td>
+                    <td>其他濒危野生动物</td>
+                    <td>千克/只</td>
+                    <td>0%</td>
+                    <td>F,E,A,B</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0106202021</td>
+                    <td>其他野生鱼类</td>
+                    <td>千克/只</td>
+                    <td>0%</td>
+                    <td>A,B,F,E</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0106202029</td>
+                    <td>其他野生鱼类</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0164499000</td>
+                    <td>其他濒危野生动物制品</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B,F,E</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0164499100</td>
+                    <td>其他濒危野生动物制品</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0164499200</td>
+                    <td>其他濒危野生动物制品</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B,F,E</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0164499300</td>
+                    <td>其他濒危野生动物制品</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0164499100</td>
+                    <td>其他濒危野生动物制品</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0166339000</td>
+                    <td>鸸鹋制品、脂肪</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B,F,E</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0166339100</td>
+                    <td>鸸鹋制品</td>
+                    <td>千克/只</td>
+                    <td>0%</td>
+                    <td>A,B</td>
+                    <td>PQ</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>0166331000</td>
+                    <td>其他濒危野生动物和鸸鹋的脂肪和制品</td>
+                    <td>千克/只</td>
+                    <td>6%</td>
+                    <td>A,B,F,E</td>
+                    <td>R,PQ</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="footer-main">
+        <div class="footer-blocks">
+            <div class="footer-block company">
+                <div class="footer-title">公司介绍</div>
+                <div class="footer-desc">
+                    本平台专注于国际物流、拼团、代购、验厂等一站式服务，致力于为跨境电商和外贸企业提供高效、透明、便捷的物流解决方案。我们拥有丰富的行业经验和专业团队，服务覆盖全球主要国家和地区。</div>
+                <div class="footer-ads">广告位招商：欢迎品牌合作、物流推广、平台互推等多种广告合作方式，详情请联系商务经理。</div>
+            </div>
+            <div class="footer-block contact">
+                <div class="footer-title">联系方式</div>
+                <div class="footer-desc">
+                    客服电话：400-888-8888<br>邮箱：service@logistics.com<br>地址：深圳市南山区科技园创新大厦A座18F<br>微信客服：扫码关注公众号
+                </div>
+            </div>
+            <div class="footer-block links">
+                <div class="footer-title">友情链接</div>
+                <div class="footer-desc">
+                    <a href="#" class="footer-link">中国物流网</a><br>
+                    <a href="#" class="footer-link">跨境电商之家</a><br>
+                    <a href="#" class="footer-link">国际快递查询</a><br>
+                    <a href="#" class="footer-link">行业资讯</a>
+                </div>
+            </div>
+            <div class="footer-block ads">
+                <div class="footer-title">广告推荐</div>
+                <div class="footer-ads">[广告位1] 物流保险特惠<br>[广告位2] 海外仓储服务<br>[广告位3] 供应链金融</div>
+            </div>
+        </div>
+        <div class="footer-icp">
+            <div class="footer-qrcodes"
+                style="width:100%;padding:32px 0 24px 0;display:flex;justify-content:center;align-items:center;gap:48px;background:#222;">
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="客服二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">客服微信</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="公众号二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">官方公众号</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="小程序二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">小程序</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="APP二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">APP下载</div>
+                </div>
+            </div>
+            ©2025 xx物流平台 版权所有 | 粤ICP备12345678号 | 本站内容仅供参考，最终解释权归平台所有
+        </div>
+
+
+    </footer>
+
+</body>
+
+</html>

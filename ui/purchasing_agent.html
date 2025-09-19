@@ -1,0 +1,275 @@
+<!-- 代购页 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>代购页</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="purchasing_agent.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-inner">
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="purchasing_agent.html">代购页</a></li>
+                <li><a href="#">拼团页</a></li>
+                <li><a href="#">验厂页</a></li>
+                <li class="tool-dropdown-wrapper">
+                    <a href="#" class="tool-link">物流工具</a>
+                    <div class="tool-dropdown">
+                        <div class="tool-dropdown-col">
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔢</span>运费计算</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>轨迹查询</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔍</span>包裹跟踪</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🛃</span>清关助手</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>箱型推荐</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⏱️</span>时效查询</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">💰</span>费用明细</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⛔</span>禁运品查询</a>
+                                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">✨</span>增值服务</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#">诚邀代理商</a></li>
+            </ul>
+            <div class="profile-dropdown-wrapper">
+                <div class="profile">&#x1F464;</div>
+                <ul class="dropdown">
+                    <li><a href="#">个人信息</a></li>
+                    <li><a href="#">订单</a></li>
+                    <li><a href="#">会员</a></li>
+                    <li><a href="#">我的返利</a></li>
+                    <li><a href="#">设置</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="agent-container">
+        <div class="dg-section-header" style="margin-bottom: 20px;">
+            <span class="flex align-center section-title"><span class="blue-bar"></span>分类</span>
+        </div>
+        <!-- 分类栏 -->
+
+        <div class="agent-category-wrap">
+            <div class="agent-category-left">
+                <div class="agent-category-item active" data-index="0">女装</div>
+                <div class="agent-category-item" data-index="1">男装</div>
+                <div class="agent-category-item" data-index="2">鞋靴</div>
+                <div class="agent-category-item" data-index="3">箱包</div>
+                <div class="agent-category-item" data-index="4">美妆</div>
+                <div class="agent-category-item" data-index="5">母婴</div>
+                <div class="agent-category-item" data-index="6">数码</div>
+                <div class="agent-category-item" data-index="7">家电</div>
+                <div class="agent-category-item" data-index="8">食品</div>
+                <div class="agent-category-item" data-index="9">家居</div>
+            </div>
+            <div class="agent-category-detail" id="agent-category-detail">
+                <!-- 右侧详细分类内容，默认显示第一个主分类的子类 -->
+            </div>
+        </div>
+        <!-- 产品列表 -->
+        <div class="dg-section-header" style="margin-bottom: 20px;">
+            <span class="flex align-center section-title"><span class="blue-bar"></span>猜你喜欢</span>
+        </div>
+        <div class="agent-product-list">
+            <!-- 第一行 -->
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i1/2200701234567/O1CN01abcde1.jpg"
+                    alt="商品1">
+                <div class="agent-product-title">商品名称1</div>
+                <div class="agent-product-price">¥99.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i2/2200701234567/O1CN01abcde2.jpg"
+                    alt="商品2">
+                <div class="agent-product-title">商品名称2</div>
+                <div class="agent-product-price">¥129.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i3/2200701234567/O1CN01abcde3.jpg"
+                    alt="商品3">
+                <div class="agent-product-title">商品名称3</div>
+                <div class="agent-product-price">¥59.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i4/2200701234567/O1CN01abcde4.jpg"
+                    alt="商品4">
+                <div class="agent-product-title">商品名称4</div>
+                <div class="agent-product-price">¥199.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i5/2200701234567/O1CN01abcde5.jpg"
+                    alt="商品5">
+                <div class="agent-product-title">商品名称5</div>
+                <div class="agent-product-price">¥79.00</div>
+            </div>
+            <!-- 第二行 -->
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i6/2200701234567/O1CN01abcde6.jpg"
+                    alt="商品6">
+                <div class="agent-product-title">商品名称6</div>
+                <div class="agent-product-price">¥88.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i7/2200701234567/O1CN01abcde7.jpg"
+                    alt="商品7">
+                <div class="agent-product-title">商品名称7</div>
+                <div class="agent-product-price">¥159.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i8/2200701234567/O1CN01abcde8.jpg"
+                    alt="商品8">
+                <div class="agent-product-title">商品名称8</div>
+                <div class="agent-product-price">¥49.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i9/2200701234567/O1CN01abcde9.jpg"
+                    alt="商品9">
+                <div class="agent-product-title">商品名称9</div>
+                <div class="agent-product-price">¥299.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i10/2200701234567/O1CN01abcde10.jpg"
+                    alt="商品10">
+                <div class="agent-product-title">商品名称10</div>
+                <div class="agent-product-price">¥109.00</div>
+            </div>
+            <!-- 第三行 -->
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i11/2200701234567/O1CN01abcde11.jpg"
+                    alt="商品11">
+                <div class="agent-product-title">商品名称11</div>
+                <div class="agent-product-price">¥66.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i12/2200701234567/O1CN01abcde12.jpg"
+                    alt="商品12">
+                <div class="agent-product-title">商品名称12</div>
+                <div class="agent-product-price">¥188.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i13/2200701234567/O1CN01abcde13.jpg"
+                    alt="商品13">
+                <div class="agent-product-title">商品名称13</div>
+                <div class="agent-product-price">¥39.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i14/2200701234567/O1CN01abcde14.jpg"
+                    alt="商品14">
+                <div class="agent-product-title">商品名称14</div>
+                <div class="agent-product-price">¥99.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i15/2200701234567/O1CN01abcde15.jpg"
+                    alt="商品15">
+                <div class="agent-product-title">商品名称15</div>
+                <div class="agent-product-price">¥59.00</div>
+            </div>
+            <div class="agent-product-card">
+                <img class="agent-product-img" src="https://img.alicdn.com/imgextra/i15/2200701234567/O1CN01abcde15.jpg"
+                    alt="商品15">
+                <div class="agent-product-title">商品名称16</div>
+                <div class="agent-product-price">¥59.00</div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-main">
+        <div class="footer-blocks">
+            <div class="footer-block company">
+                <div class="footer-title">公司介绍</div>
+                <div class="footer-desc">
+                    本平台专注于国际物流、拼团、代购、验厂等一站式服务，致力于为跨境电商和外贸企业提供高效、透明、便捷的物流解决方案。我们拥有丰富的行业经验和专业团队，服务覆盖全球主要国家和地区。</div>
+                <div class="footer-ads">广告位招商：欢迎品牌合作、物流推广、平台互推等多种广告合作方式，详情请联系商务经理。</div>
+            </div>
+            <div class="footer-block contact">
+                <div class="footer-title">联系方式</div>
+                <div class="footer-desc">
+                    客服电话：400-888-8888<br>邮箱：service@logistics.com<br>地址：深圳市南山区科技园创新大厦A座18F<br>微信客服：扫码关注公众号</div>
+            </div>
+            <div class="footer-block links">
+                <div class="footer-title">友情链接</div>
+                <div class="footer-desc">
+                    <a href="#" class="footer-link">中国物流网</a><br>
+                    <a href="#" class="footer-link">跨境电商之家</a><br>
+                    <a href="#" class="footer-link">国际快递查询</a><br>
+                    <a href="#" class="footer-link">行业资讯</a>
+                </div>
+            </div>
+            <div class="footer-block ads">
+                <div class="footer-title">广告推荐</div>
+                <div class="footer-ads">[广告位1] 物流保险特惠<br>[广告位2] 海外仓储服务<br>[广告位3] 供应链金融</div>
+            </div>
+        </div>
+        <div class="footer-icp">
+            <div class="footer-qrcodes"
+                style="width:100%;padding:32px 0 24px 0;display:flex;justify-content:center;align-items:center;gap:48px;background:#222;">
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="客服二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">客服微信</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="公众号二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">官方公众号</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="小程序二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">小程序</div>
+                </div>
+                <div class="footer-qrcode-item" style="text-align:center;">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                        alt="APP二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                    <div style="color:#eee;font-size:14px;">APP下载</div>
+                </div>
+            </div>
+            ©2025 xx物流平台 版权所有 | 粤ICP备12345678号 | 本站内容仅供参考，最终解释权归平台所有
+        </div>
+    </footer>
+
+    <!-- 右下角悬浮按钮组 -->
+    <div id="fixed-action-bar" class="fixed-action-bar">
+        <button class="action-btn action-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+        <button class="action-btn">
+            <span class="action-icon">☎️</span>
+            <span class="action-label contact">联系我们</span>
+        </button>
+        <button class="action-btn">
+            <span class="action-icon">📱</span>
+            <span class="action-label">公众号</span>
+        </button>
+        <button class="action-btn">
+            <span class="action-icon">🟩</span>
+            <span class="action-label">小程序</span>
+        </button>
+        <button class="action-btn">
+            <span class="action-icon">📖</span>
+            <span class="action-label">用户指南</span>
+        </button>
+    </div>
+</body>
+<script src="purchasing_agent.js"></script>
+
+</html>

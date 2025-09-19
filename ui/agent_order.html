@@ -1,0 +1,677 @@
+<!-- 代购订单页 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单流程-项目名称</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #f9f9f9;
+        }
+
+        .header a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .cart-table {
+            width: 97%;
+            border-collapse: collapse;
+            margin: 20px;
+        }
+
+        .cart-table th,
+        .cart-table td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .cart-table th {
+            background-color: #f2f2f2;
+        }
+
+        .cart-table .product-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 4px;
+        }
+
+        .total {
+            margin: 20px;
+            text-align: right;
+            font-size: 18px;
+            color: #333;
+
+        }
+
+        .total table {
+            display: inline-block;
+            text-align: right;
+
+        }
+
+        .total td {
+            padding: 0 80px;
+            line-height: 40px;
+        }
+
+        .pay-button {
+            margin: 20px;
+            text-align: right;
+        }
+
+        .pay-button button {
+            padding: 10px 30px;
+            background-color: #ff6f61;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .pay-button button:hover {
+            background-color: #ff5252;
+        }
+
+        .note {
+            margin: 20px;
+            padding: 10px;
+            background-color: #ffebee;
+            border-radius: 5px;
+            color: #b71c1c;
+            font-size: 14px;
+        }
+
+        .line {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 0 20px;
+        }
+
+        .progress-steps {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            /* 将进度条推到右边 */
+        }
+
+        .progress-step {
+            text-align: center;
+            margin: 0 30px;
+            /* 每个步骤之间的间距 */
+        }
+
+        .progress-bar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar.active {
+            background-color: #ff6f61;
+            color: white;
+            border-color: #ff6f61;
+        }
+
+        .progress-bar.inactive {
+            background-color: #e0e0e0;
+            color: #fff;
+        }
+
+        /* 隐藏除了header和支付选项外的所有内容 */
+        #content-to-hide {
+            display: block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #content-to-hide.hidden {
+            display: none;
+        }
+
+        /* 支付选项的样式 */
+        #paymentOptions {
+            display: none;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .payment-option {
+            display: inline-block;
+            margin: 10px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            width: 200px;
+            cursor: pointer;
+
+        }
+
+        .payment-option img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .payment-option.active {
+            border-color: #ff6f61;
+        }
+
+        #checkoutBtn {
+            display: block;
+            /* 独占一行 */
+            margin: 30px auto 130px;
+            /* 水平居中，上间距 30px */
+            margin-top: 30px;
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #ff6f61 0%, #ff5252 100%);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 107, 97, .4);
+            transition: all .3s ease;
+        }
+
+        #checkoutBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 107, 97, .5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-inner">
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">代购页</a></li>
+                <li><a href="#">拼团页</a></li>
+                <li><a href="#">验厂页</a></li>
+                <li class="tool-dropdown-wrapper">
+                    <a href="#" class="tool-link">物流工具</a>
+                    <div class="tool-dropdown">
+                        <div class="tool-dropdown-col">
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔢</span>运费计算</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>轨迹查询</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🔍</span>包裹跟踪</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">🛃</span>清关助手</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">📦</span>箱型推荐</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⏱️</span>时效查询</a>
+                            </div>
+                            <div class="tool-dropdown-row">
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">💰</span>费用明细</a>
+                                <a href="#" class="tool-dropdown-link"><span
+                                        class="tool-dropdown-icon">⛔</span>禁运品查询</a>
+                                <a href="#" class="tool-dropdown-link"><span class="tool-dropdown-icon">✨</span>增值服务</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#">关于我们</a></li>
+                <li><a href="#">诚邀代理商</a></li>
+            </ul>
+            <div class="profile-dropdown-wrapper">
+                <div class="profile">&#x1F464;</div>
+                <ul class="dropdown">
+                    <li><a href="#">个人信息</a></li>
+                    <li><a href="#">订单</a></li>
+                    <li><a href="#">会员</a></li>
+                    <li><a href="#">我的返利</a></li>
+                    <li><a href="#">设置</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="header">
+            <div>
+                <a href="#">我的代购</a> > <span>订单</span>
+            </div>
+            <div class="progress-steps">
+                <div class="progress-step active">
+                    <div class="progress-bar active">1</div>
+                    <div>提交代购单</div>
+                </div>
+                <div class="progress-step active">
+                    <div class="progress-bar active">2</div>
+                    <div>待后台确认</div>
+                </div>
+                <div class="progress-step inactive">
+                    <div class="progress-bar inactive">3</div>
+                    <div>待支付</div>
+                </div>
+                <div class="progress-step inactive">
+                    <div class="progress-bar inactive">4</div>
+                    <div>待到仓</div>
+                </div>
+                <div class="progress-step inactive">
+                    <div class="progress-bar inactive">5</div>
+                    <div>待转运</div>
+                </div>
+                <div class="progress-step inactive">
+                    <div class="progress-bar inactive">6</div>
+                    <div>确认收货</div>
+                </div>
+            </div>
+        </div>
+        <div id="content-to-hide">
+            <div id="content-to-hide">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>提交代购商品清单</th>
+                            <th>单价</th>
+                            <th>数量</th>
+                            <th>小计</th>
+                            <th>中国运费</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <img src="https://via.placeholder.com/80 " alt="Product Image" class="product-image"
+                                    style="float: left; background-color: #979797;">
+                                <div>商品名称商品名称商品名称商品名称商品名称</div>
+                                <div>商品规格:规格1规格1规格1规格1规格1规格1</div>
+                            </td>
+                            <td>¥7.49</td>
+                            <td>1</td>
+                            <td>¥7.49</td>
+                            <td>(待后台确定之前显示待确定,后台确定之后显示实际运费)</td>
+                            <td>——</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <img src="https://via.placeholder.com/80 " alt="Product Image" class="product-image"
+                                    style="float: left; background-color: #979797;">
+                                <div>商品名称商品名称商品名称商品名称商品名称</div>
+                                <div>商品规格:规格2规格2规格2规格2规格2规格2</div>
+                            </td>
+                            <td>¥6.51</td>
+                            <td>1</td>
+                            <td>¥6.51</td>
+                            <td>(待后台确定之前显示待确定,后台确定之后显示实际运费)</td>
+                            <td>——</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="line"></div>
+                <div class="total">
+                    <table>
+                        <tr>
+                            <td>商品总计：</td>
+                            <td>¥14.00</td>
+                        </tr>
+                        <tr>
+                            <td>运费总计：</td>
+                            <td>¥00.00</td>
+                        </tr>
+                        <tr>
+                            <td>应付总额：</td>
+                            <td style="color: #ff6f61; font-size: 30px;">¥14.00</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="pay-button" style="padding: 20px;">
+                    <button>存入草稿</button>
+                    <button onclick="showPaymentOptions()">确认订单</button>
+                </div>
+            </div>
+        </div>
+        <!-- 等待后台确认 -->
+        <div id="waitingPanel" style="display:none;text-align:center;padding:60px;">
+            <h2 style="color:#ff6f61;margin-bottom:16px;">等待后台确认</h2>
+            <p>您的订单已提交，工作人员正在核对商品与运费，请稍候…</p>
+            <div style="margin-top:24px;">
+                <button class="edit-btn" onclick="backToHome()">返回首页</button>
+                <button class="edit-btn" onclick="viewOrderList()">查看订单列表</button>
+            </div>
+        </div>
+        <div id="paymentOptions" class="payment-options">
+            <div style="text-align: left; margin-left: 30px;">
+                <img src="./imgs/企业微信截图_20250908154324.png" alt="Logo">
+            </div>
+            <div class="line" style=" margin:40px 20px;"></div>
+            <div class="payment-option active" onclick="selectPayment(this)">
+                <img src="https://ts3.tc.mm.bing.net/th/id/OIP-C.9OMpAFB3nGh4uwd8G6iFcQHaDo?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="PayPal">
+                <div>支付宝支付</div>
+                <div>无论您使用的是何种货币账户网银均以人民币进行折算</div>
+            </div>
+            <div class="payment-option" onclick="selectPayment(this)">
+                <img src="https://ts1.tc.mm.bing.net/th/id/OIP-C.byU3TSZ1D2xSIop4gB6KYgAAAA?cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="WeChat Pay">
+                <div>微信支付PC</div>
+                <div>无论您使用的是何种货币账户网银均以人民币进行折算</div>
+            </div>
+            <div class="payment-option" onclick="selectPayment(this)">
+                <img src="https://tse4-mm.cn.bing.net/th/id/OIP-C.P-Kfi2UcFAxgqWh7phxZpgHaHa?w=197&h=198&c=7&r=0&o=7&cb=thfc1&pid=1.7&rm=3"
+                    alt="wallet Balance">
+                <div>钱包余额支付</div>
+                <div>可用余额不足，需充值14.00</div>
+            </div>
+            <!-- 线下支付：展开表单 -->
+            <div id="offlineOption" class="payment-option" onclick="selectPayment(this)">
+                <img src="#" alt="线下支付">
+
+
+                <div id="offlineForm" style="margin-top:12px;text-align:left;">
+                    <input id="bankName" type="text" placeholder="汇款银行全称" style="width:90%;margin-bottom:8px;"><br>
+                    <input id="bankSlip" type="file" accept="image/*,.pdf" style="width:90%;margin-bottom:8px;"><br>
+                    <button class="edit-btn" onclick="submitOffline()">提交</button>
+                </div>
+
+
+            </div>
+
+            <button id="checkoutBtn" onclick="checkout()">立即支付</button>
+        </div>
+        <!-- 第4模块：运输路线 -->
+        <div id="shippingRoute" style="display:none;text-align:center;padding:60px;">
+            <h2 style="color:#ff6f61;margin-bottom:24px;">运输路线</h2>
+            <div style="font-size:18px;color:#333;">
+                当前路线：<strong>广东省</strong> → <strong>上海</strong>
+            </div>
+            <div style="margin-top:32px;">
+                <button class="edit-btn" onclick="backToHome()">返回首页</button>
+                <button class="edit-btn" onclick="viewOrderList()">查看订单列表</button>
+            </div>
+        </div>
+        <!-- 第5模块：待转运 -->
+        <div id="step5-transfer" style="display:none;text-align:center;padding:60px;">
+            <h2 style="color:#ff6f61;margin-bottom:24px;">待转运</h2>
+
+            <!-- 收货地址选择 -->
+            <div style="margin-bottom:24px;">
+                <label style="font-size:16px;margin-right:8px;">选择收货地址：</label>
+                <select id="addressSelect" style="padding:6px 12px;font-size:16px;">
+                    <option value="shanghai">上海市 浦东新区 张衡路 825 号</option>
+                    <option value="beijing">北京市 朝阳区 三里屯 SOHO</option>
+                    <option value="shenzhen">深圳市 南山区 科技园</option>
+                </select>
+            </div>
+
+            <button class="edit-btn" style="background:#999;" onclick="confirmAddress()">确认地址</button>
+            <!-- 退运按钮 -->
+            <button class="edit-btn" style="background:#999;" onclick="returnParcel()">我要退运</button>
+        </div>
+        <!-- 第6模块：完成 -->
+        <div id="step6-complete" style="display:none;text-align:center;padding:60px;">
+            <h2 style="color:#ff6f61;margin-bottom:24px;">感谢使用代购功能</h2>
+            <p>您的订单已成功处理，感谢您的使用！</p>
+        </div>
+
+        <footer class="footer-main">
+            <div class="footer-blocks">
+                <div class="footer-block company">
+                    <div class="footer-title">公司介绍</div>
+                    <div class="footer-desc">
+                        本平台专注于国际物流、拼团、代购、验厂等一站式服务，致力于为跨境电商和外贸企业提供高效、透明、便捷的物流解决方案。我们拥有丰富的行业经验和专业团队，服务覆盖全球主要国家和地区。</div>
+                    <div class="footer-ads">广告位招商：欢迎品牌合作、物流推广、平台互推等多种广告合作方式，详情请联系商务经理。</div>
+                </div>
+                <div class="footer-block contact">
+                    <div class="footer-title">联系方式</div>
+                    <div class="footer-desc">
+                        客服电话：400-888-8888<br>邮箱：service@logistics.com<br>地址：深圳市南山区科技园创新大厦A座18F<br>微信客服：扫码关注公众号</div>
+                </div>
+                <div class="footer-block links">
+                    <div class="footer-title">友情链接</div>
+                    <div class="footer-desc">
+                        <a href="#" class="footer-link">中国物流网</a><br>
+                        <a href="#" class="footer-link">跨境电商之家</a><br>
+                        <a href="#" class="footer-link">国际快递查询</a><br>
+                        <a href="#" class="footer-link">行业资讯</a>
+                    </div>
+                </div>
+                <div class="footer-block ads">
+                    <div class="footer-title">广告推荐</div>
+                    <div class="footer-ads">[广告位1] 物流保险特惠<br>[广告位2] 海外仓储服务<br>[广告位3] 供应链金融</div>
+                </div>
+            </div>
+            <div class="footer-icp">
+                <div class="footer-qrcodes"
+                    style="width:100%;padding:32px 0 24px 0;display:flex;justify-content:center;align-items:center;gap:48px;background:#222;">
+                    <div class="footer-qrcode-item" style="text-align:center;">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                            alt="客服二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                        <div style="color:#eee;font-size:14px;">客服微信</div>
+                    </div>
+                    <div class="footer-qrcode-item" style="text-align:center;">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                            alt="公众号二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                        <div style="color:#eee;font-size:14px;">官方公众号</div>
+                    </div>
+                    <div class="footer-qrcode-item" style="text-align:center;">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                            alt="小程序二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                        <div style="color:#eee;font-size:14px;">小程序</div>
+                    </div>
+                    <div class="footer-qrcode-item" style="text-align:center;">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110'><rect width='110' height='110' fill='white'/></svg>"
+                            alt="APP二维码" style="width:110px;height:110px;display:block;margin:0 auto 10px auto;">
+                        <div style="color:#eee;font-size:14px;">APP下载</div>
+                    </div>
+                </div>
+                ©2025 xx物流平台 版权所有 | 粤ICP备12345678号 | 本站内容仅供参考，最终解释权归平台所有
+            </div>
+
+
+        </footer>
+</body>
+<!-- 支付密码模态框 -->
+<div id="payPwdModal" style="display:none;position:fixed;left:0;top:0;width:100vw;height:100vh;background:rgba(0,0,0,0.35);z-index:9999;align-items:center;justify-content:center;">
+    <div style="background:#fff;padding:32px 24px;border-radius:10px;max-width:350px;width:90%;margin:auto;box-shadow:0 4px 24px rgba(0,0,0,0.12);">
+        <div style="font-size:18px;font-weight:bold;margin-bottom:18px;">请输入支付密码</div>
+        <input type="password" id="payPwdInput" placeholder="支付密码" style="width:100%;padding:10px;font-size:16px;margin-bottom:18px;border:1px solid #ddd;border-radius:6px;">
+        <div style="text-align:right;">
+            <button class="edit-btn" onclick="confirmPayPwd()" style="padding:8px 28px;background:#ff6f61;color:#fff;border:none;border-radius:5px;font-size:15px;cursor:pointer;">确认</button>
+            <button class="edit-btn" onclick="closePayPwdModal()" style="padding:8px 28px;background:#999;color:#fff;border:none;border-radius:5px;font-size:15px;cursor:pointer;margin-left:12px;">取消</button>
+        </div>
+    </div>
+</div>
+<script>
+    function showPaymentOptions() {
+        // 1. 隐藏商品区
+        document.getElementById('content-to-hide').classList.add('hidden');
+        // 2. 显示等待页
+        document.getElementById('waitingPanel').style.display = 'block';
+        // 3. 点亮前两步（已点亮可省略）
+        // 4. 模拟后台确认
+        simulateBackendConfirm();
+    }
+
+    function checkoutWithPayPal() {
+        alert('您选择了PayPal支付');
+        // 在这里添加实际的支付逻辑
+    }
+    // 点击支付框：自己被标红，其余恢复默认
+    function selectPayment(box) {
+        // 先清除所有框的 active 类
+        document.querySelectorAll('.payment-option').forEach(b => b.classList.remove('active'));
+        // 再给当前框加上 active 类
+        box.classList.add('active');
+    }
+    // 支付框互斥选中
+    // function selectPayment(box) {
+    //     document.querySelectorAll('.payment-option').forEach(b => b.classList.remove('active'));
+    //     box.classList.add('active');
+    // }
+
+    // 立即支付按钮
+    function checkout() {
+        const active = document.querySelector('.payment-option.active');
+        if (!active) {
+            alert('请先选择一种支付方式');
+            return;
+        }
+        document.getElementById('payPwdInput').value = '';
+        document.getElementById('payPwdModal').style.display = 'flex';
+    }
+
+    function confirmPayPwd() {
+        var pwd = document.getElementById('payPwdInput').value.trim();
+        if (!pwd) {
+            alert('请输入支付密码');
+            return;
+        }
+        document.getElementById('payPwdModal').style.display = 'none';
+        // 支付成功提示并进入下一步
+        const active = document.querySelector('.payment-option.active');
+        const way = active ? active.querySelector('div:nth-child(2)').textContent.trim() : '';
+        alert('您选择了 ' + way + ' 方式\n支付成功！2 秒后自动进入运输路线...');
+        setTimeout(() => {
+            document.getElementById('paymentOptions').style.display = 'none';
+            document.getElementById('shippingRoute').style.display = 'block';
+            lightStep4();
+        }, 2000);
+    }
+
+    function closePayPwdModal() {
+        document.getElementById('payPwdModal').style.display = 'none';
+    }
+
+    // 点亮第 3 步（待支付）
+    function lightStep3() {
+        document.querySelectorAll('.progress-step').forEach((s, i) => {
+            const bar = s.querySelector('.progress-bar');
+            if (i < 3) {          // 0 1 2 → 前三步亮
+                bar.classList.add('active');
+                bar.classList.remove('inactive');
+            } else {              // 其余灰掉
+                bar.classList.remove('active');
+                bar.classList.add('inactive');
+            }
+        });
+    }
+
+    // 模拟后台确认完成后进入支付
+    function simulateBackendConfirm() {
+        setTimeout(() => {
+            document.getElementById('waitingPanel').style.display = 'none';
+            document.getElementById('paymentOptions').style.display = 'block';
+            // 点亮第 3 步
+            lightStep3();
+        }, 2000);   // 2 秒后自动进入支付（可改为真实接口回调）
+    }
+    function backToHome() { location.href = '/'; }
+    function viewOrderList() { location.href = '/order-list'; }
+    function lightStep4() {
+        document.querySelectorAll('.progress-step').forEach((s, i) => {
+            const bar = s.querySelector('.progress-bar');
+            if (i < 4) {
+                bar.classList.add('active');
+                bar.classList.remove('inactive');
+            } else {
+                bar.classList.remove('active');
+                bar.classList.add('inactive');
+            }
+        });
+        setTimeout(() => {
+            document.getElementById('shippingRoute').style.display = 'none';
+            document.getElementById('step5-transfer').style.display = 'block';
+            lightStep5();
+        }, 5000);
+    }
+    // 示例：支付成功后调用
+    function enterShippingRoute() {
+        document.getElementById('paymentOptions').style.display = 'none';
+        document.getElementById('shippingRoute').style.display = 'block';
+        lightStep5();
+
+    }
+    function lightStep5() {
+        document.querySelectorAll('.progress-step').forEach((s, i) => {
+            const bar = s.querySelector('.progress-bar');
+            if (i < 5) {
+                bar.classList.add('active');
+                bar.classList.remove('inactive');
+            } else {
+                bar.classList.remove('active');
+                bar.classList.add('inactive');
+            }
+        });
+    }
+    function returnParcel() {
+        const addr = document.getElementById('addressSelect').value;
+        if (!addr) { alert('请选择收货地址'); return; }
+        alert('退运申请已提交，我们将尽快处理！');
+        // 后续可调用接口
+    }
+    function confirmAddress() {
+        const addr = document.getElementById('addressSelect').value;
+        if (!addr) { alert('请选择收货地址'); return; }
+        alert('地址确认成功！');
+
+        // 5 秒后跳转第 6 模块 + 点亮第 6 步
+        setTimeout(() => {
+            document.getElementById('step5-transfer').style.display = 'none';
+            document.getElementById('step6-complete').style.display = 'block';
+            lightStep6();
+        }, 3000);
+    }
+    function lightStep6() {
+        document.querySelectorAll('.progress-step').forEach((s, i) => {
+            const bar = s.querySelector('.progress-bar');
+            if (i < 6) {
+                bar.classList.add('active');
+                bar.classList.remove('inactive');
+            } else {
+                bar.classList.remove('active');
+                bar.classList.add('inactive');
+            }
+        });
+    }
+
+
+</script>
+
+</html>

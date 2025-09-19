@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重置密码</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <!-- 配置Tailwind自定义颜色和字体，与登录页保持一致 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b4378',  // 使用登录页的主色调
+                        secondary: '#6B7280',
+                        success: '#00B42A',
+                        danger: '#F53F3F',
+                        neutral: {
+                            100: '#F2F3F5',
+                            200: '#E5E6EB',
+                            300: '#C9CDD4',
+                            400: '#86909C',
+                            500: '#4E5969',
+                            600: '#272E3B',
+                            700: '#1D2129',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 10px 30px -5px rgba(0, 0, 0, 0.1)',
+                        'hover': '0 20px 40px -5px rgba(0, 0, 0, 0.15)',
+                    }
+                },
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .transition-height {
+        transition: max-height 0.3s ease-in-out;
+      }
+      .input-focus {
+        @apply focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none;
+      }
+      .btn-effect {
+        @apply transform hover:scale-[1.02] active:scale-[0.98] transition-all duration-200;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-neutral-100 min-h-screen flex items-center justify-center p-4">
+    <!-- 主容器 -->
+    <div class="w-full max-w-md">
+        <!-- 卡片容器 - 调整大小与登录页一致 -->
+        <div class="bg-white rounded-lg shadow-card p-6 md:p-8 transition-all duration-300 hover:shadow-hover">
+            <!-- 标题区域 - 添加Logo与登录页保持一致 -->
+            <div class="text-center mb-6">
+                <div class="register-logo mb-4">
+                    <!-- 调整了SVG的宽度为48px，使其变小 -->
+                    <svg width="48" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="32" fill="#3b4378" />
+                        <circle cx="32" cy="22" r="10" fill="#fff" />
+                        <circle cx="22" cy="42" r="7" fill="#fff" />
+                        <circle cx="42" cy="42" r="7" fill="#fff" />
+                    </svg>
+                </div>
+                <h1 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-neutral-700 mb-2">重置密码</h1>
+                <p class="text-neutral-500">请按照步骤设置您的新密码</p>
+            </div>
+
+            <!-- 步骤指示器 -->
+            <div class="flex items-center justify-between mb-6 relative">
+                <div class="absolute top-1/2 left-0 right-0 h-1 bg-neutral-200 -translate-y-1/2 z-0"></div>
+                <div class="absolute top-1/2 left-0 h-1 bg-primary -translate-y-1/2 z-10 transition-all duration-500"
+                    id="progress-bar" style="width: 0%"></div>
+
+                <div class="relative z-20 flex flex-col items-center" id="step-indicator-1">
+                    <div
+                        class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-medium">
+                        1</div>
+                    <span class="text-xs mt-2 text-primary font-medium">选择方式</span>
+                </div>
+
+                <div class="relative z-20 flex flex-col items-center" id="step-indicator-2">
+                    <div
+                        class="w-10 h-10 rounded-full bg-neutral-200 text-neutral-500 flex items-center justify-center font-medium">
+                        2</div>
+                    <span class="text-xs mt-2 text-neutral-400">验证身份</span>
+                </div>
+
+                <div class="relative z-20 flex flex-col items-center" id="step-indicator-3">
+                    <div
+                        class="w-10 h-10 rounded-full bg-neutral-200 text-neutral-500 flex items-center justify-center font-medium">
+                        3</div>
+                    <span class="text-xs mt-2 text-neutral-400">设置密码</span>
+                </div>
+            </div>
+
+            <!-- 步骤内容容器 -->
+            <div class="space-y-6">
+                <!-- 步骤1: 选择登录方式 -->
+                <div id="step-1" class="space-y-4">
+                    <p class="text-neutral-600">请选择您要验证身份的方式</p>
+
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="border border-neutral-200 rounded-lg p-4 cursor-pointer transition-all duration-200 hover:border-primary hover:bg-primary/5 flex items-center justify-between"
+                            id="phone-option">
+                            <div class="flex items-center space-x-3">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <i class="fa fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-neutral-700">手机号验证</div>
+                                    <div class="text-xs text-neutral-400">使用手机号接收验证码</div>
+                                </div>
+                            </div>
+                            <div
+                                class="w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-primary hidden" id="phone-check"></div>
+                            </div>
+                        </div>
+
+                        <div class="border border-neutral-200 rounded-lg p-4 cursor-pointer transition-all duration-200 hover:border-primary hover:bg-primary/5 flex items-center justify-between"
+                            id="email-option">
+                            <div class="flex items-center space-x-3">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <i class="fa fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-neutral-700">邮箱验证</div>
+                                    <div class="text-xs text-neutral-400">使用邮箱接收验证码</div>
+                                </div>
+                            </div>
+                            <div
+                                class="w-5 h-5 rounded-full border-2 border-neutral-300 flex items-center justify-center">
+                                <div class="w-3 h-3 rounded-full bg-primary hidden" id="email-check"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="step1-next"
+                        class="w-full bg-primary text-white py-3 rounded-lg font-medium btn-effect opacity-50 cursor-not-allowed"
+                        disabled>
+                        下一步
+                    </button>
+
+                    <!-- 链接移至按钮下方，与登录页保持一致 -->
+                    <div class="register-links flex justify-center space-x-4 mt-4">
+                        <a href="#" class="text-primary hover:underline text-sm">返回登录</a>
+                        <a href="#" class="text-primary hover:underline text-sm">帮助中心</a>
+                    </div>
+                </div>
+
+                <!-- 步骤2: 验证身份 -->
+                <div id="step-2" class="space-y-4 hidden">
+                    <p class="text-neutral-600" id="verification-message">请输入您的手机号，我们将发送验证码到您的手机</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="contact-info"
+                                class="block text-sm font-medium text-neutral-700 mb-1">手机号</label>
+                            <div class="relative">
+                                <div class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
+                                    id="contact-icon">
+                                    <i class="fa fa-phone"></i>
+                                </div>
+                                <input type="text" id="contact-info"
+                                    class="w-full pl-10 pr-4 py-3 border border-neutral-300 rounded-lg input-focus"
+                                    placeholder="请输入手机号/邮箱">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="verification-code"
+                                class="block text-sm font-medium text-neutral-700 mb-1">验证码</label>
+                            <div class="flex space-x-3">
+                                <input type="text" id="verification-code"
+                                    class="flex-1 pr-4 py-3 border border-neutral-300 rounded-lg input-focus"
+                                    placeholder="请输入验证码">
+                                <button id="send-code"
+                                    class="bg-primary/10 text-primary px-4 py-3 rounded-lg font-medium btn-effect whitespace-nowrap">
+                                    发送验证码
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button id="step2-back"
+                            class="flex-1 border border-neutral-300 text-neutral-700 py-3 rounded-lg font-medium btn-effect">
+                            返回
+                        </button>
+                        <button id="step2-next"
+                            class="flex-1 bg-primary text-white py-3 rounded-lg font-medium btn-effect opacity-50 cursor-not-allowed"
+                            disabled>
+                            下一步
+                        </button>
+                    </div>
+
+                    <!-- 步骤2中的链接 -->
+                    <div class="register-links flex justify-center space-x-4 mt-4">
+                        <a href="#" class="text-primary hover:underline text-sm">返回登录</a>
+                        <a href="#" class="text-primary hover:underline text-sm">帮助中心</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新密码弹窗 -->
+    <div id="password-modal"
+        class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-lg shadow-card w-full max-w-md p-6 transform scale-95 transition-transform duration-300"
+            id="modal-content">
+            <h3 class="text-xl font-bold text-neutral-700 mb-4">设置新密码</h3>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="new-password" class="block text-sm font-medium text-neutral-700 mb-1">新密码</label>
+                    <div class="relative">
+                        <input type="password" id="new-password"
+                            class="w-full px-4 py-3 border border-neutral-300 rounded-lg input-focus"
+                            placeholder="请输入新密码">
+                        <button class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400"
+                            id="toggle-new-password">
+                            <i class="fa fa-eye-slash"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs text-neutral-400 mt-1">密码长度至少8位，包含字母和数字</p>
+                </div>
+
+                <div>
+                    <label for="confirm-password" class="block text-sm font-medium text-neutral-700 mb-1">确认密码</label>
+                    <div class="relative">
+                        <input type="password" id="confirm-password"
+                            class="w-full px-4 py-3 border border-neutral-300 rounded-lg input-focus"
+                            placeholder="请再次输入密码">
+                        <button class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400"
+                            id="toggle-confirm-password">
+                            <i class="fa fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button id="confirm-reset"
+                        class="w-full bg-primary text-white py-3 rounded-lg font-medium btn-effect opacity-50 cursor-not-allowed"
+                        disabled>
+                        确定
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 成功提示弹窗 -->
+    <div id="success-modal"
+        class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-lg shadow-card w-full max-w-md p-6 text-center transform scale-95 transition-transform duration-300"
+            id="success-content">
+            <div class="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa fa-check text-2xl text-success"></i>
+            </div>
+            <h3 class="text-xl font-bold text-neutral-700 mb-2">密码重置成功</h3>
+            <p class="text-neutral-500 mb-6">您的密码已成功重置，请使用新密码登录</p>
+            <button id="back-to-login" class="w-full bg-primary text-white py-3 rounded-lg font-medium btn-effect">
+                返回登录
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 变量定义
+        let selectedMethod = null;
+        let countdown = 0;
+        let isCodeValid = false;
+
+        // DOM 元素
+        const phoneOption = document.getElementById('phone-option');
+        const emailOption = document.getElementById('email-option');
+        const phoneCheck = document.getElementById('phone-check');
+        const emailCheck = document.getElementById('email-check');
+        const step1Next = document.getElementById('step1-next');
+        const step2Back = document.getElementById('step2-back');
+        const step2Next = document.getElementById('step2-next');
+        const sendCodeBtn = document.getElementById('send-code');
+        const contactInfo = document.getElementById('contact-info');
+        const verificationCode = document.getElementById('verification-code');
+        const verificationMessage = document.getElementById('verification-message');
+        const contactIcon = document.getElementById('contact-icon');
+        const progressBar = document.getElementById('progress-bar');
+        const passwordModal = document.getElementById('password-modal');
+        const modalContent = document.getElementById('modal-content');
+        const successModal = document.getElementById('success-modal');
+        const successContent = document.getElementById('success-content');
+        const newPassword = document.getElementById('new-password');
+        const confirmPassword = document.getElementById('confirm-password');
+        const confirmReset = document.getElementById('confirm-reset');
+        const toggleNewPassword = document.getElementById('toggle-new-password');
+        const toggleConfirmPassword = document.getElementById('toggle-confirm-password');
+        const backToLogin = document.getElementById('back-to-login');
+
+        // 步骤指示器
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const stepIndicator1 = document.getElementById('step-indicator-1');
+        const stepIndicator2 = document.getElementById('step-indicator-2');
+        const stepIndicator3 = document.getElementById('step-indicator-3');
+
+        // 选择登录方式
+        phoneOption.addEventListener('click', () => {
+            selectedMethod = 'phone';
+            phoneCheck.classList.remove('hidden');
+            emailCheck.classList.add('hidden');
+            phoneOption.classList.add('border-primary', 'bg-primary/5');
+            emailOption.classList.remove('border-primary', 'bg-primary/5');
+            step1Next.classList.remove('opacity-50', 'cursor-not-allowed');
+            step1Next.disabled = false;
+        });
+
+        emailOption.addEventListener('click', () => {
+            selectedMethod = 'email';
+            emailCheck.classList.remove('hidden');
+            phoneCheck.classList.add('hidden');
+            emailOption.classList.add('border-primary', 'bg-primary/5');
+            phoneOption.classList.remove('border-primary', 'bg-primary/5');
+            step1Next.classList.remove('opacity-50', 'cursor-not-allowed');
+            step1Next.disabled = false;
+        });
+
+        // 步骤1 -> 步骤2
+        step1Next.addEventListener('click', () => {
+            // 更新步骤指示器
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+            progressBar.style.width = '50%';
+
+            stepIndicator1.querySelector('div').classList.remove('bg-primary');
+            stepIndicator1.querySelector('div').classList.add('bg-success');
+            stepIndicator1.querySelector('span').classList.remove('text-primary');
+            stepIndicator1.querySelector('span').classList.add('text-success');
+
+            stepIndicator2.querySelector('div').classList.remove('bg-neutral-200', 'text-neutral-500');
+            stepIndicator2.querySelector('div').classList.add('bg-primary', 'text-white');
+            stepIndicator2.querySelector('span').classList.remove('text-neutral-400');
+            stepIndicator2.querySelector('span').classList.add('text-primary');
+
+            // 更新验证信息
+            if (selectedMethod === 'phone') {
+                verificationMessage.textContent = '请输入您的手机号，我们将发送验证码到您的手机';
+                contactIcon.innerHTML = '<i class="fa fa-phone"></i>';
+                contactInfo.placeholder = '请输入手机号';
+            } else {
+                verificationMessage.textContent = '请输入您的邮箱，我们将发送验证码到您的邮箱';
+                contactIcon.innerHTML = '<i class="fa fa-envelope"></i>';
+                contactInfo.placeholder = '请输入邮箱';
+            }
+
+            // 重置表单
+            contactInfo.value = '';
+            verificationCode.value = '';
+            isCodeValid = false;
+            step2Next.disabled = true;
+            step2Next.classList.add('opacity-50', 'cursor-not-allowed');
+        });
+
+        // 步骤2 -> 步骤1
+        step2Back.addEventListener('click', () => {
+            step2.classList.add('hidden');
+            step1.classList.remove('hidden');
+            progressBar.style.width = '0%';
+
+            stepIndicator1.querySelector('div').classList.remove('bg-success');
+            stepIndicator1.querySelector('div').classList.add('bg-primary');
+            stepIndicator1.querySelector('span').classList.remove('text-success');
+            stepIndicator1.querySelector('span').classList.add('text-primary');
+
+            stepIndicator2.querySelector('div').classList.remove('bg-primary', 'text-white');
+            stepIndicator2.querySelector('div').classList.add('bg-neutral-200', 'text-neutral-500');
+            stepIndicator2.querySelector('span').classList.remove('text-primary');
+            stepIndicator2.querySelector('span').classList.add('text-neutral-400');
+        });
+
+        // 发送验证码
+        sendCodeBtn.addEventListener('click', () => {
+            const contactValue = contactInfo.value.trim();
+
+            if (!contactValue) {
+                shakeElement(contactInfo);
+                return;
+            }
+
+
+            // 开始倒计时
+            countdown = 60;
+            sendCodeBtn.disabled = true;
+            sendCodeBtn.classList.add('opacity-70', 'cursor-not-allowed');
+            sendCodeBtn.textContent = `重新发送(${countdown}s)`;
+
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                sendCodeBtn.textContent = `重新发送(${countdown}s)`;
+
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    sendCodeBtn.disabled = false;
+                    sendCodeBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+                    sendCodeBtn.textContent = '发送验证码';
+                }
+            }, 1000);
+
+            // 模拟发送验证码成功
+            showToast('验证码已发送，请注意查收');
+        });
+
+        // 验证验证码输入
+        verificationCode.addEventListener('input', () => {
+            // 模拟验证逻辑，实际应用中应该与后端交互验证
+            if (verificationCode.value.trim().length === 6) {
+                isCodeValid = true;
+                step2Next.disabled = false;
+                step2Next.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                isCodeValid = false;
+                step2Next.disabled = true;
+                step2Next.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        });
+
+        // 步骤2 -> 密码设置弹窗
+        step2Next.addEventListener('click', () => {
+            if (!isCodeValid) return;
+
+            // 更新步骤指示器
+            progressBar.style.width = '100%';
+
+            stepIndicator2.querySelector('div').classList.remove('bg-primary');
+            stepIndicator2.querySelector('div').classList.add('bg-success');
+            stepIndicator2.querySelector('span').classList.remove('text-primary');
+            stepIndicator2.querySelector('span').classList.add('text-success');
+
+            stepIndicator3.querySelector('div').classList.remove('bg-neutral-200', 'text-neutral-500');
+            stepIndicator3.querySelector('div').classList.add('bg-primary', 'text-white');
+            stepIndicator3.querySelector('span').classList.remove('text-neutral-400');
+            stepIndicator3.querySelector('span').classList.add('text-primary');
+
+            // 显示密码设置弹窗
+            setTimeout(() => {
+                passwordModal.classList.remove('hidden');
+                // 触发重排后添加动画类
+                setTimeout(() => {
+                    passwordModal.classList.add('opacity-100');
+                    modalContent.classList.add('scale-100');
+                }, 10);
+            }, 300);
+
+            // 重置密码表单
+            newPassword.value = '';
+            confirmPassword.value = '';
+            confirmReset.disabled = true;
+            confirmReset.classList.add('opacity-50', 'cursor-not-allowed');
+        });
+
+        // 密码可见性切换
+        toggleNewPassword.addEventListener('click', () => {
+            const type = newPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+            newPassword.setAttribute('type', type);
+            toggleNewPassword.innerHTML = type === 'password' ?
+                '<i class="fa fa-eye-slash"></i>' : '<i class="fa fa-eye"></i>';
+        });
+
+        toggleConfirmPassword.addEventListener('click', () => {
+            const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPassword.setAttribute('type', type);
+            toggleConfirmPassword.innerHTML = type === 'password' ?
+                '<i class="fa fa-eye-slash"></i>' : '<i class="fa fa-eye"></i>';
+        });
+
+        // 密码验证
+        function validatePasswords() {
+            const newPwd = newPassword.value.trim();
+            const confirmPwd = confirmPassword.value.trim();
+
+            // 密码长度至少8位，包含字母和数字
+            const isNewPwdValid = newPwd.length >= 8 && /[a-zA-Z]/.test(newPwd) && /\d/.test(newPwd);
+            const isConfirmValid = newPwd === confirmPwd && confirmPwd.length > 0;
+
+            if (isNewPwdValid && isConfirmValid) {
+                confirmReset.disabled = false;
+                confirmReset.classList.remove('opacity-50', 'cursor-not-allowed');
+                return true;
+            } else {
+                confirmReset.disabled = true;
+                confirmReset.classList.add('opacity-50', 'cursor-not-allowed');
+                return false;
+            }
+        }
+
+        newPassword.addEventListener('input', validatePasswords);
+        confirmPassword.addEventListener('input', validatePasswords);
+
+        // 确认重置密码
+        confirmReset.addEventListener('click', () => {
+            if (!validatePasswords()) return;
+
+            // 关闭密码弹窗
+            passwordModal.classList.remove('opacity-100');
+            modalContent.classList.remove('scale-100');
+
+            // 显示成功弹窗
+            setTimeout(() => {
+                passwordModal.classList.add('hidden');
+                successModal.classList.remove('hidden');
+
+                setTimeout(() => {
+                    successModal.classList.add('opacity-100');
+                    successContent.classList.add('scale-100');
+                }, 10);
+            }, 300);
+        });
+
+        // 关闭密码弹窗
+        passwordModal.addEventListener('click', (e) => {
+            if (e.target === passwordModal) {
+                passwordModal.classList.remove('opacity-100');
+                modalContent.classList.remove('scale-100');
+
+                setTimeout(() => {
+                    passwordModal.classList.add('hidden');
+                }, 300);
+            }
+        });
+
+        // 返回登录
+        backToLogin.addEventListener('click', () => {
+            // 实际应用中应该跳转到登录页面
+            successModal.classList.remove('opacity-100');
+            successContent.classList.remove('scale-100');
+
+            setTimeout(() => {
+                successModal.classList.add('hidden');
+                // 重置整个流程
+                reset流程();
+            }, 300);
+        });
+
+        // 重置整个流程
+        function reset流程() {
+            step2.classList.add('hidden');
+            step1.classList.remove('hidden');
+            progressBar.style.width = '0%';
+
+            stepIndicator1.querySelector('div').className = 'w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-medium';
+            stepIndicator1.querySelector('span').className = 'text-xs mt-2 text-primary font-medium';
+
+            stepIndicator2.querySelector('div').className = 'w-10 h-10 rounded-full bg-neutral-200 text-neutral-500 flex items-center justify-center font-medium';
+            stepIndicator2.querySelector('span').className = 'text-xs mt-2 text-neutral-400';
+
+            stepIndicator3.querySelector('div').className = 'w-10 h-10 rounded-full bg-neutral-200 text-neutral-500 flex items-center justify-center font-medium';
+            stepIndicator3.querySelector('span').className = 'text-xs mt-2 text-neutral-400';
+
+            // 重置选择状态
+            selectedMethod = null;
+            phoneCheck.classList.add('hidden');
+            emailCheck.classList.add('hidden');
+            phoneOption.classList.remove('border-primary', 'bg-primary/5');
+            emailOption.classList.remove('border-primary', 'bg-primary/5');
+            step1Next.classList.add('opacity-50', 'cursor-not-allowed');
+            step1Next.disabled = true;
+        }
+
+        // 工具函数：元素抖动效果
+        function shakeElement(element) {
+            element.classList.add('animate-shake');
+            element.classList.add('border-danger');
+
+            setTimeout(() => {
+                element.classList.remove('animate-shake');
+                setTimeout(() => {
+                    element.classList.remove('border-danger');
+                }, 300);
+            }, 600);
+        }
+
+        // 工具函数：显示提示消息
+        function showToast(message) {
+            // 创建toast元素
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 bg-neutral-700 text-white px-4 py-2 rounded-lg shadow-lg opacity-0 transition-opacity duration-300 z-50';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            // 显示toast
+            setTimeout(() => {
+                toast.classList.add('opacity-100');
+            }, 10);
+
+            // 3秒后隐藏toast
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // 添加抖动动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+      }
+      .animate-shake {
+        animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+      }
+    `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

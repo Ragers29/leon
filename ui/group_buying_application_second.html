@@ -1,0 +1,633 @@
+<!-- 拼团申请-2:预计账单 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>拼团申请-2:预计账单</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: #f5f6fa;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            margin: 0;
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: 40px auto 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 32px 40px 40px 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #1677ff;
+            font-weight: bold;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .invoice-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 32px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        .invoice-table th {
+            background: #f6ffed;
+            font-size: 18px;
+            padding: 12px 0;
+            border: 1px solid #d9d9d9;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .invoice-table td {
+            border: 1px solid #d9d9d9;
+            padding: 8px 12px;
+            background: #fff;
+        }
+
+        .invoice-table .label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .info-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 24px;
+            background: #fafcff;
+        }
+
+        .info-table th,
+        .info-table td {
+            border: 1px solid #e5e5e5;
+            padding: 10px 14px;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .info-table th {
+            background: #e6f7ff;
+            color: #1677ff;
+            font-weight: bold;
+        }
+
+        .charge-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 32px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        .charge-table th,
+        .charge-table td {
+            border: 1px solid #d9d9d9;
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        .charge-table th {
+            background: #e6f7ff;
+            color: #1677ff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin: 32px 0 0 0;
+        }
+
+        .btn {
+            padding: 10px 28px;
+            background: #1677ff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 8px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #135ecf;
+        }
+
+        .detail-btn {
+            display: none;
+            padding: 6px 18px;
+            background: #1677ff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                padding: 16px;
+            }
+
+            .invoice-table,
+            .info-table {
+                font-size: 13px;
+            }
+
+            #detailModal .modal-content {
+                padding: 16px 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <div class="section-title">预计账单</div>
+        <img src="./imgs/企业微信截图_17580051774167.png" style="width: 100%;">
+        <table class="invoice-table" id="invoiceTable">
+            <tr>
+                <th colspan="4">
+                    INVOICE<br>
+
+                </th>
+            </tr>
+            <tr>
+                <td class="label">MESSRS</td>
+                <td>AMBEWAY FREIGHT FORWADING LLP.</td>
+                <td class="label">INVOICE NO:</td>
+                <td>GWS0904DW21</td>
+            </tr>
+            <tr>
+                <td>Vessel&&Voyage:</td>
+                <td></td>
+                <td>INV DATE:</td>
+                <td>2025-09-13</td>
+            </tr>
+            <tr>
+                <td>Port of Loading:</td>
+                <td>TFU</td>
+                <td>REF:</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Port of Discharge:</td>
+                <td>BOM</td>
+                <td>Q'TY:</td>
+                <td id="qtyCell"></td>
+            </tr>
+            <tr>
+                <td>Port of Delivery:</td>
+                <td></td>
+                <td>C.W:</td>
+                <td id="cwCell"></td>
+            </tr>
+            <tr>
+                <td>QUANTITY/TYPE:</td>
+                <td></td>
+                <td>CBM:</td>
+                <td id="cbmCell"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td id="clauseCell"></td>
+                <td>ETD:</td>
+                <td>2025/9/11</td>
+            </tr>
+        </table>
+
+        <div class="section-title" style="font-size:18px;margin-bottom:12px;">发货人账单</div>
+        <table class="charge-table" id="senderChargeTable">
+            <thead>
+                <tr>
+                    <th>ITEM</th>
+                    <th>Q'TY</th>
+                    <th>Price</th>
+                    <th>Currency</th>
+                    <th>Amount</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody id="senderChargeBody"></tbody>
+            <tfoot id="senderChargeFooter"></tfoot>
+        </table>
+
+        <div class="section-title" style="font-size:18px;margin-bottom:12px;">收货人账单</div>
+        <table class="charge-table" id="receiverChargeTable">
+            <thead>
+                <tr>
+                    <th>ITEM</th>
+                    <th>Q'TY</th>
+                    <th>Price</th>
+                    <th>Currency</th>
+                    <th>Amount</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody id="receiverChargeBody"></tbody>
+            <tfoot id="receiverChargeFooter"></tfoot>
+        </table>
+
+        <div class="bank-info-box" style="border-top: 3px solid black;">
+            <div class="bank-info-row"><strong>HAWB NO:</strong></div>
+            <div class="bank-info-row"><strong>MBL NO:</strong> &nbsp;&nbsp;&nbsp;310-13301610</div>
+            <div class="bank-info-row" style="border-top: 3px solid black;">
+                <strong>汇率:</strong>
+                USD:RMB=1:7.4　RMB:USD=0.14:1<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                HKD:RMB=1:0.92　RMB:HKD=1:1.1<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                USD:HKD=1:7.85　HKD:USD=1:0.13
+            </div>
+            <div class="bank-info-row" style="border-top: 3px solid black;"><strong>Prepared By:</strong> GWS</div>
+            <div class="bank-info-row"><strong>BANK INF</strong></div>
+            <div class="bank-info-row" style="border-top: 3px solid black;"><strong>CHINA BANK DETAIL:</strong></div>
+            <div class="bank-info-row">BANK NAME : AGRICULTURAL BANK OF CHINA SHENZHEN BAOAN SUB-BRANCH</div>
+            <div class="bank-info-row">BANK ADD : NO 50 1st Jian an Road Bao an Dist Shenzhen China</div>
+            <div class="bank-info-row">A/C NO.(USD) : 41035700040013587</div>
+            <div class="bank-info-row">A/C NAME : GLOBAL WIDE SHIPPING SERVICES LIMITED</div>
+            <div class="bank-info-row">SWIFT CODE : ABOCCNBJ410</div>
+            <div class="bank-info-row">Company address: A3 BLG,YUNCHANG WULIU YUAN,QIAOTANG ROAD ,FUYONG,BANAN
+                DISTRICT,SHENZHEN,CHINA</div>
+            <div class="bank-info-row" style="margin-top:10px; border-top: 3px solid black;">
+                When your company arrange the payment, pls pay to the bank all the handing fee, pls will bank slip fax
+                to the:0086-0755-23915955,<br>
+                or send email to: doc02@y-express.com , thanks! !
+            </div>
+        </div>
+
+        <!-- 返回/下一步按钮 -->
+        <div class="btn-container">
+            <a href="group_buying_application_first.html" class="btn">返回</a>
+            <a href="group_buying_application_third.html" class="btn">下一步</a>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 计算运输条款费用明细（根据身份、条款、体积和毛重）
+         * @param {string} identity - 'sender' 或 'receiver'
+         * @param {string} clause - 运输条款（FOB、EXW、CIF、FCA、DDU）
+         * @param {number} cw - 毛重(KGS)
+         * @param {number} cbm - 体积(CBM)
+         * @returns {Array} [{name, price, currency}]
+         */
+        function calcClausePrice(identity, clause, cw, cbm) {
+            // 费用标准
+            const fee = {
+                提货费: { price: 2, currency: 'RMB', type: 'perKGS' },
+                地勤费: { price: 1, currency: 'RMB', type: 'perKGS' },
+                DOC文件费: { price: 150, currency: 'RMB', type: 'fixed' },
+                仓库录入: { price: 100, currency: 'RMB', type: 'fixed' },
+                操作费: { price: 150, currency: 'RMB', type: 'fixed' },
+                报关费: { price: 350, currency: 'RMB', type: 'fixed' },
+                关税: { price: 1000, currency: 'RMB', type: 'fixed' }
+            };
+
+            // 计算KGS（取CW和CBM*167的较大值）
+            let kgs = Math.max(Number(cw) || 0, (Number(cbm) || 0) * 167);
+
+            let items = [];
+
+            // FOB
+            if (clause === 'FOB') {
+                if (identity === 'sender') {
+                    items.push({ name: '提货费', ...fee['提货费'], price: fee['提货费'].price * kgs });
+                    items.push({ name: '地勤费', ...fee['地勤费'], price: fee['地勤费'].price * kgs });
+                    items.push({ name: 'DOC文件费', ...fee['DOC文件费'] });
+                    items.push({ name: '仓库录入', ...fee['仓库录入'] });
+                    items.push({ name: '操作费', ...fee['操作费'] });
+                    items.push({ name: '报关费', ...fee['报关费'] });
+                }
+                // 收货人无需出费
+            }
+            // EXW
+            else if (clause === 'EXW') {
+                // 发货人无需出费
+                // 收货人出运费（本题不涉及运费，忽略）
+            }
+            // CIF
+            else if (clause === 'CIF') {
+                if (identity === 'sender') {
+                    items.push({ name: '提货费', ...fee['提货费'], price: fee['提货费'].price * kgs }); // 修正：CIF有提货费
+                    items.push({ name: 'DOC文件费', ...fee['DOC文件费'] });
+                    items.push({ name: '仓库录入', ...fee['仓库录入'] });
+                    items.push({ name: '报关费', ...fee['报关费'] });
+                }
+                // 收货人无需出费
+            }
+            // FCA
+            else if (clause === 'FCA') {
+                if (identity === 'sender') {
+                    items.push({ name: '提货费', ...fee['提货费'], price: fee['提货费'].price * kgs });
+                }
+                // 收货人无需出费
+            }
+            // DDU
+            else if (clause === 'DDU') {
+                if (identity === 'sender') {
+                    items.push({ name: '提货费', ...fee['提货费'], price: fee['提货费'].price * kgs });
+                    items.push({ name: '地勤费', ...fee['地勤费'], price: fee['地勤费'].price * kgs });
+                    items.push({ name: 'DOC文件费', ...fee['DOC文件费'] });
+                    items.push({ name: '仓库录入', ...fee['仓库录入'] });
+                    items.push({ name: '操作费', ...fee['操作费'] });
+                    items.push({ name: '报关费', ...fee['报关费'] });
+                } else if (identity === 'receiver') {
+                    items.push({ name: '关税', ...fee['关税'] });
+                }
+            }
+
+            // 处理 price 字段（fixed类型没有乘毛重）
+            items = items.map(item => {
+                if (item.type === 'fixed') {
+                    return { ...item, price: item.price };
+                }
+                return item;
+            });
+
+            return items;
+        }
+
+        /**
+         * 重新整合费用分配，运费分配到不同身份
+         */
+        function calcClauseCharge(qty, cw, cbm, clause) {
+            // 费用标准
+            const fee = {
+                运费: { price: 5, currency: 'USD', type: 'perKGS' },
+                提货费: { price: 2, currency: 'RMB', type: 'perKGS' },
+                地勤费: { price: 1, currency: 'RMB', type: 'perKGS' },
+                DOC文件费: { price: 150, currency: 'RMB', type: 'fixed' },
+                仓库录入: { price: 100, currency: 'RMB', type: 'fixed' },
+                操作费: { price: 150, currency: 'RMB', type: 'fixed' },
+                报关费: { price: 350, currency: 'RMB', type: 'fixed' }, // 默认
+                关税: { price: 1000, currency: 'RMB', type: 'fixed' }
+            };
+            // KGS取最大值
+            let kgs = Math.max(Number(cw) || 0, (Number(cbm) || 0) * 167);
+
+            // 费用明细项
+            function getDetailItems(detailArr, clauseType) {
+                return detailArr.map(name => {
+                    if (name === '报关费') {
+                        // CIF报关费特殊
+                        let price = (clauseType === 'CIF') ? 250 : fee['报关费'].price;
+                        return {
+                            name: '报关费',
+                            qty: 1,
+                            price: price,
+                            currency: fee['报关费'].currency,
+                            amount: price,
+                            remarks: ''
+                        };
+                    }
+                    if (name === '提货费') {
+                        return {
+                            name: '提货费',
+                            qty: kgs,
+                            price: fee['提货费'].price,
+                            currency: fee['提货费'].currency,
+                            amount: fee['提货费'].price * kgs,
+                            remarks: ''
+                        };
+                    }
+                    if (name === '地勤费') {
+                        return {
+                            name: '地勤费',
+                            qty: kgs,
+                            price: fee['地勤费'].price,
+                            currency: fee['地勤费'].currency,
+                            amount: fee['地勤费'].price * kgs,
+                            remarks: ''
+                        };
+                    }
+                    if (name === 'DOC文件费') {
+                        return {
+                            name: 'DOC文件费',
+                            qty: 1,
+                            price: fee['DOC文件费'].price,
+                            currency: fee['DOC文件费'].currency,
+                            amount: fee['DOC文件费'].price,
+                            remarks: ''
+                        };
+                    }
+                    if (name === '仓库录入') {
+                        return {
+                            name: '仓库录入',
+                            qty: 1,
+                            price: fee['仓库录入'].price,
+                            currency: fee['仓库录入'].currency,
+                            amount: fee['仓库录入'].price,
+                            remarks: ''
+                        };
+                    }
+                    if (name === '操作费') {
+                        return {
+                            name: '操作费',
+                            qty: 1,
+                            price: fee['操作费'].price,
+                            currency: fee['操作费'].currency,
+                            amount: fee['操作费'].price,
+                            remarks: ''
+                        };
+                    }
+                    if (name === '运费') {
+                        return {
+                            name: 'Air Freight',
+                            qty: kgs,
+                            price: fee['运费'].price,
+                            currency: fee['运费'].currency,
+                            amount: fee['运费'].price * kgs,
+                            remarks: ''
+                        };
+                    }
+                    if (name === '关税') {
+                        return {
+                            name: '关税',
+                            qty: 1,
+                            price: fee['关税'].price,
+                            currency: fee['关税'].currency,
+                            amount: fee['关税'].price,
+                            remarks: ''
+                        };
+                    }
+                    return null;
+                }).filter(Boolean);
+            }
+
+            // 明细配置
+            const detailMap = {
+                'FOB_sender': ['提货费', '地勤费', 'DOC文件费', '仓库录入', '操作费', '报关费'],
+                'FOB_receiver': ['运费'],
+                'EXW_sender': [],
+                'EXW_receiver': ['运费', '提货费', '地勤费', 'DOC文件费', '仓库录入', '操作费', '报关费'],
+                'CIF_sender': ['提货费', 'DOC文件费', '仓库录入', '报关费', '运费'],
+                'CIF_receiver': [],
+                'FCA_sender': ['提货费'],
+                'FCA_receiver': ['地勤费', 'DOC文件费', '仓库录入', '操作费', '报关费'],
+                'DDU_sender': ['提货费', '地勤费', 'DOC文件费', '仓库录入', '操作费', '报关费', '运费'],
+                'DDU_receiver': ['关税']
+            };
+
+            let senderItems = [], receiverItems = [];
+            if (clause === 'FOB') {
+                senderItems = getDetailItems(detailMap['FOB_sender'], 'FOB');
+                receiverItems = getDetailItems(detailMap['FOB_receiver'], 'FOB');
+            } else if (clause === 'EXW') {
+                senderItems = getDetailItems(detailMap['EXW_sender'], 'EXW');
+                receiverItems = getDetailItems(detailMap['EXW_receiver'], 'EXW');
+            } else if (clause === 'CIF') {
+                senderItems = getDetailItems(detailMap['CIF_sender'], 'CIF');
+                receiverItems = getDetailItems(detailMap['CIF_receiver'], 'CIF');
+            } else if (clause === 'FCA') {
+                senderItems = getDetailItems(detailMap['FCA_sender'], 'FCA');
+                receiverItems = getDetailItems(detailMap['FCA_receiver'], 'FCA');
+            } else if (clause === 'DDU') {
+                senderItems = getDetailItems(detailMap['DDU_sender'], 'DDU');
+                receiverItems = getDetailItems(detailMap['DDU_receiver'], 'DDU');
+            }
+            return { senderItems, receiverItems };
+        }
+
+        // 渲染账单表格
+        function renderChargeTable(items, tbodyId, tfootId) {
+            const tbody = document.getElementById(tbodyId);
+            const tfoot = document.getElementById(tfootId);
+            tbody.innerHTML = '';
+            tfoot.innerHTML = '';
+            // 渲染明细
+            items.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+            <td>${item.name}</td>
+            <td>${item.qty}</td>
+            <td>${item.price}</td>
+            <td>${item.currency}</td>
+            <td>${item.amount.toFixed(2)}</td>
+            <td>${item.remarks || ''}</td>
+        `;
+                tbody.appendChild(tr);
+            });
+            // 汇总
+            const currencyTotals = {};
+            items.forEach(item => {
+                if (!currencyTotals[item.currency]) currencyTotals[item.currency] = 0;
+                currencyTotals[item.currency] += item.amount;
+            });
+            // 汇率（1 USD = 7 RMB）
+            const exchangeRates = { USD: 1, RMB: 1 / 7 };
+            // 计算ALL IN
+            let mainCurrency = 'USD', maxAmount = 0;
+            Object.keys(currencyTotals).forEach(currency => {
+                if (currencyTotals[currency] > maxAmount) {
+                    maxAmount = currencyTotals[currency];
+                    mainCurrency = currency;
+                }
+            });
+            let allInTotal = 0;
+            Object.keys(currencyTotals).forEach(currency => {
+                if (currency === mainCurrency) {
+                    allInTotal += currencyTotals[currency];
+                } else if (exchangeRates[currency] && exchangeRates[mainCurrency]) {
+                    const usdAmount = currencyTotals[currency] * exchangeRates[currency];
+                    allInTotal += usdAmount / exchangeRates[mainCurrency];
+                }
+            });
+            // TOTAL
+            Object.keys(currencyTotals).forEach(currency => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight:bold;">TOTAL</td>
+                    <td></td>
+                    <td></td>
+                    <td style="font-weight:bold;">${currency}</td>
+                    <td style="font-weight:bold;">${currencyTotals[currency].toFixed(2)}</td>
+                    <td></td>
+                `;
+                tfoot.appendChild(tr);
+            });
+            // ALL IN
+            const trAllIn = document.createElement('tr');
+            trAllIn.innerHTML = `
+                <td style="font-weight:bold;">ALL IN</td>
+                <td></td>
+                <td></td>
+                <td style="font-weight:bold;">${mainCurrency}</td>
+                <td style="font-weight:bold;">${allInTotal.toFixed(2)}</td>
+                <td></td>
+            `;
+            tfoot.appendChild(trAllIn);
+        }
+
+        // 页面渲染逻辑
+        window.addEventListener('DOMContentLoaded', function () {
+            const params = new URLSearchParams(window.location.search);
+            const qty = params.get('qty') || '';
+            const cw = params.get('cw') || '';
+            const cbm = params.get('cbm') || '';
+            const clause = params.get('clause') || '';
+
+            document.getElementById('qtyCell').textContent = qty ? qty + ' CNTS' : '';
+            document.getElementById('cwCell').textContent = cw ? cw + ' KGS' : '';
+            document.getElementById('cbmCell').textContent = cbm ? cbm + ' CBM' : '';
+            document.getElementById('clauseCell').textContent = clause ? clause : '';
+
+            // 账单明细
+            const { senderItems, receiverItems } = calcClauseCharge(qty, cw, cbm, clause);
+
+            // 发货人账单
+            renderChargeTable(senderItems, 'senderChargeBody', 'senderChargeFooter');
+            // 收货人账单
+            renderChargeTable(receiverItems, 'receiverChargeBody', 'receiverChargeFooter');
+        });
+    </script>
+    <!-- Code injected by live-server -->
+    <script>
+        // <![CDATA[  <-- For SVG support
+        if ('WebSocket' in window) {
+            (function () {
+                function refreshCSS() {
+                    var sheets = [].slice.call(document.getElementsByTagName("link"));
+                    var head = document.getElementsByTagName("head")[0];
+                    for (var i = 0; i < sheets.length; ++i) {
+                        var elem = sheets[i];
+                        var parent = elem.parentElement || head;
+                        parent.removeChild(elem);
+                        var rel = elem.rel;
+                        if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+                            var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+                            elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+                        }
+                        parent.appendChild(elem);
+                    }
+                }
+                var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+                var address = protocol + window.location.host + window.location.pathname + '/ws';
+                var socket = new WebSocket(address);
+                socket.onmessage = function (msg) {
+                    if (msg.data == 'reload') window.location.reload();
+                    else if (msg.data == 'refreshcss') refreshCSS();
+                };
+                if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+                    console.log('Live reload enabled.');
+                    sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+                }
+            })();
+        }
+        else {
+            console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+        }
+        // ]]>
+    </script>
+</body>
+
+</html>

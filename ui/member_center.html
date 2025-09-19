@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单中心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #fff;
+            padding: 20px 0;
+            border-right: 1px solid #f0f0f0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .menu-item {
+            color: #333;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .menu-title:hover {
+            color: #1890ff;
+        }
+
+        .submenu {
+            display: none;
+            padding: 8px 0 8px 24px;
+        }
+
+        .submenu.show {
+            display: block;
+        }
+
+        .submenu-item {
+            padding: 10px 16px;
+            color: #666;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+            margin: 4px 0;
+            transition: all 0.3s;
+        }
+
+        .submenu-item:hover {
+            color: #1890ff;
+            background: #e6f7ff;
+        }
+
+        .submenu-item.active {
+            color: #1890ff;
+            background: #e6f7ff;
+            font-weight: 500;
+        }
+
+        .content {
+            flex: 1;
+            padding: 24px;
+            background: #f5f7fa;
+        }
+
+        .filter-form {
+            background: #fff;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .filter-form input,
+        .filter-form select {
+            padding: 8px 12px;
+            margin-right: 16px;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            font-size: 14px;
+            min-width: 200px;
+        }
+
+        .filter-form button {
+            padding: 8px 24px;
+            background: #1890ff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .filter-form button:hover {
+            background: #40a9ff;
+        }
+
+        .list-container {
+            background: #fff;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .order-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #fff;
+            font-size: 15px;
+            box-shadow: 0 2px 8px rgba(22, 119, 255, 0.04);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .order-table th,
+        .order-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #f0f0f0;
+            text-align: center;
+            background: #fff;
+        }
+
+        .order-table th {
+            background: #f7f8fa;
+            color: #1677ff;
+            font-weight: 500;
+            font-size: 15px;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        .order-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .order-table tbody tr:hover {
+            background: #e6f0ff;
+            transition: background 0.2s;
+        }
+
+        .order-table a {
+            color: #1677ff;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .order-status {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 13px;
+            min-width: 70px;
+        }
+
+        .status-草稿 {
+            background: #888;
+        }
+
+        .status-待提交 {
+            background: #faad14;
+        }
+
+        .status-待付款 {
+            background: #d4380d;
+        }
+
+        .status-待采购 {
+            background: #1890ff;
+        }
+
+        .status-待入仓 {
+            background: #13c2c2;
+        }
+
+        .status-待转运 {
+            background: #722ed1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 左侧菜单 -->
+        <div class="sidebar">
+            <div class="menu-item">
+                <div class="menu-title" onclick="toggleMenu('orderCenter')">
+                    <span>订单中心</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="submenu" id="orderCenter">
+                    <div class="submenu-item" id="menu-myOrders" onclick="switchContent('myOrders', event)">我发起的订单</div>
+                    <div class="submenu-item" id="menu-receivedOrders" onclick="switchContent('receivedOrders', event)">
+                        我收到的订单</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-title" onclick="toggleMenu('purchaseOrder')">
+                    <span>代购订单</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="submenu" id="purchaseOrder">
+                    <div class="submenu-item" id="menu-allOrders" onclick="switchContent('allOrders', event)">全部订单</div>
+                    <div class="submenu-item" id="menu-toSubmitOrders" onclick="switchContent('toSubmitOrders', event)">
+                        待提交订单</div>
+                    <div class="submenu-item" id="menu-toPayOrders" onclick="switchContent('toPayOrders', event)">待付款订单
+                    </div>
+                    <div class="submenu-item" id="menu-toPurchaseOrders"
+                        onclick="switchContent('toPurchaseOrders', event)">待采购订单</div>
+                    <div class="submenu-item" id="menu-toWarehouseOrders"
+                        onclick="switchContent('toWarehouseOrders', event)">待入仓订单</div>
+                    <div class="submenu-item" id="menu-toTransportOrders"
+                        onclick="switchContent('toTransportOrders', event)">待转运订单</div>
+                </div>
+            </div>
+        </div>
+        <!-- 右侧内容区 -->
+        <div class="content">
+            <!-- 筛选表单 -->
+            <div class="filter-form" id="filterFormBox">
+                <input type="text" id="orderIdInput" placeholder="订单号">
+                <select id="orderStatusSelect"></select>
+                <button onclick="doOrderSearch()">搜索</button>
+            </div>
+            <!-- 列表内容 -->
+            <div class="list-container" id="contentArea">
+                <!-- 内容将通过 JavaScript 动态渲染 -->
+            </div>
+        </div>
+    </div>
+    <script>
+        // 代购订单数据和渲染逻辑（保持原样）
+        const purchaseOrders = [
+            { id: 'P20230901', goods: ['手机', '耳机'], time: '2025-09-01 10:23', status: '待提交' },
+            { id: 'P20230902', goods: ['电脑', '鼠标', '键盘'], time: '2025-09-02 11:15', status: '待提交' },
+            { id: 'P20230903', goods: ['服装', '鞋'], time: '2025-09-03 09:45', status: '待付款' },
+            { id: 'P20230904', goods: ['食品', '巧克力'], time: '2025-09-04 14:20', status: '待采购' },
+            { id: 'P20230905', goods: ['玩具', '积木'], time: '2025-09-05 16:05', status: '待入仓' },
+            { id: 'P20230906', goods: ['家电', '电饭煲'], time: '2025-09-06 13:30', status: '待转运' },
+            { id: 'P20230907', goods: ['化妆品', '口红'], time: '2025-09-07 08:50', status: '待提交' },
+            { id: 'P20230908', goods: ['书籍', '小说'], time: '2025-09-08 12:10', status: '待提交' },
+            { id: 'P20230909', goods: ['箱包', '背包'], time: '2025-09-09 17:25', status: '待付款' },
+            { id: 'P20230910', goods: ['母婴用品', '奶瓶'], time: '2025-09-10 19:40', status: '待采购' },
+            { id: 'P20230911', goods: ['手表', '饰品'], time: '2025-09-11 09:10', status: '待入仓' },
+            { id: 'P20230912', goods: ['运动器材', '球鞋'], time: '2025-09-12 15:30', status: '待转运' },
+            { id: 'P20230913', goods: ['办公用品', '文件夹'], time: '2025-09-13 10:00', status: '待提交' },
+            { id: 'P20230914', goods: ['家居', '床单'], time: '2025-09-14 13:45', status: '待提交' },
+            { id: 'P20230915', goods: ['美妆', '面膜'], time: '2025-09-15 16:20', status: '待付款' },
+            { id: 'P20230916', goods: ['食品', '饼干'], time: '2025-09-16 18:05', status: '待采购' },
+            { id: 'P20230917', goods: ['玩具', '拼图'], time: '2025-09-17 11:30', status: '待入仓' },
+            { id: 'P20230918', goods: ['家电', '微波炉'], time: '2025-09-18 14:50', status: '待转运' },
+            { id: 'P20230919', goods: ['化妆品', '香水'], time: '2025-09-19 09:40', status: '待提交' },
+            { id: 'P20230920', goods: ['书籍', '漫画'], time: '2025-09-20 17:10', status: '待提交' }
+        ];
+
+        // 发货人订单数据
+        const senderOrders = [
+            { id: 'S20230901', transType: '空运', clause: 'FOB', from: '上海', to: '洛杉矶', timeLimit: '5-7天', source: '平台', status: '待确认' },
+            { id: 'S20230902', transType: '海运', clause: 'CIF', from: '深圳', to: '汉堡', timeLimit: '20-25天', source: '代理商', status: '待入仓' },
+            { id: 'S20230903', transType: '铁路', clause: 'EXW', from: '成都', to: '莫斯科', timeLimit: '12-15天', source: '会员', status: '待出运' },
+            { id: 'S20230904', transType: '空运', clause: 'FCA', from: '广州', to: '纽约', timeLimit: '6-8天', source: '平台', status: '待确认' },
+            { id: 'S20230905', transType: '海运', clause: 'DDU', from: '宁波', to: '悉尼', timeLimit: '18-22天', source: '代理商', status: '待入仓' },
+            { id: 'S20230906', transType: '空运', clause: 'FOB', from: '北京', to: '伦敦', timeLimit: '7-9天', source: '会员', status: '待出运' },
+            { id: 'S20230907', transType: '铁路', clause: 'CIF', from: '重庆', to: '华沙', timeLimit: '14-17天', source: '平台', status: '待确认' },
+            { id: 'S20230908', transType: '海运', clause: 'EXW', from: '天津', to: '温哥华', timeLimit: '21-26天', source: '代理商', status: '待入仓' },
+            { id: 'S20230909', transType: '空运', clause: 'FCA', from: '厦门', to: '新加坡', timeLimit: '5-6天', source: '会员', status: '待出运' },
+            { id: 'S20230910', transType: '海运', clause: 'DDU', from: '青岛', to: '迪拜', timeLimit: '16-20天', source: '平台', status: '待确认' }
+        ];
+        // 收货人订单数据
+        const receiverOrders = [
+            { id: 'R20230901', transType: '空运', clause: 'FOB', from: '上海', to: '洛杉矶', timeLimit: '5-7天', source: '平台', status: '待确认提单' },
+            { id: 'R20230902', transType: '海运', clause: 'CIF', from: '深圳', to: '汉堡', timeLimit: '20-25天', source: '代理商', status: '待确认报关单' },
+            { id: 'R20230903', transType: '铁路', clause: 'EXW', from: '成都', to: '莫斯科', timeLimit: '12-15天', source: '会员', status: '待确认提单' },
+            { id: 'R20230904', transType: '空运', clause: 'FCA', from: '广州', to: '纽约', timeLimit: '6-8天', source: '平台', status: '待确认报关单' },
+            { id: 'R20230905', transType: '海运', clause: 'DDU', from: '宁波', to: '悉尼', timeLimit: '18-22天', source: '代理商', status: '待确认提单' },
+            { id: 'R20230906', transType: '空运', clause: 'FOB', from: '北京', to: '伦敦', timeLimit: '7-9天', source: '会员', status: '待确认报关单' },
+            { id: 'R20230907', transType: '铁路', clause: 'CIF', from: '重庆', to: '华沙', timeLimit: '14-17天', source: '平台', status: '待确认提单' },
+            { id: 'R20230908', transType: '海运', clause: 'EXW', from: '天津', to: '温哥华', timeLimit: '21-26天', source: '代理商', status: '待确认报关单' },
+            { id: 'R20230909', transType: '空运', clause: 'FCA', from: '厦门', to: '新加坡', timeLimit: '5-6天', source: '会员', status: '待确认提单' },
+            { id: 'R20230910', transType: '海运', clause: 'DDU', from: '青岛', to: '迪拜', timeLimit: '16-20天', source: '平台', status: '待确认报关单' }
+        ];
+
+        // 发货人订单状态
+        const senderStatusOptions = [
+            { value: '', label: '订单状态' },
+            { value: '待确认', label: '待确认' },
+            { value: '待入仓', label: '待入仓' },
+            { value: '待出运', label: '待出运' }
+        ];
+        // 收货人订单状态
+        const receiverStatusOptions = [
+            { value: '', label: '订单状态' },
+            { value: '待确认提单', label: '待确认提单' },
+            { value: '待确认报关单', label: '待确认报关单' }
+        ];
+
+        // 展开/收起菜单
+        function toggleMenu(menuId) {
+            const menu = document.getElementById(menuId);
+            menu.classList.toggle('show');
+            const arrow = event.currentTarget.querySelector('.arrow');
+            arrow.textContent = menu.classList.contains('show') ? '▼' : '▶';
+        }
+
+        // 清除所有分支高亮
+        function clearAllMenuActive() {
+            document.querySelectorAll('.submenu-item').forEach(item => item.classList.remove('active'));
+        }
+
+        // 渲染发货人/收货人订单列表
+        function renderOrderList(type, statusFilter = '', orderIdFilter = '', goodsNameFilter = '') {
+            const list = type === 'myOrders' ? senderOrders : receiverOrders;
+            let filtered = list.filter(item => {
+                let matchStatus = statusFilter ? item.status === statusFilter : true;
+                let matchOrderId = orderIdFilter ? item.id.includes(orderIdFilter) : true;
+                // 商品名称筛选仅对代购订单有效，这里始终为true
+                return matchStatus && matchOrderId;
+            });
+            let tbody = filtered.map(item => `
+                <tr>
+                    <td>${item.id}</td>
+                    <td>${item.transType}</td>
+                    <td>${item.clause}</td>
+                    <td>${item.from}</td>
+                    <td>${item.to}</td>
+                    <td>${item.timeLimit}</td>
+                    <td>${item.source}</td>
+                    <td>${item.status}</td>
+                    <td>
+                        <a href="#" onclick="alert('查看账单')">查看账单</a>
+                        <a href="#" style="margin-left:10px;color:#faad14;" onclick="alert('去处理')">去处理</a>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('contentArea').innerHTML = `
+                <h2 style="color:#1890ff;font-size:20px;margin-bottom:24px;font-weight:500;">
+                    ${type === 'myOrders' ? '我发起的订单' : '我收到的订单'}
+                </h2>
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>订单编号</th>
+                            <th>运输方式</th>
+                            <th>运输条款</th>
+                            <th>起运港</th>
+                            <th>目的港</th>
+                            <th>时效</th>
+                            <th>途径</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tbody}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // 渲染订单状态下拉
+        function renderStatusSelect(type) {
+            const select = document.getElementById('orderStatusSelect');
+            let options = '';
+            if (type === 'myOrders') {
+                options = senderStatusOptions.map(opt => `<option value="${opt.value}">${opt.label}</option>`).join('');
+            } else if (type === 'receivedOrders') {
+                options = receiverStatusOptions.map(opt => `<option value="${opt.value}">${opt.label}</option>`).join('');
+            } else {
+                // 代购订单分支，保持原有下拉不变
+                options = `
+                    <option value="">订单状态</option>
+                    <option value="草稿">草稿</option>
+                    <option value="待提交">待提交</option>
+                    <option value="待付款">待付款</option>
+                    <option value="待采购">待采购</option>
+                    <option value="待入仓">待入仓</option>
+                    <option value="待转运">待转运</option>
+                `;
+            }
+            select.innerHTML = options;
+        }
+
+        // 切换内容区域
+        function switchContent(type, e) {
+            clearAllMenuActive();
+            e.currentTarget.classList.add('active');
+            if (type === 'myOrders' || type === 'receivedOrders') {
+                renderStatusSelect(type);
+                renderOrderList(type);
+                // 绑定下拉筛选事件
+                document.getElementById('orderStatusSelect').onchange = function () {
+                    renderOrderList(type, this.value, document.getElementById('orderIdInput').value.trim());
+                };
+            } else {
+                // 代购订单分支
+                let statusMap = {
+                    allOrders: '',
+                    toSubmitOrders: '待提交',
+                    toPayOrders: '待付款',
+                    toPurchaseOrders: '待采购',
+                    toWarehouseOrders: '待入仓',
+                    toTransportOrders: '待转运'
+                };
+                if (type in statusMap) {
+                    renderStatusSelect(type);
+                    renderPurchaseOrderList(statusMap[type]);
+                    document.getElementById('orderStatusSelect').onchange = function () {
+                        renderPurchaseOrderList(this.value);
+                    };
+                }
+            }
+        }
+
+        // 渲染代购订单列表（原有逻辑）
+        function renderPurchaseOrderList(status) {
+            let list = status ? purchaseOrders.filter(item => item.status === status) : purchaseOrders;
+            let tbody = list.map(item => {
+                const maxLen = 18;
+                const goodsStr = item.goods.join('、');
+                let goodsCell;
+                if (goodsStr.length > maxLen) {
+                    goodsCell = `<span title="${goodsStr}">${goodsStr.slice(0, maxLen)}...<span style="color:#888;">[更多]</span></span>`;
+                } else {
+                    goodsCell = goodsStr;
+                }
+                return `<tr>
+                    <td>${item.id}</td>
+                    <td>${goodsCell}</td>
+                    <td>${item.time}</td>
+                    <td><span class="order-status status-${item.status}">${item.status}</span></td>
+                    <td>
+                        <a href="order_purchasingAgents_details.html?orderId=${item.id}">详情</a>
+                    </td>
+                </tr>`;
+            }).join('');
+            document.getElementById('contentArea').innerHTML = `
+                <h2 style="color:#1890ff;font-size:20px;margin-bottom:24px;font-weight:500;">
+                    ${status ? status + '订单' : '全部订单'}
+                </h2>
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>订单编号</th>
+                            <th>订单商品</th>
+                            <th>发起时间</th>
+                            <th>订单状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tbody}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // 默认显示“我发起的订单”
+        window.onload = function () {
+            document.getElementById('orderCenter').classList.add('show');
+            document.getElementById('menu-myOrders').classList.add('active');
+            renderStatusSelect('myOrders');
+            renderOrderList('myOrders');
+            document.getElementById('orderStatusSelect').onchange = function () {
+                renderOrderList('myOrders', this.value, document.getElementById('orderIdInput').value.trim());
+            };
+        };
+    </script>
+</body>
+
+</html>

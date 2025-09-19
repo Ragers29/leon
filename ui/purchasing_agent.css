@@ -1,0 +1,112 @@
+/* purchasing_agent 独立样式表 */
+.agent-container {
+    max-width: 1200px;
+    margin: 32px auto;
+}
+
+.agent-category-wrap {
+    display: flex;
+    margin-bottom: 32px;
+}
+
+.agent-category-left {
+    width: 120px;
+    background: #fff;
+    border: 1px solid #e6eaf3;
+    border-radius: 8px 0 0 8px;
+    box-shadow: 0 2px 12px 0 rgba(59, 67, 120, 0.04);
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.agent-category-item {
+    background: #f5f8ff;
+    border-radius: 0;
+    padding: 10px 0 10px 24px;
+    font-size: 15px;
+    color: #3b4378;
+    cursor: pointer;
+    border: none;
+    border-left: 3px solid transparent;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    text-align: left;
+}
+
+.agent-category-item:hover,
+.agent-category-item.active {
+    background: #3b4378;
+    color: #fff;
+    border-left: 3px solid #3b4378;
+}
+
+.agent-category-detail {
+    flex: 1;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e6eaf3;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 12px 0 rgba(59, 67, 120, 0.04);
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: #222;
+}
+
+.agent-category-subitem {
+    display: inline-block;
+    margin: 0 12px 12px 0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #f4f8fe;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.agent-category-subitem:hover {
+    background: #e6eaf3;
+}
+
+.agent-product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.agent-product-card {
+    width: 250px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px 0 rgba(59, 67, 120, 0.08);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.agent-product-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background: #f4f4f4;
+}
+
+.agent-product-title {
+    font-size: 15px;
+    color: #222;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.agent-product-price {
+    font-size: 16px;
+    color: #e94f4f;
+    font-weight: bold;
+}

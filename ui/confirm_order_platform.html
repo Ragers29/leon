@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>确认订单</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* 保持原有样式不变 */
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: #f5f8fe;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            padding: 32px 40px;
+        }
+
+        .title {
+            font-size: 22px;
+            color: #1677ff;
+            font-weight: bold;
+            margin-bottom: 28px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 12px;
+        }
+
+        .info-group {
+            margin-bottom: 24px;
+        }
+
+        .info-group-title {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .info-row {
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-label {
+            color: #888;
+            width: 120px;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px 0;
+            background: #fff;
+        }
+
+        th,
+        td {
+            border: 1px solid #e5e5e5;
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        th {
+            background: #f7f8fa;
+            color: #1677ff;
+            font-weight: 500;
+        }
+
+        .total-row td {
+            background: #f7f8fa;
+            font-weight: bold;
+            color: #d4380d;
+        }
+
+        .btn-row {
+            text-align: right;
+            margin-top: 32px;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 24px;
+        }
+
+        .btn {
+            background: #1677ff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 32px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: 16px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #0f62d9;
+        }
+
+        .btn.gray {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn.gray:hover {
+            background: #e0e0e0;
+        }
+
+        .sub-group {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 2px solid #f0f0f0;
+        }
+
+        .sub-group-title {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* 添加test1中的样式 */
+        .main-container {
+            max-width: 900px;
+            margin: 40px auto 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 32px 40px 40px 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #1677ff;
+            font-weight: bold;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .invoice-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 32px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        .invoice-table th {
+            background: #f6ffed;
+            font-size: 18px;
+            padding: 12px 0;
+            border: 1px solid #d9d9d9;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .invoice-table td {
+            border: 1px solid #d9d9d9;
+            padding: 8px 12px;
+            background: #fff;
+        }
+
+        .invoice-table .label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .charge-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 32px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        .charge-table th,
+        .charge-table td {
+            border: 1px solid #d9d9d9;
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        .charge-table th {
+            background: #e6f7ff;
+            color: #1677ff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .bank-info-row {
+            margin: 5px 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* 订单基础信息表格样式（表头在第一行，数据在第二行） */
+        .base-info-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .base-info-table th,
+        .base-info-table td {
+            padding: 14px 12px;
+            font-size: 15px;
+            text-align: center;
+            border: 1px solid #e5e9f2;
+        }
+
+        .base-info-table th {
+            background: linear-gradient(90deg, #e3f0ff 60%, #f7faff 100%);
+            color: #1976d2;
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .base-info-table th:first-child {
+            border-radius: 16px 0 0 0;
+        }
+
+        .base-info-table th:last-child {
+            border-radius: 0 16px 0 0;
+        }
+
+        .base-info-table tr:last-child td:first-child {
+            border-radius: 0 0 0 16px;
+        }
+
+        .base-info-table tr:last-child td:last-child {
+            border-radius: 0 0 16px 0;
+        }
+
+        .base-info-table tr:nth-child(2) td {
+            background: #fff;
+        }
+
+        .base-info-table tr:nth-child(2) td:hover {
+            background: #f0f6ff;
+            transition: background 0.2s;
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                padding: 16px;
+            }
+
+            .invoice-table,
+            .info-table,
+            .base-info-table {
+                font-size: 13px;
+            }
+
+            .base-info-table th,
+            .base-info-table td {
+                padding: 8px 4px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 16px;
+            }
+
+            .base-info-table th,
+            .base-info-table td {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .base-info-table th {
+                text-align: left;
+                border-radius: 0 !important;
+            }
+
+            .base-info-table tr:first-child {
+                display: none;
+            }
+
+            .base-info-table tr:nth-child(2) td {
+                border-radius: 0 !important;
+                position: relative;
+                padding-left: 40%;
+            }
+
+            .base-info-table tr:nth-child(2) td:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 40%;
+                padding-left: 8px;
+                font-weight: bold;
+                background: linear-gradient(90deg, #e3f0ff 60%, #f7faff 100%);
+                color: #1976d2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="detailContainer">
+        <!-- 订单详情内容由JS渲染 -->
+    </div>
+    <script>
+        // 订单基础数据（固定为待确认状态，新增启运港口字段）
+        const order = {
+            id: 'P20230901',
+            status: '待确认',
+            createTime: '2025-09-01 10:23:45',
+            // 新增固定信息字段
+            departurePort: '深圳港',     // 新增：启运港口
+            destinationPort: '上海港',    // 目的港口
+            cargoType: '电子产品',        // 货物类型
+            shippingTerms: 'FOB（装运港船上交货）', // 运输条款（含说明）
+            packaging: '纸箱+泡沫缓冲',    // 包装方式
+            volume: '0.85 立方米',        // 总体积
+            // 订单发起人信息（代理商身份）
+            initiator: {
+                name: '张三',
+                phone: '139****5678',
+                company: '平台',
+                address: '北京市朝阳区XX街道XX小区1号楼3单元501'
+            },
+
+            goods: [
+                {
+                    name: 'Apple iPhone 15',
+                    price: 5999,
+                    qty: 2,
+                    spec: '128G 黑色 国行',
+                    weight: 0.45,  // 单台重量(kg)
+                    subtotal: 11998  // 小计=单价*数量
+                },
+                {
+                    name: 'Apple AirPods Pro 2',
+                    price: 1799,
+                    qty: 3,
+                    spec: '无线充电盒 国行',
+                    weight: 0.06,
+                    subtotal: 5397
+                }
+            ],
+            // 计算汇总数据
+            totalAmount: function () {
+                return this.goods.reduce((sum, good) => sum + good.subtotal, 0);
+            },
+            totalWeight: function () {
+                return this.goods.reduce((sum, good) => sum + (good.weight * good.qty), 0).toFixed(2);
+            }
+        };
+        // 渲染订单详情
+        function renderOrderDetail() {
+            const container = document.getElementById('detailContainer');
+            let html = `
+                <div class="title">确认订单 <span style="font-size:16px; color:#ff7a45; font-weight:normal;">${order.status}</span></div>
+                <!-- 订单基本信息（表头在第一行，数据在第二行） -->
+                <div class="info-group">
+                    <div class="info-group-title">1. 订单基本信息</div>
+                    <table class="base-info-table">
+                        <tr>
+                            <th>订单编号</th>
+                            <th>航班日期</th>
+                            <th>启运港口</th>
+                            <th>目的港口</th>
+                            <th>货物类型</th>
+                            <th>运输条款</th>
+                            <th>包装方式</th>
+                        </tr>
+                        <tr>
+                            <td data-label="订单编号">${order.id}</td>
+                            <td data-label="航班日期时间">${order.createTime}</td>
+                            <td data-label="启运港口">${order.departurePort}</td>
+                            <td data-label="目的港口">${order.destinationPort}</td>
+                            <td data-label="货物类型">${order.cargoType}</td>
+                            <td data-label="运输条款">${order.shippingTerms}</td>
+                            <td data-label="包装方式">${order.packaging}</td>
+                        </tr>
+                    </table>
+                </div>
+               
+                <div class="info-group">
+                    <div class="info-group-title">2. 订单发起人信息</div>
+                    <div class="info-row">
+                        <div class="info-label">发起人：</div>
+                        <div class="info-value">${order.initiator.name}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">联系地址：</div>
+                        <div class="info-value">${order.initiator.address}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">联系电话：</div>
+                        <div class="info-value">${order.initiator.phone}</div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-label">所属身份：</div>
+                        <div class="info-value">${order.initiator.company}</div>
+                    </div>
+                </div>
+                
+                <!-- 发货人账单 -->
+                <div class="info-group">
+                    <div class="section-title" style="font-size:18px;margin-bottom:12px;">发货人账单</div>
+                    
+                    <!-- INVOICE TABLE -->
+                    <table class="invoice-table" id="invoiceTable">
+                        <tr>
+                            <th colspan="4">
+                                INVOICE<br>
+                            </th>
+                        </tr>
+                        <tr>
+                            <td class="label">MESSRS</td>
+                            <td>AMBEWAY FREIGHT FORWADING LLP.</td>
+                            <td class="label">INVOICE NO:</td>
+                            <td>GWS0904DW21</td>
+                        </tr>
+                        <tr>
+                            <td>Vessel&&Voyage:</td>
+                            <td></td>
+                            <td>INV DATE:</td>
+                            <td>2025-09-13</td>
+                        </tr>
+                        <tr>
+                            <td>Port of Loading:</td>
+                            <td>TFU</td>
+                            <td>REF:</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Port of Discharge:</td>
+                            <td>BOM</td>
+                            <td>Q'TY:</td>
+                            <td id="qtyCell"></td>
+                        </tr>
+                        <tr>
+                            <td>Port of Delivery:</td>
+                            <td></td>
+                            <td>C.W:</td>
+                            <td id="cwCell"></td>
+                        </tr>
+                        <tr>
+                            <td>QUANTITY/TYPE:</td>
+                            <td></td>
+                            <td>CBM:</td>
+                            <td id="cbmCell"></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td id="clauseCell"></td>
+                            <td>ETD:</td>
+                            <td>2025/9/11</td>
+                        </tr>
+                    </table>
+                    <!-- 发货人账单表格 -->
+    
+                    <table class="charge-table" id="senderChargeTable">
+                        <thead>
+                            <tr>
+                                <th>ITEM</th>
+                                <th>Q'TY</th>
+                                <th>Price</th>
+                                <th>Currency</th>
+                                <th>Amount</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody id="senderChargeBody"></tbody>
+                        <tfoot id="senderChargeFooter"></tfoot>
+                    </table>
+                    <!-- 银行信息 -->
+                    <div class="bank-info-box" style="border-top: 3px solid black;">
+                        <div class="bank-info-row"><strong>HAWB NO:</strong></div>
+                        <div class="bank-info-row"><strong>MBL NO:</strong> &nbsp;&nbsp;&nbsp;310-13301610</div>
+                        <div class="bank-info-row" style="border-top: 3px solid black;">
+                            <strong>汇率:</strong>
+                            USD:RMB=1:7.4　RMB:USD=0.14:1<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            HKD:RMB=1:0.92　RMB:HKD=1:1.1<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            USD:HKD=1:7.85　HKD:USD=1:0.13
+                        </div>
+                        <div class="bank-info-row" style="border-top: 3px solid black;"><strong>Prepared By:</strong> GWS</div>
+                        <div class="bank-info-row"><strong>BANK INF</strong></div>
+                        <div class="bank-info-row" style="border-top: 3px solid black;"><strong>CHINA BANK DETAIL:</strong></div>
+                        <div class="bank-info-row">BANK NAME : AGRICULTURAL BANK OF CHINA SHENZHEN BAOAN SUB-BRANCH</div>
+                        <div class="bank-info-row">BANK ADD : NO 50 1st Jian an Road Bao an Dist Shenzhen China</div>
+                        <div class="bank-info-row">A/C NO.(USD) : 41035700040013587</div>
+                        <div class="bank-info-row">A/C NAME : GLOBAL WIDE SHIPPING SERVICES LIMITED</div>
+                        <div class="bank-info-row">SWIFT CODE : ABOCCNBJ410</div>
+                        <div class="bank-info-row">Company address: A3 BLG,YUNCHANG WULIU YUAN,QIAOTANG ROAD ,FUYONG,BANAN
+                            DISTRICT,SHENZHEN,CHINA</div>
+                        <div class="bank-info-row" style="margin-top:10px; border-top: 3px solid black;">
+                            When your company arrange the payment, pls pay to the bank all the handing fee, pls will bank slip fax
+                            to the:0086-0755-23915955,<br>
+                            or send email to: doc02@y-express.com , thanks! !
+                        </div>
+                    </div>
+                </div>
+                <!-- 操作按钮 -->
+                <div class="btn-row">
+                    <button class="btn gray" onclick="window.history.back()">返回</button>
+                    <button class="btn" onclick="confirmOrder()">确认订单信息</button>
+                </div>
+            `;
+            container.innerHTML = html;
+            // 渲染发货人账单
+            renderSenderChargeTable();
+        }
+        /**
+         * 重新整合费用分配，运费分配到不同身份
+         */
+        function calcClauseCharge(qty, cw, cbm, clause) {
+            // 费用标准
+            const fee = {
+                运费: { price: 5, currency: 'USD', type: 'perKGS' },
+                // 此处省略其他费用定义...
+            };
+            // 费用计算逻辑...
+        }
+
+        // 确保页面加载完成后渲染订单详情
+        window.onload = renderOrderDetail;
+
+        // 确认订单函数
+        function confirmOrder() {
+            if (confirm("确定要确认此订单吗？")) {
+                alert("订单已确认！");
+                window.history.back();
+            }
+        }
+
+        // 渲染发货人费用表格
+        function renderSenderChargeTable() {
+            // 实现表格渲染逻辑...
+            // 填充数量、重量和体积信息
+            document.getElementById('qtyCell').textContent = order.goods.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cwCell').textContent = order.totalWeight() + ' kg';
+            document.getElementById('cbmCell').textContent = order.volume;
+            document.getElementById('clauseCell').textContent = order.shippingTerms;
+        }
+    </script>
+</body>
+
+</html>

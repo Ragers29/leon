@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼团申请-1</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .product-form {
+            margin-bottom: 40px;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        table th,
+        table td {
+            text-align: left;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        table th {
+            background-color: #f5f5f5;
+            font-weight: bold;
+            width: 20%;
+        }
+
+        table td {
+            width: 30%;
+        }
+
+        table input {
+            width: 90%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .identity-selection {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .identity-selection label {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .identity-selection select {
+            padding: 8px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            width: 600px;
+            text-align: left;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-content .tab-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-content .tab-buttons button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            background-color: #f5f5f5;
+        }
+
+        .modal-content .tab-buttons button.active {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+
+        .modal-content .close-btn {
+            text-align: right;
+        }
+
+        .modal-content .close-btn button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .modal-content .close-btn button:hover {
+            background-color: #0056b3;
+        }
+
+        .product-item {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .product-item div {
+            margin-bottom: 5px;
+        }
+
+        /* 修改货物信息表格样式 */
+        .goods-info th {
+            background-color: #f5f5f5 !important;
+            color: #333;
+            font-weight: 500;
+            border: 1px solid #e0e0e0;
+            padding: 8px 6px;
+            font-size: 14px;
+        }
+
+        /* 确保表格与其他表格风格一致 */
+        .goods-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            table-layout: fixed;
+        }
+
+        .goods-table td {
+            border: 1px solid #e0e0e0;
+            padding: 8px;
+        }
+
+        .goods-table input,
+        .goods-table select {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .delete-btn {
+            background-color: #ff4d4f;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 16px;
+            line-height: 20px;
+            text-align: center;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .delete-btn:hover {
+            background-color: #ff7875;
+        }
+
+        /* 添加更多产品模态框美化 */
+        #addProductModal .modal-content {
+            max-width: 480px;
+            margin: auto;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            border-radius: 10px;
+            padding: 32px 28px 24px 28px;
+            background: #fff;
+        }
+
+        #addProductModal h2 {
+            text-align: center;
+            color: #1677ff;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        #addProductModal form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        #addProductModal label {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        #addProductModal input,
+        #addProductModal select {
+            padding: 8px;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            font-size: 15px;
+            background: #f9f9f9;
+            margin-bottom: 0;
+        }
+
+        #addProductModal .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        #addProductModal .btn {
+            min-width: 90px;
+        }
+
+        #addProductModal .btn.cancel {
+            background: #aaa;
+        }
+
+        #addProductModal .btn.cancel:hover {
+            background: #888;
+        }
+
+        @media (max-width: 600px) {
+            #addProductModal .modal-content {
+                padding: 16px 8px;
+            }
+        }
+
+        .goods-table th:nth-child(3),
+        /* 带电带磁 */
+        .goods-table th:nth-child(4),
+        /* 箱子类型 */
+        .goods-table th:nth-child(6),
+        .goods-table th:nth-child(7),
+        .goods-table th:nth-child(8),
+        .goods-table td:nth-child(3),
+        .goods-table td:nth-child(4),
+        .goods-table td:nth-child(6),
+        .goods-table td:nth-child(7),
+        .goods-table td:nth-child(8) {
+            width: 14%;
+            min-width: 70px;
+            max-width: 90px;
+        }
+
+        .goods-table th:nth-child(5),
+        /* 箱子规格 */
+        .goods-table td:nth-child(5) {
+            width: 38%;
+            min-width: 180px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>拼团申请</h1>
+
+        <!-- 身份选择 -->
+        <div class="identity-selection">
+            <label for="identity" style="font-size: 20px;">选择身份：</label>
+            <select id="identity" style="width: 85%;">
+                <option value="receiver" selected>我是收货人</option>
+                <option value="sender">我是发货人</option>
+            </select>
+        </div>
+
+        <!-- 运输条款选择 -->
+        <div class="identity-selection">
+            <label for="clause" style="font-size: 20px;">运输条款：</label>
+            <select id="clause" style="width: 85%;">
+                <option value="FOB">FOB</option>
+                <option value="EXW">EXW</option>
+                <option value="CIF">CIF</option>
+                <option value="FCA">FCA</option>
+                <option value="DDU">DDU</option>
+            </select>
+        </div>
+
+        <!-- 产品管理按钮 -->
+        <div style="margin-left: 1100px;">
+            <button class="btn" onclick="openProductModal()">产品管理</button>
+        </div>
+        <h2>货物信息</h2>
+        <!-- 修改货物信息表格，给 tbody 添加 id -->
+        <!-- 在 #goodsTableBody 之后添加合计行 -->
+        <!-- 货物信息表格 -->
+        <table class="goods-table">
+            <thead class="goods-info">
+                <tr>
+                    <th width="15%">货物品名（中文）</th>
+                    <th width="15%">货物品名（英文）</th>
+                    <th width="9%">带电带磁</th>
+                    <th width="11%">箱子类型</th>
+                    <th width="15%">箱子规格（cm）</th>
+                    <th width="9%">箱数</th>
+                    <th width="10%">体积</th>
+                    <th width="10%">毛重</th>
+                    <th width="6%">操作</th>
+                </tr>
+            </thead>
+            <tbody id="goodsTableBody">
+                <tr>
+                    <td><input type="text" id="goods-name-cn-0" placeholder="货物品名（中文）"></td>
+                    <td><input type="text" id="goods-name-en-0" placeholder="货物品名（英文）"></td>
+                    <td>
+                        <select id="electric-magnetic-0">
+                            <option value="yes">是</option>
+                            <option value="no" selected>否</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select id="box-type-0">
+                            <option value="paper">纸箱</option>
+                            <option value="wood">木箱</option>
+                        </select>
+                    </td>
+                    <td>
+                        <div style="display:flex;gap:4px;">
+                            <input type="number" id="box-len-0" placeholder="长" min="0" style="width:30%;" onchange="autoCalcVolume(0)">
+                            <input type="number" id="box-wid-0" placeholder="宽" min="0" style="width:30%;" onchange="autoCalcVolume(0)">
+                            <input type="number" id="box-hei-0" placeholder="高" min="0" style="width:30%;" onchange="autoCalcVolume(0)">
+                        </div>
+                    </td>
+                    <td><input type="number" id="box-count-0" value="1" placeholder="箱数" onchange="updateTotals()">
+                    </td>
+                    <td><input type="number" step="0.01" id="volume-0" placeholder="体积" onchange="updateTotals()">
+                    </td>
+                    <td><input type="number" step="0.01" id="gross-weight-0" placeholder="毛重"
+                            onchange="updateTotals()"></td>
+                    <td></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr style="background-color: #f5f5f5; font-weight: bold;">
+                    <td colspan="5" style="text-align: right; padding-right: 20px;">ALL IN：</td>
+                    <td id="total-box-count">1</td>
+                    <td id="total-volume">0.00</td>
+                    <td id="total-weight">0.00</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <!-- 添加更多按钮 -->
+        <div style="text-align: right; margin-top: 10px; margin-bottom: 20px;">
+            <button class="btn" onclick="addGoodsRow()">添加更多</button>
+        </div>
+
+        <div class="btn-container">
+            <a href="group_buying.html" class="btn">返回</a>
+            <button class="btn" style="margin-left: 10px;" onclick="handleNextStep()">下一步</button>
+            <button class="btn" style="margin-left: 10px;" onclick="saveDraft()">保存草稿</button>
+        </div>
+
+
+        <!-- 产品管理模态框，增加全选框和批量选择按钮，并为每个产品添加选择框 -->
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <h2 style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>产品管理</span>
+                    <span>
+                        <button class="btn" onclick="batchSelectProducts()">批量选择</button>
+                    </span>
+                </h2>
+                <input type="checkbox" id="selectAllProducts" onclick="toggleSelectAllProducts()"
+                    style="margin-right:8px;">
+                <label for="selectAllProducts" style="margin-right:16px;">全选</label>
+                <div class="product-list" id="productList">
+                    <!-- 固定产品项 -->
+                    <div class="product-item" style="display: flex; align-items: flex-start;">
+                        <input type="checkbox" class="product-checkbox" data-index="0" style="margin-right:12px; margin-top: 8px;">
+                        <div style="flex:1;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="width: 48%;"><strong>货物品名（中文）：</strong>电子产品</span>
+                                <span style="width: 48%;"><strong>货物品名（英文）：</strong>Electronics</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="width: 48%;"><strong>带电带磁：</strong>是</span>
+                                <span style="width: 48%;"><strong>箱子类型：</strong>纸箱</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="width: 48%;"><strong>箱数：</strong>10</span>
+                                <span style="width: 48%;"><strong>箱子规格：</strong>50x50x50cm</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="width: 48%;"><strong>体积：</strong>0.125立方米</span>
+                                <span style="width: 48%;"><strong>毛重：</strong>100kg</span>
+                            </div>
+                            <button class="btn" style="margin-top: 10px;" onclick="selectProduct(0)">选择</button>
+                        </div>
+                    </div>
+                    <div class="product-item" style="display: flex; align-items: flex-start;">
+                        <input type="checkbox" class="product-checkbox" data-index="1" style="margin-right:12px; margin-top: 8px;">
+                        <div style="flex:1;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="width: 48%;"><strong>货物品名（中文）：</strong>家具</span>
+                                <span style="width: 48%;"><strong>货物品名（英文）：</strong>Furniture</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="width: 48%;"><strong>带电带磁：</strong>否</span>
+                                <span style="width: 48%;"><strong>箱子类型：</strong>木箱</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="width: 48%;"><strong>箱数：</strong>5</span>
+                                <span style="width: 48%;"><strong>箱子规格：</strong>100x100x100cm</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="width: 48%;"><strong>体积：</strong>1立方米</span>
+                                <span style="width: 48%;"><strong>毛重：</strong>300kg</span>
+                            </div>
+                            <button class="btn" style="margin-top: 10px;" onclick="selectProduct(1)">选择</button>
+                        </div>
+                    </div>
+                    <!-- 新增产品项将插入到这里 -->
+                </div>
+                <div style="text-align:right;margin-top:10px;">
+                    <button class="btn" onclick="openAddProductModal()">添加更多产品</button>
+                </div>
+                <div class="close-btn" style="text-align:right;margin-top:10px;">
+                    <button class="btn" onclick="closeProductModal()">关闭</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 新增：添加产品模态框 -->
+        <div id="addProductModal" class="modal">
+            <div class="modal-content">
+                <h2>添加新产品</h2>
+                <form>
+                    <div style="display:flex; flex-direction:column;">
+                        <label for="new-cn">货物品名（中文）</label>
+                        <input type="text" id="new-cn" placeholder="请输入中文品名">
+                    </div>
+                    <div style="display:flex; flex-direction:column;">
+                        <label for="new-en">货物品名（英文）</label>
+                        <input type="text" id="new-en" placeholder="请输入英文品名">
+                    </div>
+                    <div style="display:flex; gap:16px;">
+                        <div style="flex:1;">
+                            <label for="new-electric">带电带磁</label>
+                            <select id="new-electric">
+                                <option value="yes">是</option>
+                                <option value="no" selected>否</option>
+                            </select>
+                        </div>
+                        <div style="flex:1;">
+                            <label for="new-type">箱子类型</label>
+                            <select id="new-type">
+                                <option value="paper">纸箱</option>
+                                <option value="wood">木箱</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:16px;">
+                        <div style="flex:1;">
+                            <label for="new-count">箱数</label>
+                            <input type="number" id="new-count" placeholder="箱数">
+                        </div>
+                        <div style="flex:1;">
+                            <label for="new-size">箱子规格</label>
+                            <input type="text" id="new-size" placeholder="规格">
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:16px;">
+                        <div style="flex:1;">
+                            <label for="new-volume">体积</label>
+                            <input type="number" step="0.01" id="new-volume" placeholder="体积">
+                        </div>
+                        <div style="flex:1;">
+                            <label for="new-weight">毛重</label>
+                            <input type="number" step="0.01" id="new-weight" placeholder="毛重">
+                        </div>
+                    </div>
+                </form>
+                <div class="modal-actions">
+                    <button class="btn" onclick="saveNewProduct()">保存</button>
+                    <button class="btn cancel" onclick="closeAddProductModal()">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function openProductModal() {
+                document.getElementById('productModal').style.display = 'flex';
+            }
+
+            // 修改处理下一步函数以获取所有货物行数据
+            function handleNextStep() {
+                // 获取身份
+                const identity = document.getElementById('identity').value;
+                // 获取运输条款
+                const clause = document.getElementById('clause').value;
+                // 获取ALL IN合计
+                const totalBoxCount = document.getElementById('total-box-count').textContent;
+                const totalWeight = document.getElementById('total-weight').textContent;
+                const totalVolume = document.getElementById('total-volume').textContent;
+                // 构造参数
+                const params = new URLSearchParams();
+                params.set('identity', identity);
+                params.set('clause', clause);
+                params.set('qty', totalBoxCount);
+                params.set('cw', totalWeight);
+                params.set('cbm', totalVolume);
+                // 新窗口跳转并传递参数
+                window.open('group_buying_application_second.html?' + params.toString(), '_blank');
+            }
+
+            // 修改选择产品函数以支持新的ID格式
+            // 修改选择产品函数，选择产品后更新合计
+            function selectProduct(index) {
+                const productData = [
+                    {
+                        goodsNameCn: "电子产品",
+                        goodsNameEn: "Electronics",
+                        electricMagnetic: "是",
+                        boxType: "纸箱",
+                        boxCount: 10,
+                        boxSize: "50x50x50cm",
+                        volume: 2.5,
+                        grossWeight: 100
+                    },
+                    {
+                        goodsNameCn: "家具",
+                        goodsNameEn: "Furniture",
+                        electricMagnetic: "否",
+                        boxType: "木箱",
+                        boxCount: 5,
+                        boxSize: "100x100x100cm",
+                        volume: 5.0,
+                        grossWeight: 300
+                    }
+                ];
+
+                const product = productData[index];
+
+                // 获取当前行数
+                const tbody = document.getElementById('goodsTableBody');
+                const rowCount = tbody.children.length;
+
+                // 添加新行
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td><input type="text" id="goods-name-cn-${rowCount}" placeholder="货物品名（中文）"></td>
+                    <td><input type="text" id="goods-name-en-${rowCount}" placeholder="货物品名（英文）"></td>
+                    <td>
+                        <select id="electric-magnetic-${rowCount}">
+                            <option value="yes">是</option>
+                            <option value="no" selected>否</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select id="box-type-${rowCount}">
+                            <option value="paper">纸箱</option>
+                            <option value="wood">木箱</option>
+                        </select>
+                    </td>
+                    <td>
+                        <div style="display:flex;gap:4px;">
+                            <input type="number" id="box-len-${rowCount}" placeholder="长" min="0" style="width:30%;" onchange="autoCalcVolume(${rowCount})">
+                            <input type="number" id="box-wid-${rowCount}" placeholder="宽" min="0" style="width:30%;" onchange="autoCalcVolume(${rowCount})">
+                            <input type="number" id="box-hei-${rowCount}" placeholder="高" min="0" style="width:30%;" onchange="autoCalcVolume(${rowCount})">
+                        </div>
+                    </td>
+                    <td><input type="number" id="box-count-${rowCount}" placeholder="箱数" onchange="updateTotals()"></td>
+                    <td><input type="number" step="0.01" id="volume-${rowCount}" placeholder="体积" onchange="updateTotals()"></td>
+                    <td><input type="number" step="0.01" id="gross-weight-${rowCount}" placeholder="请输入毛重" onchange="updateTotals()"></td>
+                    <td><button class="delete-btn" onclick="deleteGoodsRow(this)">-</button></td>
+                `;
+
+                tbody.appendChild(newRow);
+
+                // 填充产品数据到新行
+                document.getElementById(`goods-name-cn-${rowCount}`).value = product.goodsNameCn;
+                document.getElementById(`goods-name-en-${rowCount}`).value = product.goodsNameEn;
+                document.getElementById(`electric-magnetic-${rowCount}`).value = product.electricMagnetic === "是" ? "yes" : "no";
+                document.getElementById(`box-type-${rowCount}`).value = product.boxType === "纸箱" ? "paper" : "wood";
+                document.getElementById(`box-size-${rowCount}`).value = product.boxSize;
+                document.getElementById(`box-count-${rowCount}`).value = product.boxCount;
+                document.getElementById(`volume-${rowCount}`).value = product.volume;
+                document.getElementById(`gross-weight-${rowCount}`).value = product.grossWeight;
+
+                // 关闭模态框
+                closeProductModal();
+
+                // 更新合计
+                updateTotals();
+            }
+            function closeProductModal() {
+                document.getElementById('productModal').style.display = 'none';
+            }
+            // 添加货物行
+            // 修改添加货物行函数，增加onchange事件
+            function addGoodsRow() {
+                const tbody = document.getElementById('goodsTableBody');
+                const rowCount = tbody.children.length;
+                const newRow = document.createElement('tr');
+
+                newRow.innerHTML = `
+                    <td><input type="text" id="goods-name-cn-${rowCount}" placeholder="请输入货物品名（中文）"></td>
+                    <td><input type="text" id="goods-name-en-${rowCount}" placeholder="请输入货物品名（英文）"></td>
+                    <td>
+                        <select id="electric-magnetic-${rowCount}">
+                            <option value="yes">是</option>
+                            <option value="no" selected>否</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select id="box-type-${rowCount}">
+                            <option value="paper">纸箱</option>
+                            <option value="wood">木箱</option>
+                        </select>
+                    </td>
+                    <td>
+                        <div style="display:flex;gap:4px;">
+                            <input type="number" id="box-len-${rowCount}" placeholder="长" min="0" style="width:30%;" onchange="autoCalcVolume(${rowCount})">
+                            <input type="number" id="box-wid-${rowCount}" placeholder="宽" min="0" style="width:30%;" onchange="autoCalcVolume(${rowCount})">
+                            <input type="number" id="box-hei-${rowCount}" placeholder="高" min="0" style="width:30%;" onchange="autoCalcVolume(${rowCount})">
+                        </div>
+                    </td>
+                    <td><input type="number" id="box-count-${rowCount}" placeholder="请输入箱数" onchange="updateTotals()"></td>
+                    <td><input type="number" step="0.01" id="volume-${rowCount}" placeholder="请输入体积" onchange="updateTotals()"></td>
+                    <td><input type="number" step="0.01" id="gross-weight-${rowCount}" placeholder="请输入毛重" onchange="updateTotals()"></td>
+                    <td><button class="delete-btn" onclick="deleteGoodsRow(this)">-</button></td>
+                `;
+
+                tbody.appendChild(newRow);
+            }
+
+            // 删除货物行
+            // 修改删除货物行函数，删除后更新合计
+            function deleteGoodsRow(button) {
+                const row = button.closest('tr');
+                row.parentNode.removeChild(row);
+                updateTotals();
+            }
+            // 更新合计行数据
+            function updateTotals() {
+                let totalBoxCount = 0;
+                let totalVolume = 0;
+                let totalWeight = 0;
+
+                // 获取所有货物行
+                const goodsRows = document.querySelectorAll('#goodsTableBody tr');
+
+                // 计算每行的数量并累加到总计
+                goodsRows.forEach((row, index) => {
+                    const boxCount = parseFloat(document.getElementById(`box-count-${index}`)?.value || 0);
+                    const volume = parseFloat(document.getElementById(`volume-${index}`)?.value || 0);
+                    const grossWeight = parseFloat(document.getElementById(`gross-weight-${index}`)?.value || 0);
+
+                    totalBoxCount += isNaN(boxCount) ? 0 : boxCount;
+                    totalVolume += isNaN(volume) ? 0 : volume;
+                    totalWeight += isNaN(grossWeight) ? 0 : grossWeight;
+                });
+
+                // 更新合计行显示
+                document.getElementById('total-box-count').textContent = totalBoxCount;
+                document.getElementById('total-volume').textContent = totalVolume.toFixed(2);
+                document.getElementById('total-weight').textContent = totalWeight.toFixed(2);
+            }
+            // 自动计算体积（长宽高为cm，体积为m³），支持箱数
+            function autoCalcVolume(index) {
+                const len = parseFloat(document.getElementById(`box-len-${index}`)?.value || 0);
+                const wid = parseFloat(document.getElementById(`box-wid-${index}`)?.value || 0);
+                const hei = parseFloat(document.getElementById(`box-hei-${index}`)?.value || 0);
+                const boxCount = parseFloat(document.getElementById(`box-count-${index}`)?.value || 1);
+                if (len > 0 && wid > 0 && hei > 0 && boxCount > 0) {
+                    // 单箱体积（cm³转m³）
+                    const singleVolume = len * wid * hei / 1000000;
+                    // 总体积
+                    const totalVolume = singleVolume * boxCount;
+                    document.getElementById(`volume-${index}`).value = totalVolume.toFixed(3);
+                    updateTotals();
+                }
+            }
+
+            // 全选功能
+            function toggleSelectAllProducts() {
+                const checked = document.getElementById('selectAllProducts').checked;
+                document.querySelectorAll('.product-checkbox').forEach(cb => {
+                    cb.checked = checked;
+                });
+            }
+
+            // 批量选择功能
+            function batchSelectProducts() {
+                const selectedIndexes = [];
+                document.querySelectorAll('.product-checkbox').forEach(cb => {
+                    if (cb.checked) selectedIndexes.push(parseInt(cb.getAttribute('data-index')));
+                });
+                // 产品数据
+                const productData = [
+                    {
+                        goodsNameCn: "电子产品",
+                        goodsNameEn: "Electronics",
+                        electricMagnetic: "是",
+                        boxType: "纸箱",
+                        boxCount: 10,
+                        boxSize: "50x50x50cm",
+                        volume: 2.5,
+                        grossWeight: 100
+                    },
+                    {
+                        goodsNameCn: "家具",
+                        goodsNameEn: "Furniture",
+                        electricMagnetic: "否",
+                        boxType: "木箱",
+                        boxCount: 5,
+                        boxSize: "100x100x100cm",
+                        volume: 5.0,
+                        grossWeight: 300
+                    }
+                ];
+                // 渲染选中的商品到货物信息表格
+                const tbody = document.getElementById('goodsTableBody');
+                selectedIndexes.forEach(idx => {
+                    const product = productData[idx];
+                    const rowCount = tbody.children.length;
+                    const newRow = document.createElement('tr');
+                    newRow.innerHTML = `
+                        <td><input type="text" id="goods-name-cn-${rowCount}" placeholder="请输入货物品名（中文）"></td>
+                        <td><input type="text" id="goods-name-en-${rowCount}" placeholder="请输入货物品名（英文）"></td>
+                        <td>
+                            <select id="electric-magnetic-${rowCount}">
+                                <option value="yes">是</option>
+                                <option value="no" selected>否</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select id="box-type-${rowCount}">
+                                <option value="paper">纸箱</option>
+                                <option value="wood">木箱</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div style="display:flex;gap:4px;">
+                                <input type="number" id="box-len-${rowCount}" placeholder="长" min="0" style="width:30%;" onchange="autoCalcVolume(${rowCount})">
+                                <input type="number" id="box-wid-${rowCount}" placeholder="宽" min="0" style="width:30%;" onchange="autoCalcVolume(${rowCount})">
+                                <input type="number" id="box-hei-${rowCount}" placeholder="高" min="0" style="width:30%;" onchange="autoCalcVolume(${rowCount})">
+                            </div>
+                        </td>
+                        <td><input type="number" id="box-count-${rowCount}" placeholder="请输入箱数" onchange="updateTotals()"></td>
+                        <td><input type="number" step="0.01" id="volume-${rowCount}" placeholder="请输入体积" onchange="updateTotals()"></td>
+                        <td><input type="number" step="0.01" id="gross-weight-${rowCount}" placeholder="请输入毛重" onchange="updateTotals()"></td>
+                        <td><button class="delete-btn" onclick="deleteGoodsRow(this)">-</button></td>
+                    `;
+                    tbody.appendChild(newRow);
+                    document.getElementById(`goods-name-cn-${rowCount}`).value = product.goodsNameCn;
+                    document.getElementById(`goods-name-en-${rowCount}`).value = product.goodsNameEn;
+                    document.getElementById(`electric-magnetic-${rowCount}`).value = product.electricMagnetic === "是" ? "yes" : "no";
+                    document.getElementById(`box-type-${rowCount}`).value = product.boxType === "纸箱" ? "paper" : "wood";
+                    document.getElementById(`box-size-${rowCount}`).value = product.boxSize;
+                    document.getElementById(`box-count-${rowCount}`).value = product.boxCount;
+                    document.getElementById(`volume-${rowCount}`).value = product.volume;
+                    document.getElementById(`gross-weight-${rowCount}`).value = product.grossWeight;
+                });
+                closeProductModal();
+                updateTotals();
+            }
+            //保存为草稿
+            function saveDraft() {
+                alert('草稿已保存');
+            }
+            function openAddProductModal() {
+                document.getElementById('addProductModal').style.display = 'flex';
+            }
+            function closeAddProductModal() {
+                document.getElementById('addProductModal').style.display = 'none';
+            }
+            // 保存新产品到产品管理模态框
+            function saveNewProduct() {
+                const productList = document.getElementById('productList');
+                const index = productList.querySelectorAll('.product-item').length;
+                const cn = document.getElementById('new-cn').value;
+                const en = document.getElementById('new-en').value;
+                const electric = document.getElementById('new-electric').value;
+                const type = document.getElementById('new-type').value;
+                const count = document.getElementById('new-count').value;
+                const size = document.getElementById('new-size').value;
+                const volume = document.getElementById('new-volume').value;
+                const weight = document.getElementById('new-weight').value;
+                const newProduct = document.createElement('div');
+                newProduct.className = 'product-item';
+                newProduct.style.display = 'flex';
+                newProduct.style.alignItems = 'flex-start';
+                newProduct.innerHTML = `
+                    <input type="checkbox" class="product-checkbox" data-index="${index}" style="margin-right:12px; margin-top: 8px;">
+                    <div style="flex:1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="width: 48%;"><strong>货物品名（中文）：</strong>${cn}</span>
+                            <span style="width: 48%;"><strong>货物品名（英文）：</strong>${en}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="width: 48%;"><strong>带电带磁：</strong>${electric === "yes" ? "是" : "否"}</span>
+                            <span style="width: 48%;"><strong>箱子类型：</strong>${type === "paper" ? "纸箱" : "木箱"}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="width: 48%;"><strong>箱数：</strong>${count}</span>
+                            <span style="width: 48%;"><strong>箱子规格：</strong>${size}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="width: 48%;"><strong>体积：</strong>${volume}</span>
+                            <span style="width: 48%;"><strong>毛重：</strong>${weight}</span>
+                        </div>
+                        <button class="btn" style="margin-top: 10px;" onclick="selectProduct(2)">选择</button>
+                    </div>
+                `;
+                productList.appendChild(newProduct);
+                closeAddProductModal();
+            }
+        </script>
+    </div>
+</body>
+
+</html>
